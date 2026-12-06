@@ -2,7 +2,7 @@
 
 import { useActionState, useRef, useState, useTransition, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
-import { Bold, CheckCircle2, Heading2, ImageUp, Italic, Link2, List, ListOrdered, Loader2, Quote, TriangleAlert } from "lucide-react";
+import { Bold, CheckCircle2, Film, Heading2, ImageUp, Italic, Link2, List, ListOrdered, Loader2, Quote, TriangleAlert } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { btnCls, inputCls } from "./ui";
 
@@ -58,7 +58,8 @@ export function ConfirmButton({ children, message = "Dieser Eintrag wird endgül
 }
 
 /** Bildpfad + Upload vom Computer. */
-export function ImageField({ name, defaultValue, upload, nameHint, label = "Bild", hint }: { name: string; defaultValue?: string; upload: UploadAction; nameHint?: string; label?: string; hint?: string }) {
+export function ImageField({ name, defaultValue, upload, nameHint, label = "Bild", hint, kind = "image" }: { name: string; defaultValue?: string; upload: UploadAction; nameHint?: string; label?: string; hint?: string; kind?: "image" | "video" }) {
+  const video = kind === "video";
   const [value, setValue] = useState(defaultValue ?? "");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string>();
@@ -88,22 +89,35 @@ export function ImageField({ name, defaultValue, upload, nameHint, label = "Bild
           className="relative grid aspect-[16/9] w-full place-items-center overflow-hidden rounded-xl border border-dashed border-white/15 bg-white/[0.04] text-white/40 transition hover:border-white/35"
           aria-label={`${label} hochladen`}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element -- Admin-Vorschau */}
-          {value ? <img src={value} alt="" className="absolute inset-0 size-full object-cover" /> : <ImageUp className="size-6" />}
+          {value ? (
+            video ? (
+              <video key={value} src={value} muted loop autoPlay playsInline className="absolute inset-0 size-full object-cover" />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element -- Admin-Vorschau
+              <img src={value} alt="" className="absolute inset-0 size-full object-cover" />
+            )
+          ) : video ? (
+            <span className="grid justify-items-center gap-2 text-xs">
+              <Film className="size-6" />
+              MP4 / WebM hierher klicken
+            </span>
+          ) : (
+            <ImageUp className="size-6" />
+          )}
         </button>
         <div className="min-w-0 space-y-2">
-          <input name={name} value={value} onChange={(e) => setValue(e.target.value)} className={inputCls} placeholder="/uploads/… oder https://…" />
+          <input name={name} value={value} onChange={(e) => setValue(e.target.value)} className={inputCls} placeholder={video ? "Video hochladen oder Link (https://…/video.mp4)" : "/uploads/… oder https://…"} />
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" onClick={() => fileRef.current?.click()} disabled={busy} className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.05] px-3 text-xs font-semibold text-white/80 hover:bg-white/10 disabled:opacity-60">
-              {busy ? <Loader2 className="size-3.5 animate-spin" /> : <ImageUp className="size-3.5" />}
-              Vom Computer hochladen
+              {busy ? <Loader2 className="size-3.5 animate-spin" /> : video ? <Film className="size-3.5" /> : <ImageUp className="size-3.5" />}
+              {busy && video ? "Video wird hochgeladen …" : video ? "Video hochladen" : "Vom Computer hochladen"}
             </button>
             {value && (
               <button type="button" onClick={() => setValue("")} className="text-xs text-white/45 hover:text-white">
                 Entfernen
               </button>
             )}
-            <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden onChange={(e) => onFile(e.target.files?.[0])} />
+            <input ref={fileRef} type="file" accept={video ? "video/mp4,video/webm" : "image/jpeg,image/png,image/webp,image/avif"} hidden onChange={(e) => onFile(e.target.files?.[0])} />
             {err && <span className="text-xs text-red-300">{err}</span>}
           </div>
           {hint && <p className="text-xs text-white/40">{hint}</p>}

@@ -7,7 +7,7 @@ import path from "path";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { hashPassword, requireAdmin, verifyPassword } from "@/lib/auth";
-import { PRIVATE_ROOT, saveImage } from "@/lib/uploads";
+import { PRIVATE_ROOT, saveImage, saveVideo } from "@/lib/uploads";
 import { renderMarkdown, readingMinutes } from "@/lib/markdown";
 import { SETTING_KEYS } from "@/lib/settings";
 import { slugify } from "@/lib/cn";
@@ -41,6 +41,17 @@ export async function uploadImage(_: State, form: FormData): Promise<State> {
   if (!(file instanceof File) || !file.size) return { error: "Keine Datei gewählt." };
   try {
     return { url: await saveImage(file, str(form, "name") || undefined) };
+  } catch (e) {
+    return { error: (e as Error).message };
+  }
+}
+
+export async function uploadVideo(_: State, form: FormData): Promise<State> {
+  await requireAdmin();
+  const file = form.get("file");
+  if (!(file instanceof File) || !file.size) return { error: "Keine Datei gewählt." };
+  try {
+    return { url: await saveVideo(file, str(form, "name") || undefined) };
   } catch (e) {
     return { error: (e as Error).message };
   }

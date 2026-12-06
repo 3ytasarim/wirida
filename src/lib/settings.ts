@@ -13,12 +13,10 @@ export const SETTING_FIELDS = {
   // Startseite
   heroEyebrow: { label: "Hero – Überzeile", group: "start", def: "Fahrzeug- & Schadenzentrum" },
   heroTitle: { label: "Hero – Slogan", group: "start", def: BRAND.slogan },
-  heroText: { label: "Hero – Text", group: "start", def: "Unfall, Lack, Smart Repair, CNC-Felgen und Schadenmanagement – alles aus einer Hand. Mit über 30 Jahren Erfahrung im Automobilbereich." },
-  heroVideo: { label: "Hero – Video (MP4/WebM-URL)", group: "start", def: "", hint: "Wird erst nach dem Laden der Seite nachgeladen (PageSpeed)." },
-  heroPoster: { label: "Hero – Standbild", group: "start", def: "", image: true },
-  cncImage: { label: "CNC-Bereich – Bild", group: "start", def: "", image: true },
-  cncVideo: { label: "CNC-Bereich – Video (URL)", group: "start", def: "" },
-  aboutImage: { label: "Über uns – Bild", group: "start", def: "", image: true },
+  heroText: { label: "Hero – Text", group: "start", wide: true, def: "Unfall, Lack, Smart Repair, CNC-Felgen und Schadenmanagement – alles aus einer Hand. Mit über 30 Jahren Erfahrung im Automobilbereich." },
+  heroVideo: { label: "Startseite oben – Hintergrundvideo", group: "start", def: "", video: true, hint: "Läuft stumm in Endlosschleife hinter der Überschrift (wird schwarz-weiß dargestellt). MP4, max. 35 MB, ideal 10–20 s, 1080p. Wird erst nach dem Seitenaufbau geladen." },
+  heroPoster: { label: "Startseite oben – Standbild", group: "start", def: "", image: true, hint: "Erscheint sofort beim Öffnen und so lange, bis das Video geladen ist – am besten ein Einzelbild aus dem Video. Ohne Video bleibt dieses Bild stehen." },
+  aboutImage: { label: "Über uns – Bild", group: "start", def: "", image: true, hint: "Werkstattbild im Abschnitt „Über uns“ der Startseite und oben auf der Seite „Über WIRIDA“." },
   years: { label: "Jahre Erfahrung", group: "start", def: "30" },
   // Social & Tracking
   instagram: { label: "Instagram-URL", group: "social", def: "" },
@@ -34,7 +32,7 @@ export const SETTING_FIELDS = {
   // Rechtliches (Markdown)
   impressum: { label: "Impressum (Markdown)", group: "recht", def: "", long: true },
   datenschutz: { label: "Datenschutzerklärung (Markdown)", group: "recht", def: "", long: true },
-} as const satisfies Record<string, { label: string; group: string; def: string; hint?: string; image?: boolean; long?: boolean }>;
+} as const satisfies Record<string, { label: string; group: string; def: string; hint?: string; image?: boolean; video?: boolean; long?: boolean; wide?: boolean }>;
 
 export type SettingKey = keyof typeof SETTING_FIELDS;
 export type SiteSettings = Record<SettingKey, string>;

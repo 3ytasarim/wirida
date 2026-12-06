@@ -11,8 +11,8 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   return (
     <div className="min-h-dvh">
       <Sidebar user={user} newCount={newCount} logout={logout} />
-      <main className="adm-main px-4 py-8 sm:px-6 lg:ms-[17.5rem] lg:px-10 lg:py-12">
-        <div className="mx-auto max-w-6xl">{children}</div>
+      <main className="adm-main px-4 py-8 sm:px-6 lg:ms-[17.5rem] lg:px-10 lg:py-12 2xl:px-14">
+        <div className="mx-auto max-w-[104rem]">{children}</div>
       </main>
     </div>
   );

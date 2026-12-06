@@ -57,6 +57,27 @@ export async function saveImage(file: File, nameHint?: string): Promise<string> 
   return `/uploads/${sub}/${base}.w${widths[widths.length - 1]}.webp`;
 }
 
+const VIDEO_TYPES: Record<string, string> = { "video/mp4": ".mp4", "video/webm": ".webm" };
+export const VIDEO_MAX_MB = 35;
+
+/** Speichert ein Admin-Video (MP4/WebM) unverändert. Rückgabe: /uploads/JJJJ/MM/name.mp4 */
+export async function saveVideo(file: File, nameHint?: string): Promise<string> {
+  const ext = VIDEO_TYPES[file.type];
+  if (!ext) throw new Error("Nur MP4 oder WebM erlaubt.");
+  if (file.size > VIDEO_MAX_MB * 1024 * 1024) throw new Error(`Video größer als ${VIDEO_MAX_MB} MB – bitte komprimieren (z. B. HandBrake, 1080p).`);
+  const buf = Buffer.from(await file.arrayBuffer());
+  const isMp4 = buf.subarray(4, 8).toString() === "ftyp";
+  const isWebm = buf[0] === 0x1a && buf[1] === 0x45 && buf[2] === 0xdf && buf[3] === 0xa3;
+  if (!(ext === ".mp4" ? isMp4 : isWebm)) throw new Error("Dateiinhalt ist kein gültiges Video.");
+  const now = new Date();
+  const sub = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, "0")}`;
+  const dir = path.join(PUBLIC_ROOT, sub);
+  await mkdir(dir, { recursive: true });
+  const base = `${slugify(nameHint || file.name.replace(/\.[^.]+$/, ""), 60)}-${randomBytes(3).toString("hex")}`;
+  await writeFile(path.join(dir, base + ext), buf);
+  return `/uploads/${sub}/${base}${ext}`;
+}
+
 /** Speichert ein Kunden-Schadenfoto privat (verkleinert, Metadaten/GPS entfernt). Rückgabe: relativer Dateiname. */
 export async function savePrivateImage(file: File, folder: string): Promise<string> {
   const buf = await readImage(file, 12);
