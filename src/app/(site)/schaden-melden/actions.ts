@@ -1,0 +1,102 @@
+"use server";
+
+import { headers } from "next/headers";
+import { createHash, randomBytes } from "crypto";
+import { z } from "zod";
+import { prisma } from "@/lib/db";
+import { savePrivateImage } from "@/lib/uploads";
+import { sendInquiryMail } from "@/lib/mail";
+
+export type InquiryState = { ok?: boolean; error?: string; fieldErrors?: Record<string, string> };
+
+const MAX_FILES = 8;
+
+const schema = z.object({
+  kind: z.enum(["schaden", "business"]).default("schaden"),
+  name: z.string().trim().min(2, "Bitte Namen angeben.").max(120),
+  phone: z
+    .string()
+    .trim()
+    .min(6, "Bitte Telefonnummer angeben.")
+    .max(40)
+    .regex(/^[+\d][\d\s/().-]{5,}$/, "Telefonnummer prüfen."),
+  email: z.email("Bitte gültige E-Mail-Adresse angeben.").max(160),
+  company: z.string().trim().max(160).optional(),
+  vehicle: z.string().trim().max(160).optional(),
+  service: z.string().trim().max(160).optional(),
+  location: z.string().trim().max(80).optional(),
+  message: z.string().trim().min(10, "Bitte beschreiben Sie den Schaden kurz (mind. 10 Zeichen).").max(4000),
+  consent: z.literal("on", { error: "Bitte stimmen Sie der Datenverarbeitung zu." }),
+});
+
+/* Einfache Drossel: max. 5 Anfragen pro IP und Stunde (Prozess-Speicher). */
+const hits = new Map<string, number[]>();
+function limited(key: string) {
+  const now = Date.now();
+  const arr = (hits.get(key) ?? []).filter((t) => now - t < 3_600_000);
+  if (arr.length >= 5) return true;
+  hits.set(key, [...arr, now]);
+  return false;
+}
+
+export async function submitInquiry(form: FormData): Promise<InquiryState> {
+  // Honeypot: von Menschen unsichtbar, Bots füllen es aus.
+  if (String(form.get("website") ?? "").trim()) return { ok: true };
+  // Zu schnelles Absenden (< 3 s nach Laden) → Bot.
+  const started = Number(form.get("t") ?? 0);
+  if (started && Date.now() - started < 3000) return { ok: true };
+
+  const h = await headers();
+  const ip = (h.get("x-forwarded-for") ?? "").split(",")[0].trim() || h.get("x-real-ip") || "unknown";
+  const ipHash = createHash("sha256").update(ip + (process.env.DATABASE_URL ?? "")).digest("hex").slice(0, 32);
+  if (limited(ipHash)) return { error: "Zu viele Anfragen. Bitte versuchen Sie es später erneut oder schreiben Sie uns per WhatsApp." };
+
+  const raw = Object.fromEntries(["kind", "name", "phone", "email", "company", "vehicle", "service", "location", "message", "consent"].map((k) => [k, form.get(k) ?? undefined]));
+  const parsed = schema.safeParse(raw);
+  if (!parsed.success) {
+    const fieldErrors: Record<string, string> = {};
+    for (const issue of parsed.error.issues) fieldErrors[String(issue.path[0])] ??= issue.message;
+    return { error: "Bitte prüfen Sie die markierten Felder.", fieldErrors };
+  }
+  const d = parsed.data;
+
+  const files = form.getAll("images").filter((f): f is File => f instanceof File && f.size > 0);
+  if (files.length > MAX_FILES) return { error: `Maximal ${MAX_FILES} Bilder pro Anfrage.` };
+
+  const folder = `${new Date().toISOString().slice(0, 10)}-${randomBytes(4).toString("hex")}`;
+  const images: string[] = [];
+  for (const f of files) {
+    try {
+      images.push(await savePrivateImage(f, folder));
+    } catch (e) {
+      return { error: `Bild „${f.name}“: ${(e as Error).message}` };
+    }
+  }
+
+  const inquiry = await prisma.inquiry.create({
+    data: {
+      kind: d.kind,
+      name: d.name,
+      phone: d.phone,
+      email: d.email,
+      company: d.company || null,
+      vehicle: d.vehicle || null,
+      service: d.service || null,
+      location: d.location || null,
+      message: d.message,
+      images,
+      ipHash,
+      sourceUrl: h.get("referer")?.slice(0, 300) ?? null,
+    },
+  });
+
+  try {
+    const sent = await sendInquiryMail({ ...d, id: inquiry.id, images });
+    if (sent) await prisma.inquiry.update({ where: { id: inquiry.id }, data: { mailSent: true } });
+  } catch (err) {
+    // Anfrage ist gespeichert und im Admin sichtbar – Mailfehler nur protokollieren.
+    console.error("[inquiry] Mailversand fehlgeschlagen", err);
+  }
+
+  return { ok: true };
+}
