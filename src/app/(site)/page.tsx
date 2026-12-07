@@ -44,7 +44,7 @@ export default async function HomePage() {
       <section data-theme="dark" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink pt-[var(--header-h)]" aria-label="Einleitung">
         <div className="absolute inset-0">
           <Media src={s.heroPoster} alt="" priority sizes="100vw" />
-          {heroVideo && <LazyVideo src={heroVideo} label="Hintergrundvideo" className="grayscale contrast-[1.12] brightness-[1.2]" />}
+          {heroVideo && <LazyVideo src={heroVideo} label="Hintergrundvideo" className="contrast-[1.05] saturate-[1.08]" />}
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink/75 via-ink/25 to-transparent" />
           <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/70 to-transparent" />
