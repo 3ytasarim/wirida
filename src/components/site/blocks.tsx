@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SlitFaq } from "./faq";
 import { W_MARK } from "./logo-paths";
-import { Container, Eyebrow, JsonLd } from "@/components/ui/primitives";
+import { Container, JsonLd } from "@/components/ui/primitives";
 import { Media } from "@/components/ui/media";
 import { WhatsAppIcon } from "./whatsapp";
 import { NoiseSmoke } from "@/components/ui/noise-smoke";
@@ -50,8 +50,7 @@ export function PageHero({ eyebrow, title, text, image, visual, aside, crumbs }:
             </ol>
           </nav>
         )}
-        <Eyebrow className="fade-in">{eyebrow}</Eyebrow>
-        <HeroTitle lines={[title]} delay={-300} className="mt-6 max-w-5xl font-wide display-lg font-semibold uppercase" />
+        <HeroTitle lines={[title]} delay={-300} className="max-w-5xl font-wide display-lg font-semibold uppercase" />
         {text && (
           <p className="fade-in mt-7 max-w-2xl text-lg leading-relaxed text-white/70" style={{ ["--d" as string]: "220ms" }}>
             {text}
@@ -121,8 +120,7 @@ export function CtaBand({ whatsapp, title = "Schaden? Wir kümmern uns.", text =
           </svg>
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <Eyebrow tone="ink">Schadenmeldung</Eyebrow>
-              <h2 className="cta-title mt-7 font-wide text-[clamp(2.3rem,5.6vw,5.25rem)] leading-[0.92] font-semibold text-balance uppercase hyphens-none">{title}</h2>
+              <h2 className="cta-title font-wide display-md font-semibold text-balance uppercase hyphens-none">{title}</h2>
               <p className="cta-text mt-7 max-w-lg text-lg leading-relaxed">{text}</p>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row">
                 <Link href="/schaden-melden" data-cta="cta-band-schaden" className="cta-btn group inline-flex min-h-14 items-center justify-between gap-6 rounded-full pr-2 pl-7 text-[12px] font-semibold tracking-[0.16em] uppercase">

@@ -1,4 +1,4 @@
-import { Container, Eyebrow, JsonLd } from "@/components/ui/primitives";
+import { Container, JsonLd } from "@/components/ui/primitives";
 import { CtaBand, PageHero } from "@/components/site/blocks";
 import { SqueezeCarousel } from "@/components/ui/squeeze-carousel";
 import { PerspectiveGallery } from "@/components/ui/perspective-gallery";
@@ -32,8 +32,7 @@ export default async function AboutPage() {
       <section className="py-20 sm:py-28">
         <Container className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <Eyebrow>Unser Anspruch</Eyebrow>
-            <h2 className="reveal mt-5 font-wide display-md font-semibold uppercase">
+            <h2 className="reveal font-wide display-md font-semibold uppercase">
               Höchste Qualität. <span className="text-chrome">Unkomplizierte Abwicklung.</span>
             </h2>
           </div>
@@ -67,8 +66,7 @@ export default async function AboutPage() {
         <Container>
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <Eyebrow>Einblicke</Eyebrow>
-              <h2 id="einblicke-title" className="reveal mt-5 font-wide display-md font-semibold uppercase">
+              <h2 id="einblicke-title" className="reveal font-wide display-md font-semibold uppercase">
                 Sieben Bereiche. <span className="block text-chrome">Ein Haus.</span>
               </h2>
             </div>
@@ -85,8 +83,7 @@ export default async function AboutPage() {
 
       <section className="py-24 sm:py-32">
         <Container>
-          <Eyebrow>Werte</Eyebrow>
-          <h2 className="reveal mt-5 font-wide display-md font-semibold uppercase">Wofür wir stehen.</h2>
+          <h2 className="reveal font-wide display-md font-semibold uppercase">Wofür wir stehen.</h2>
           <PerspectiveGallery label="Unsere Werte" items={VALUES.map(([title, text]) => ({ title, text }))} className="mt-14" />
         </Container>
       </section>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
-import { Container, Eyebrow, JsonLd } from "@/components/ui/primitives";
+import { Container, JsonLd } from "@/components/ui/primitives";
 import { MapVisual } from "@/components/home/map-visual";
 import { GeoTitle, coordsOf, mapSlug } from "@/components/home/location-card";
 import { CtaBand, PageHero } from "@/components/site/blocks";
@@ -45,9 +45,6 @@ function LocationCard({ l, index, fallbackPhone, fallbackEmail }: { l: Loc; inde
     <article className="group relative overflow-hidden rounded-[22px] border border-white/10 bg-ink-2">
       <div className="geo-card @container relative isolate aspect-[4/3] overflow-hidden border-b border-white/10 sm:aspect-[16/10]" style={{ ["--d" as string]: `${index * 180}ms` }}>
         <MapVisual slug={mapSlug(l.slug)} lat={lat} lng={lng} />
-        <Eyebrow index={String(index + 1).padStart(2, "0")} className="absolute top-7 left-7 sm:top-9 sm:left-9">
-          Standort
-        </Eyebrow>
         <span className="absolute bottom-7 left-7 font-wide text-[clamp(2rem,11.5cqi,4.75rem)] leading-[0.9] font-semibold uppercase sm:bottom-9 sm:left-9">
           <GeoTitle city={l.city} />
         </span>

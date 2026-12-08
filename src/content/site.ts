@@ -114,10 +114,17 @@ export const FAQ_SEEDS: { scope: string; question: string; answer: string }[] = 
 ];
 
 /** Hauptnavigation. Leistungen werden dynamisch aus der Datenbank ergänzt. */
-export const NAV = [
+export type NavItem = { href: string; label: string; children?: { href: string; label: string; text: string }[] };
+export const NAV: NavItem[] = [
   { href: "/leistungen", label: "Leistungen" },
-  { href: "/business", label: "Business" },
+  { href: "/business", label: "Geschäftskunden" },
   { href: "/ueber-uns", label: "Über WIRIDA" },
-  { href: "/standorte", label: "Standorte" },
-  { href: "/blog", label: "Blog" },
+  {
+    href: "/schaden-melden",
+    label: "Kontakt",
+    children: [
+      { href: "/schaden-melden", label: "Kontakt", text: "Anfrage, Schadenmeldung, Rückruf" },
+      { href: "/standorte", label: "Standorte", text: "Tamm & Heilbronn – Adressen, Öffnungszeiten" },
+    ],
+  },
 ];

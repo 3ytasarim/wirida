@@ -79,7 +79,7 @@ export function SectionTitle({ eyebrow, title, text, index, className, as: Tag =
   return (
     <div className={cn("max-w-3xl", className)}>
       {eyebrow && <Eyebrow index={index}>{eyebrow}</Eyebrow>}
-      <Tag className="reveal mt-5 font-wide display-md font-semibold uppercase">{title}</Tag>
+      <Tag className={cn("reveal font-wide display-md font-semibold uppercase", eyebrow && "mt-5")}>{title}</Tag>
       {text && <p className="reveal mt-6 max-w-2xl text-lg leading-relaxed text-white/65" style={{ ["--d" as string]: "80ms" }}>{text}</p>}
     </div>
   );

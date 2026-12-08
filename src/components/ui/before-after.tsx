@@ -20,7 +20,8 @@ function sweepAt(u: number) {
   return lerp(8, 50, ease((u - 0.78) / 0.22));
 }
 
-export function BeforeAfter({ before, after, title, className }: { before: string; after: string; title: string; className?: string }) {
+/** `fill`: füllt den positionierten Elternrahmen (Hintergrund-Einsatz), sonst 4:3-Karte. */
+export function BeforeAfter({ before, after, title, className, fill }: { before: string; after: string; title: string; className?: string; fill?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const top = useRef<HTMLDivElement>(null);
   const line = useRef<HTMLDivElement>(null);
@@ -110,7 +111,7 @@ export function BeforeAfter({ before, after, title, className }: { before: strin
   };
 
   return (
-    <figure data-theme="dark" className={cn("relative w-full", className)}>
+    <figure data-theme="dark" className={cn(fill ? "absolute inset-0" : "relative w-full", className)}>
       <div
         ref={root}
         role="group"
@@ -125,21 +126,36 @@ export function BeforeAfter({ before, after, title, className }: { before: strin
         onPointerUp={() => (sim.current.drag = false)}
         onPointerCancel={() => (sim.current.drag = false)}
         onDoubleClick={() => set(50)}
-        className="relative aspect-[4/3] w-full cursor-ew-resize touch-pan-y overflow-hidden bg-ink-3 select-none"
+        className={cn("relative w-full cursor-ew-resize touch-pan-y overflow-hidden select-none", fill ? "h-full bg-ink" : "aspect-[4/3] bg-ink-3")}
       >
         <Media src={after} alt={`${title} – nachher`} sizes="(min-width:1024px) 50vw, 100vw" label={after ? undefined : "Nachher"} />
         <div ref={top} className="absolute inset-0 will-change-[clip-path]" style={{ clipPath: "inset(0 50% 0 0)" }}>
           <Media src={before} alt={`${title} – vorher`} sizes="(min-width:1024px) 50vw, 100vw" label={before ? undefined : "Vorher"} className={before ? "" : "brightness-75"} />
         </div>
 
-        <span aria-hidden className="pointer-events-none absolute top-4 left-4 z-[5] bg-black/45 px-2.5 py-1 text-[10px] font-semibold tracking-[0.25em] text-white uppercase backdrop-blur">
-          Vorher
-        </span>
-        <span aria-hidden className="pointer-events-none absolute top-4 right-4 z-[5] bg-white/85 px-2.5 py-1 text-[10px] font-semibold tracking-[0.25em] text-ink uppercase">
-          Nachher
-        </span>
+        {!fill && (
+          <>
+            <span aria-hidden className="pointer-events-none absolute top-4 left-4 z-[25] bg-black/45 px-2.5 py-1 text-[10px] font-semibold tracking-[0.25em] text-white uppercase backdrop-blur">
+              Vorher
+            </span>
+            <span aria-hidden className="pointer-events-none absolute top-4 right-4 z-[25] bg-white/85 px-2.5 py-1 text-[10px] font-semibold tracking-[0.25em] text-ink uppercase">
+              Nachher
+            </span>
+          </>
+        )}
 
-        <div ref={line} className="pointer-events-none absolute inset-y-0 z-10 -ml-px w-0.5 bg-white shadow-[0_0_18px_rgb(255_255_255/0.6)]" style={{ left: "50%" }}>
+        <div ref={line} className="pointer-events-none absolute inset-y-0 z-30 -ml-px w-0.5 bg-white shadow-[0_0_18px_rgb(255_255_255/0.6)]" style={{ left: "50%" }}>
+          {fill && (
+            <>
+              {/* Etiketten wandern mit der Trennlinie */}
+              <span aria-hidden className="absolute top-1/2 right-full mt-12 mr-3 bg-black/55 px-2.5 py-1 text-[10px] font-semibold tracking-[0.25em] whitespace-nowrap text-white uppercase backdrop-blur">
+                Vorher
+              </span>
+              <span aria-hidden className="absolute top-1/2 left-full mt-12 ml-3 bg-white/85 px-2.5 py-1 text-[10px] font-semibold tracking-[0.25em] whitespace-nowrap text-ink uppercase">
+                Nachher
+              </span>
+            </>
+          )}
           <button
             ref={handle}
             type="button"

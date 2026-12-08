@@ -23,6 +23,9 @@ export function Header({ services, phone }: Props) {
   const [svc, setSvc] = useState(0);
   const [mobileSvc, setMobileSvc] = useState(false);
   const [hover, setHover] = useState<number | null>(null);
+  const [sub, setSub] = useState<number | null>(null);
+  const [mobileSub, setMobileSub] = useState<number | null>(null);
+  const subTimer = useRef<number>(0);
   const navRef = useRef<HTMLDivElement>(null);
   const items = useRef<(HTMLElement | null)[]>([]);
   const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
@@ -42,18 +45,28 @@ export function Header({ services, phone }: Props) {
     setOpen(false);
     setMega(false);
     setMobileSvc(false);
+    setSub(null);
+    setMobileSub(null);
   }
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && (setOpen(false), setMega(false));
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && (setOpen(false), setMega(false), setSub(null));
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [open]);
 
+  // Untermenü schließt bei Klick/Tipp außerhalb der Navigation (Tastatur & Touch)
+  useEffect(() => {
+    if (sub === null) return;
+    const out = (e: PointerEvent) => !navRef.current?.contains(e.target as Node) && setSub(null);
+    document.addEventListener("pointerdown", out);
+    return () => document.removeEventListener("pointerdown", out);
+  }, [sub]);
+
   const active = useCallback((href: string) => pathname === href || pathname.startsWith(href + "/"), [pathname]);
-  const activeIdx = NAV.findIndex((n) => active(n.href));
-  const target = hover ?? (mega ? 0 : activeIdx);
+  const activeIdx = NAV.findIndex((n) => active(n.href) || !!n.children?.some((c) => active(c.href)));
+  const target = hover ?? (mega ? 0 : sub ?? activeIdx);
 
   // Gleitende Hervorhebung: misst das Ziel-Element in der Navigationskapsel
   useLayoutEffect(() => {
@@ -71,6 +84,15 @@ export function Header({ services, phone }: Props) {
     window.clearTimeout(closeTimer.current);
     closeTimer.current = window.setTimeout(() => setMega(false), 160);
   };
+  const openSub = (i: number) => {
+    window.clearTimeout(subTimer.current);
+    setMega(false);
+    setSub(i);
+  };
+  const closeSubSoon = () => {
+    window.clearTimeout(subTimer.current);
+    subTimer.current = window.setTimeout(() => setSub(null), 160);
+  };
 
   // Über dem Video-Hero der Startseite bleibt der Kopf in beiden Themes dunkel.
   const overDarkHero = pathname === "/" && !scrolled && !mega && !open;
@@ -86,12 +108,13 @@ export function Header({ services, phone }: Props) {
             <Logo className="h-7 w-auto sm:h-8" />
           </Link>
 
-          {/* Navigationskapsel (Desktop) */}
+          <div className="relative z-10 flex items-center gap-1 sm:gap-1.5 lg:gap-3">
+          {/* Navigationskapsel (Desktop) – rechtsbündig neben den Aktionen */}
           <nav aria-label="Hauptnavigation" className="hidden lg:block">
-            <div ref={navRef} className="hd-nav relative flex items-center rounded-full p-1" onMouseLeave={() => setHover(null)}>
+            <div ref={navRef} className="hd-nav relative flex items-center p-1" onMouseLeave={() => setHover(null)}>
               <span
                 aria-hidden
-                className="hd-pill absolute top-1 bottom-1 left-0 rounded-full"
+                className="hd-pill absolute top-1 bottom-1 left-0"
                 style={{ transform: `translateX(${pill?.x ?? 0}px)`, width: pill?.w ?? 0, opacity: pill ? 1 : 0 } as CSSProperties}
               />
               {NAV.map((n, i) =>
@@ -112,6 +135,37 @@ export function Header({ services, phone }: Props) {
                     {n.label}
                     <Plus className={cn("size-3 transition-transform duration-500", mega && "rotate-45")} aria-hidden />
                   </button>
+                ) : n.children ? (
+                  <div key={n.href} className="relative" onMouseEnter={() => (setHover(i), openSub(i))} onMouseLeave={closeSubSoon}>
+                    <button
+                      ref={(el) => {
+                        items.current[i] = el;
+                      }}
+                      type="button"
+                      aria-expanded={sub === i}
+                      aria-controls={`sub-${i}`}
+                      onClick={() => openSub(i)}
+                      className={cn("hd-link", (n.children.some((c) => active(c.href)) || sub === i) && "is-on")}
+                    >
+                      {n.label}
+                      <Plus className={cn("size-3 transition-transform duration-500", sub === i && "rotate-45")} aria-hidden />
+                    </button>
+                    <div id={`sub-${i}`} data-open={sub === i ? "" : undefined} inert={sub !== i} className="hd-sub absolute top-full right-0 pt-3">
+                      <ul className="hd-sub-in w-80 border border-white/10 p-1.5">
+                        {n.children.map((c, j) => (
+                          <li key={c.href} className="hd-mi" style={{ "--i": j } as CSSProperties}>
+                            <Link href={c.href} aria-current={pathname === c.href ? "page" : undefined} className="group/sub flex items-center gap-4 px-4 py-3 transition-colors hover:bg-white/[0.06]">
+                              <span className="min-w-0 flex-1">
+                                <span className="block font-semiwide text-[14px] font-semibold text-paper">{c.label}</span>
+                                <span className="mt-0.5 block text-[12.5px] text-mute">{c.text}</span>
+                              </span>
+                              <ArrowUpRight className="size-4 -translate-x-1 opacity-40 transition-all duration-300 group-hover/sub:translate-x-0 group-hover/sub:opacity-100" aria-hidden />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
                 ) : (
                   <Link
                     key={n.href}
@@ -119,7 +173,7 @@ export function Header({ services, phone }: Props) {
                       items.current[i] = el;
                     }}
                     href={n.href}
-                    onMouseEnter={() => (setHover(i), setMega(false))}
+                    onMouseEnter={() => (setHover(i), setMega(false), setSub(null))}
                     aria-current={active(n.href) ? "page" : undefined}
                     className={cn("hd-link", active(n.href) && "is-on")}
                   >
@@ -129,25 +183,13 @@ export function Header({ services, phone }: Props) {
               )}
             </div>
           </nav>
-
-          <div className="relative z-10 flex items-center gap-1 sm:gap-1.5">
+          <div className="flex items-center gap-1 sm:gap-1.5">
             {tel && (
               <a href={tel} aria-label={`Anrufen: ${phone}`} title={phone} className="hd-icon hidden xl:grid" data-cta="header-phone">
                 <Phone className="size-4" aria-hidden />
               </a>
             )}
             <ThemeToggle />
-            <Link href="/schaden-melden" data-cta="header-schaden-melden" className="hd-cta group hidden sm:inline-flex lg:hidden xl:inline-flex">
-              <span className="relative overflow-hidden">
-                <span className="hd-cta-t block">Schaden melden</span>
-                <span aria-hidden className="hd-cta-t hd-cta-t2 absolute inset-0 block">
-                  Schaden melden
-                </span>
-              </span>
-              <span className="grid size-7 place-items-center rounded-full bg-ink text-paper transition-transform duration-500 group-hover:rotate-45">
-                <ArrowUpRight className="size-3.5" aria-hidden />
-              </span>
-            </Link>
             <button
               type="button"
               aria-label={open ? "Menü schließen" : "Menü öffnen"}
@@ -162,6 +204,7 @@ export function Header({ services, phone }: Props) {
               </span>
             </button>
           </div>
+          </div>
         </div>
 
         {/* ── Mega-Menü Leistungen (Desktop) ───────────────── */}
@@ -173,7 +216,7 @@ export function Header({ services, phone }: Props) {
           onMouseLeave={closeMegaSoon}
           className="hd-mega absolute inset-x-0 top-full hidden pt-3 lg:block"
         >
-          <div className="hd-mega-in grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-3 rounded-[28px] border border-white/10 p-3">
+          <div className="hd-mega-in grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-3 border border-white/10 p-3">
             <ul className="grid content-start p-3">
               <li className="mb-3 flex items-baseline justify-between px-4 text-[11px] font-semibold tracking-[0.3em] text-mute uppercase">
                 <span>Leistungen</span>
@@ -185,7 +228,7 @@ export function Header({ services, phone }: Props) {
                     href={`/leistungen/${s.slug}`}
                     onMouseEnter={() => setSvc(i)}
                     onFocus={() => setSvc(i)}
-                    className={cn("group/mi flex items-center gap-5 rounded-2xl px-4 py-3 transition-colors", svc === i ? "bg-white/[0.06]" : "hover:bg-white/[0.03]")}
+                    className={cn("group/mi flex items-center gap-5 px-4 py-3 transition-colors", svc === i ? "bg-white/[0.06]" : "hover:bg-white/[0.03]")}
                   >
                     <span className="w-6 text-[11px] font-semibold tracking-[0.2em] text-mute tabular-nums">{pad(i)}</span>
                     <span className={cn("flex-1 font-semiwide text-[15px] font-semibold transition-colors", svc === i ? "text-paper" : "text-white/70")}>{s.title}</span>
@@ -194,7 +237,7 @@ export function Header({ services, phone }: Props) {
                 </li>
               ))}
             </ul>
-            <div className="relative flex min-h-[26rem] flex-col overflow-hidden rounded-[20px] bg-ink-3" data-theme="dark">
+            <div className="relative flex min-h-[26rem] flex-col overflow-hidden bg-ink-3" data-theme="dark">
               {services.map((s, i) => (
                 <div key={s.slug} className={cn("hd-prev absolute inset-0", svc === i && "is-on")}>
                   <Media src={s.image} alt="" sizes="520px" imgClassName="object-cover" />
@@ -241,6 +284,26 @@ export function Header({ services, phone }: Props) {
                       </ul>
                     </div>
                   </>
+                ) : n.children ? (
+                  <>
+                    <button type="button" aria-expanded={mobileSub === i} onClick={() => setMobileSub((v) => (v === i ? null : i))} className="hd-mob-link w-full">
+                      <span className="hd-mob-num">{pad(i)}</span>
+                      <span className="flex-1 text-left">{n.label}</span>
+                      <Plus className={cn("size-6 transition-transform duration-500", mobileSub === i && "rotate-45")} aria-hidden />
+                    </button>
+                    <div className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]" style={{ gridTemplateRows: mobileSub === i ? "1fr" : "0fr" }}>
+                      <ul className="overflow-hidden">
+                        {n.children.map((c) => (
+                          <li key={c.href}>
+                            <Link href={c.href} className="flex min-h-12 items-center gap-4 py-2 pl-10 text-[15px] text-white/70 hover:text-paper">
+                              {c.label}
+                            </Link>
+                          </li>
+                        ))}
+                        <li className="pb-4" />
+                      </ul>
+                    </div>
+                  </>
                 ) : (
                   <Link href={n.href} aria-current={active(n.href) ? "page" : undefined} className="hd-mob-link">
                     <span className="hd-mob-num">{pad(i)}</span>
@@ -253,9 +316,9 @@ export function Header({ services, phone }: Props) {
           </ul>
         </nav>
         <div className="hd-mob-foot grid gap-3 border-t border-white/10 p-5 sm:p-8">
-          <Link href="/schaden-melden" className="flex min-h-14 items-center justify-between rounded-full bg-paper pr-2 pl-6 text-sm font-semibold tracking-[0.14em] text-ink uppercase">
+          <Link href="/schaden-melden" className="flex min-h-14 items-center justify-between bg-paper pr-2 pl-6 text-sm font-semibold tracking-[0.14em] text-ink uppercase">
             Schaden melden
-            <span className="grid size-10 place-items-center rounded-full bg-ink text-paper">
+            <span className="grid size-10 place-items-center bg-ink text-paper">
               <ArrowUpRight className="size-4" aria-hidden />
             </span>
           </Link>

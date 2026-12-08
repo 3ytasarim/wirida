@@ -1,4 +1,4 @@
-import { Btn, Container, Eyebrow, JsonLd, SectionTitle } from "@/components/ui/primitives";
+import { Btn, Container, JsonLd, SectionTitle } from "@/components/ui/primitives";
 import { CtaBand, FaqSection, PageHero } from "@/components/site/blocks";
 import { VehicleSim } from "@/components/site/vehicle-sim";
 import { getFaqs, getPageSeo } from "@/lib/data";
@@ -24,7 +24,7 @@ export default async function BusinessPage() {
 
       <section className="py-20 sm:py-28">
         <Container>
-          <SectionTitle eyebrow="Für wen" title="Lösungen für Ihre Branche." text="Ob einzelner Schadenfall oder ganze Flotte – wir passen Abläufe, Kommunikation und Konditionen an Ihr Unternehmen an." />
+          <SectionTitle title="Lösungen für Ihre Branche." text="Ob einzelner Schadenfall oder ganze Flotte – wir passen Abläufe, Kommunikation und Konditionen an Ihr Unternehmen an." />
           <SegmentPanel segments={BUSINESS_SEGMENTS} />
         </Container>
       </section>
@@ -32,8 +32,7 @@ export default async function BusinessPage() {
       <section className="brushed py-24 sm:py-32">
         <Container className="grid gap-14 lg:grid-cols-2">
           <div>
-            <Eyebrow tone="ink">Ihr Vorteil</Eyebrow>
-            <h2 className="reveal mt-6 font-wide display-md font-semibold uppercase">Weniger Standzeit. Mehr Planbarkeit.</h2>
+            <h2 className="reveal font-wide display-md font-semibold uppercase">Weniger Standzeit. Mehr Planbarkeit.</h2>
           </div>
           <ul className="grid gap-6">
             {[
@@ -56,8 +55,7 @@ export default async function BusinessPage() {
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent" />
         <Container className="relative flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <Eyebrow>Kooperation</Eyebrow>
-            <h2 className="reveal mt-5 font-wide display-md font-semibold uppercase">Lassen Sie uns über Ihr Servicekonzept sprechen.</h2>
+            <h2 className="reveal font-wide display-md font-semibold uppercase">Lassen Sie uns über Ihr Servicekonzept sprechen.</h2>
           </div>
           <Btn href="/schaden-melden?anliegen=business" data-cta="business-anfrage">
             Business-Anfrage

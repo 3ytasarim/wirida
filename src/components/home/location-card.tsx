@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { Eyebrow } from "@/components/ui/primitives";
 import { MapVisual } from "./map-visual";
 
 /** Standorte mit Kartenbild unter /public/maps (einmalig aus OSM erzeugt). */
@@ -54,7 +53,7 @@ export function LocationCard({ l, index }: { l: { slug: string; city: string; st
       <MapVisual slug={mapSlug(l.slug)} lat={lat} lng={lng} tilt />
 
       <div className="relative flex h-full min-h-[28rem] flex-col justify-between gap-12 p-7 sm:min-h-[30rem] sm:p-9">
-        <Eyebrow index={String(index + 1).padStart(2, "0")}>Standort</Eyebrow>
+        <span aria-hidden />
         <div>
           <h3 className="font-wide text-[clamp(2rem,11.5cqi,4.75rem)] leading-[0.9] font-semibold uppercase">
             <GeoTitle city={l.city} />

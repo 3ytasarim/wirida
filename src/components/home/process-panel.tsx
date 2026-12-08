@@ -162,10 +162,25 @@ export function ProcessPanel() {
         {STEPS.map((s, i) => {
           const on = i === active;
           return (
-            <li key={s.title} className="reveal border-t border-white/10 last:border-b" style={{ ["--d" as string]: `${i * 110}ms` }}>
+            <li key={s.title} className="reveal relative border-t border-white/10 last:border-b" style={{ ["--d" as string]: `${i * 110}ms` }}>
               <button type="button" aria-expanded={on} aria-controls="ablauf-panel" onClick={() => choose(i)} className="group relative flex min-h-16 w-full items-start gap-5 py-6 text-left">
-                <span className={cn("relative grid size-11 shrink-0 place-items-center rounded-full border font-wide text-xs font-semibold transition duration-500", on ? "border-white bg-white text-ink shadow-[0_0_24px_rgb(var(--fg)/0.35)]" : "border-white/20 text-white/50 group-hover:border-white/50")}>
-                  {String(i + 1).padStart(2, "0")}
+                <span className={cn("relative z-10 grid size-11 shrink-0 place-items-center rounded-full border font-wide text-xs font-semibold transition duration-500", on ? "border-white bg-white text-ink shadow-[0_0_24px_rgb(var(--fg)/0.35)]" : i < active ? "border-white/60 bg-ink text-white" : "border-white/20 bg-ink text-white/50 group-hover:border-white/50")}>
+                  {/* Aktiver Schritt: Signal-Ring pulsiert nach außen */}
+                  {on && !reduce && (
+                    <motion.span key={run} aria-hidden className="absolute inset-0 rounded-full border border-white" initial={{ scale: 1, opacity: 0.7 }} animate={{ scale: 1.9, opacity: 0 }} transition={{ duration: 1.6, ease: EASE, repeat: Infinity, repeatDelay: 0.4 }} />
+                  )}
+                  <AnimatePresence mode="wait" initial={false}>
+                    {i < active ? (
+                      <motion.span key="ok" initial={{ scale: 0.4, opacity: 0, rotate: -45 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} exit={{ scale: 0.4, opacity: 0 }} transition={{ duration: 0.45, ease: EASE }}>
+                        <Check className="size-4" aria-hidden />
+                        <span className="sr-only">erledigt</span>
+                      </motion.span>
+                    ) : (
+                      <motion.span key="nr" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3, ease: EASE }}>
+                        {String(i + 1).padStart(2, "0")}
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
                 </span>
                 <span className="min-w-0 flex-1 pt-2">
                   <span className={cn("block font-semiwide text-xl font-semibold uppercase transition-colors duration-500", on ? "text-white" : "text-white/45 group-hover:text-white/75")}>{s.title}</span>
@@ -184,6 +199,20 @@ export function ProcessPanel() {
                   </span>
                 )}
               </button>
+              {/* Fortschritts-Schiene: verbindet die Schritte und läuft im Takt des Autoplays */}
+              {i < STEPS.length - 1 && (
+                <span aria-hidden className="pointer-events-none absolute hidden lg:block top-[4.25rem] -bottom-6 left-[1.375rem] w-px -translate-x-1/2 bg-white/10">
+                  <motion.span
+                    key={`${run}-${i < active ? "d" : on ? "a" : "o"}`}
+                    className="absolute inset-x-0 top-0 bg-gradient-to-b from-white/50 to-white"
+                    initial={{ height: i < active ? "100%" : "0%" }}
+                    animate={{ height: i < active || (on && !auto) ? (on ? "0%" : "100%") : on ? "100%" : "0%" }}
+                    transition={{ duration: on && auto ? STEP_MS / 1000 : 0.35, ease: on && auto ? "linear" : EASE }}
+                  >
+                    {on && auto && <span className="absolute -bottom-1 left-1/2 size-2 -translate-x-1/2 rounded-full bg-white shadow-[0_0_12px_3px_rgb(255_255_255/0.6)]" />}
+                  </motion.span>
+                </span>
+              )}
               {/* Mobil: Panel klappt unter dem aktiven Schritt auf */}
               <AnimatePresence initial={false}>
                 {on && (

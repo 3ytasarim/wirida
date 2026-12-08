@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowUpRight, Clock, FileText, Mail, MapPin, Phone } from "lucide-react";
-import { Container, Eyebrow, JsonLd } from "@/components/ui/primitives";
+import { Container, JsonLd } from "@/components/ui/primitives";
 import { HeroTitle } from "@/components/home/hero-title";
 import { MapVisual } from "@/components/home/map-visual";
 import { GeoTitle, coordsOf, mapSlug } from "@/components/home/location-card";
@@ -60,8 +60,7 @@ export default async function SchadenMeldenPage() {
 
           <div className="mt-14 grid gap-14 lg:mt-20 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
-              <Eyebrow>Kontakt</Eyebrow>
-              <HeroTitle lines={["Schaden", "melden."]} delay={200} className="mt-7 font-wide display-lg font-semibold uppercase" />
+              <HeroTitle lines={["Schaden", "melden."]} delay={200} className="font-wide display-lg font-semibold uppercase" />
               <p className="fade-up mt-8 max-w-md text-lg leading-relaxed text-white/65" style={{ "--d": "1100ms" } as CSSProperties}>
                 Wählen Sie den Weg, der Ihnen am liebsten ist. Mit Fotos geht es am schnellsten – wir melden uns mit einer ersten Einschätzung.
               </p>
@@ -108,8 +107,7 @@ export default async function SchadenMeldenPage() {
       {/* ── Standorte ── */}
       <section id="standorte" className="scroll-mt-[calc(var(--header-h)+1rem)] border-t border-white/[0.08] py-20 sm:py-28" aria-labelledby="ks-standorte">
         <Container>
-          <Eyebrow>Standorte</Eyebrow>
-          <h2 id="ks-standorte" className="reveal mt-5 font-wide display-md font-semibold uppercase">
+          <h2 id="ks-standorte" className="reveal font-wide display-md font-semibold uppercase">
             Vorbeikommen.
           </h2>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">

@@ -5,6 +5,7 @@ import { Btn, Container, Eyebrow, JsonLd } from "@/components/ui/primitives";
 import { BeforeAfter } from "@/components/ui/before-after";
 import { CtaBand, FaqSection } from "@/components/site/blocks";
 import { ServiceHero } from "@/components/site/service-hero";
+import { StickyCta } from "@/components/site/sticky-cta";
 import { WhatsAppIcon } from "@/components/site/whatsapp";
 import { getBeforeAfter, getService, getServices } from "@/lib/data";
 import { getSettings, whatsappLink } from "@/lib/settings";
@@ -45,11 +46,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <ServiceHero
-        index={idx}
-        total={all.length}
         title={sv.title}
         shortTitle={sv.shortTitle}
-        intro={sv.intro}
         slug={sv.slug}
         crumbs={[{ name: "Leistungen", href: "/leistungen" }, { name: sv.title, href: `/leistungen/${sv.slug}` }]}
         primary={{ label: "Schaden melden", href: `/schaden-melden?leistung=${sv.slug}`, cta: `service-${sv.slug}-hero` }}
@@ -61,6 +59,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           { label: "Anfrage", value: "Formular oder WhatsApp" },
         ]}
       />
+
+      <StickyCta href={`/schaden-melden?leistung=${sv.slug}`} anchorId="service-hero-cta" cta={`service-${sv.slug}-sticky`} aboveWhatsApp={!!wa} />
 
       <section className="py-20 sm:py-28">
         <Container className="grid gap-14 lg:grid-cols-12">
@@ -97,8 +97,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             items={sv.items}
             head={
               <>
-                <Eyebrow>Leistungsumfang</Eyebrow>
-                <h2 id="umfang" className="reveal mt-5 font-wide display-md font-semibold uppercase">
+                <h2 id="umfang" className="reveal font-wide display-md font-semibold uppercase">
                   Was wir für Sie tun.
                 </h2>
                 <p className="reveal mt-6 max-w-md leading-relaxed text-white/60">
@@ -113,8 +112,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {pairs.length > 0 && (
         <section className="py-20 sm:py-28" aria-labelledby="vorher-nachher">
           <Container>
-            <Eyebrow>Ergebnisse</Eyebrow>
-            <h2 id="vorher-nachher" className="reveal mt-5 font-wide display-md font-semibold uppercase">
+            <h2 id="vorher-nachher" className="reveal font-wide display-md font-semibold uppercase">
               Vorher. Nachher.
             </h2>
             <div className="mt-12 grid gap-8 md:grid-cols-2">
@@ -137,7 +135,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <Container className="flex items-center justify-between gap-6">
             <div className="min-w-0">
               <Eyebrow>Nächste Leistung</Eyebrow>
-              <p className="mt-4 font-wide text-2xl font-semibold uppercase hyphens-auto [overflow-wrap:break-word] transition-transform duration-500 group-hover:translate-x-2 sm:text-5xl">{next.title}</p>
+              <p className="mt-4 font-wide text-2xl font-semibold uppercase [overflow-wrap:break-word] transition-transform duration-500 group-hover:translate-x-2 sm:text-5xl">{next.title}</p>
             </div>
             <ArrowUpRight className="size-10 shrink-0 text-white/50 transition-all duration-500 group-hover:rotate-45 group-hover:text-paper" aria-hidden />
           </Container>

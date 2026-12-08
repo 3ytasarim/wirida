@@ -1,11 +1,10 @@
-import { Btn, Container, Eyebrow } from "@/components/ui/primitives";
+import { Btn, Container } from "@/components/ui/primitives";
 
 export default function NotFound() {
   return (
     <section className="flex min-h-[80svh] items-center pt-[var(--header-h)]">
       <Container>
-        <Eyebrow index="404">Seite nicht gefunden</Eyebrow>
-        <h1 className="mt-6 font-wide display-lg font-semibold uppercase">
+        <h1 className="font-wide display-lg font-semibold uppercase">
           <span className="text-chrome">Falsch abgebogen.</span>
         </h1>
         <p className="mt-6 max-w-lg text-lg text-white/65">Diese Seite gibt es nicht (mehr). Hier geht es weiter:</p>

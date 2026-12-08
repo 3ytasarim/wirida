@@ -1,7 +1,6 @@
 "use client";
 
 import { Fragment, useRef, type ReactNode } from "react";
-import { Eyebrow } from "@/components/ui/primitives";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 
 /*
@@ -52,7 +51,7 @@ function PromiseRow({ i, p, still, title, text }: { i: number; p: MotionValue<nu
   );
 }
 
-export function Manifesto({ years, aside }: { years: number | string; aside?: ReactNode }) {
+export function Manifesto({ aside }: { years?: number | string; aside?: ReactNode }) {
   const head = useRef<HTMLDivElement>(null);
   const foot = useRef<HTMLOListElement>(null);
   const still = !!useReducedMotion();
@@ -102,7 +101,6 @@ export function Manifesto({ years, aside }: { years: number | string; aside?: Re
         <span className="mf-rail" aria-hidden>
           <motion.span style={still ? undefined : { scaleY: scrollYProgress }} />
         </span>
-        <Eyebrow index={`${years}+`}>Jahre im Automobilbereich</Eyebrow>
         <p className="mf-text" aria-label={plain}>
           {sentence.map((t, i) => (
             <Fragment key={i}>

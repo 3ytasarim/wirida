@@ -83,7 +83,7 @@ export default async function LeistungenPage() {
 
       <section className="border-t border-white/[0.08] py-24 sm:py-32">
         <Container>
-          <SectionTitle eyebrow="Ablauf" title="Vom Schaden zur Übergabe." />
+          <SectionTitle title="Vom Schaden zur Übergabe." />
           <div className="mt-14">
             <ProcessSteps />
           </div>

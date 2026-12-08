@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { HeroTitle } from "@/components/home/hero-title";
-import { Btn, Container, Eyebrow } from "@/components/ui/primitives";
+import { Btn, Container } from "@/components/ui/primitives";
 import { VehicleSim } from "./vehicle-sim";
 import { WhatsAppIcon } from "./whatsapp";
 
@@ -36,29 +36,22 @@ function Rolling({ text, delay }: { text: string; delay: number }) {
 }
 
 export function ServiceHero({
-  index,
-  total,
   title,
   shortTitle,
-  intro,
   slug,
   crumbs,
   facts,
   primary,
   whatsapp,
 }: {
-  index: number;
-  total: number;
   title: string;
   shortTitle: string;
-  intro: string;
   slug: string;
   crumbs: { name: string; href: string }[];
   facts: Fact[];
   primary: { label: string; href: string; cta: string };
   whatsapp?: string | null;
 }) {
-  const nr = String(index + 1).padStart(2, "0");
   // Längstes Wort bestimmt die Titelgröße – lange deutsche Komposita dürfen nie überlaufen
   const longest = Math.max(...title.split(/\s+/).map((w) => w.length));
 
@@ -67,7 +60,7 @@ export function ServiceHero({
       {/* ── Fahrzeug-Render ── */}
       <div className="sx-stage relative overflow-hidden">
         <Container className="relative pt-[calc(var(--header-h)+1.25rem)]">
-          <nav aria-label="Brotkrumen" className="fade-in flex items-center justify-between gap-4 text-[11px] tracking-[0.18em] text-white/55 uppercase">
+          <nav aria-label="Brotkrumen" className="fade-in flex items-center gap-4 text-[11px] tracking-[0.18em] text-white/55 uppercase">
             <ol className="hidden flex-wrap items-center gap-2 sm:flex">
               <li>
                 <Link href="/" className="hover:text-paper">
@@ -89,12 +82,9 @@ export function ServiceHero({
                 </li>
               ))}
             </ol>
-            <span className="sx-count">
-              Leistung <b>{nr}</b> <span className="opacity-50">/ {String(total).padStart(2, "0")}</span>
-            </span>
           </nav>
           <div className="sx-par mx-auto mt-4 max-w-[84rem] lg:-mt-4">
-            <VehicleSim slug={slug} caption={`Abb. ${nr} — ${shortTitle}`} />
+            <VehicleSim slug={slug} caption={shortTitle} />
           </div>
         </Container>
       </div>
@@ -103,17 +93,16 @@ export function ServiceHero({
       <Container className="relative pt-10 pb-4 sm:pt-14">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="@container min-w-0 lg:col-span-8">
-            <Eyebrow index={nr}>Leistung</Eyebrow>
             <HeroTitle
               lines={[title]}
               delay={600}
-              className="sx-title mt-7 font-wide display-lg font-semibold text-balance uppercase"
+              className="sx-title font-wide display-lg font-semibold text-balance uppercase"
               style={{ "--L": longest } as CSSProperties}
             />
           </div>
-          <div className="fade-up lg:col-span-4 lg:pb-2" style={{ "--d": "1500ms" } as CSSProperties}>
-            <p className="max-w-md text-lg leading-relaxed text-white/70">{intro}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          {/* CTA rechts – läuft beim Scrollen als StickyCta weiter */}
+          <div id="service-hero-cta" className="fade-up lg:col-span-4 lg:pb-2" style={{ "--d": "1500ms" } as CSSProperties}>
+            <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
               <Btn href={primary.href} data-cta={primary.cta}>
                 {primary.label}
               </Btn>
