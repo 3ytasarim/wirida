@@ -1,6 +1,6 @@
 import { Container, JsonLd } from "@/components/ui/primitives";
 import { CtaBand, PageHero } from "@/components/site/blocks";
-import { SqueezeCarousel } from "@/components/ui/squeeze-carousel";
+// import { SqueezeCarousel } from "@/components/ui/squeeze-carousel"; // Werkstattbereiche-Sektion ausgeblendet
 import { NotchedCard } from "@/components/ui/notched-card";
 import { STOCK_SERVICE_IMAGES } from "@/content/stock";
 import { StatsBand } from "@/components/ui/stats-band";
@@ -53,6 +53,7 @@ export default async function AboutPage() {
       <section className="pb-20 sm:pb-28" aria-label="WIRIDA in Zahlen">
         <Container>
           <StatsBand
+            className="sb-center"
             stats={[
               { value: Number.parseInt(s.years, 10) || 30, suffix: "+", label: "Jahre Erfahrung", detail: "im Automobilbereich – Wissen, das in jede Reparatur einfließt." },
               { value: services.length, label: "Geschäftsbereiche", detail: "von Karosserie & Lack bis Mobilität – alles unter einem Dach." },
@@ -63,6 +64,7 @@ export default async function AboutPage() {
         </Container>
       </section>
 
+      {/* ── WERKSTATTBEREICHE („Sieben Bereiche. Ein Haus.“) – vorerst ausgeblendet (Kundenwunsch 2026-12-09), zum Einblenden Kommentar entfernen
       <section className="border-t border-white/[0.08] py-24 sm:py-32" aria-labelledby="einblicke-title">
         <Container>
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -81,6 +83,7 @@ export default async function AboutPage() {
           </div>
         </Container>
       </section>
+      ── */}
 
       <section className="py-24 sm:py-32">
         <Container>

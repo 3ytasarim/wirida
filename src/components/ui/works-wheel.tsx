@@ -43,8 +43,9 @@ const STEP = 40; // degrees between cards on the drum
 const DRUM = 2.22; // drum radius, in card heights - and everything below likewise
 const LENS = 2.7; // perspective distance
 const RING_R = 1.14; // ring radius
-const BOW = 1.82;
+const BOW = 0; // WIRIDA: Original 1.82 (Bogen nach links) – Karten laufen gerade von unten nach oben
 const TITLE = 0.124; // ring label and front-card title
+const SIDE_TITLE = 0.085; // WIRIDA: Schritt-Titel links kleiner, damit er nicht auf die Karte läuft
 const INDEX = 0.04; // the index down the right-hand side
 const CULL = 1.6;
 
@@ -111,7 +112,7 @@ export function WorksWheel({ items, label = "Works '26", action = "View", classN
     const drumR = cardH * DRUM;
     const ringR = cardH * RING_R;
     const ringScale = count ? clamp((((2 * Math.PI * ringR) / count) * 0.82) / (cardW || 1), 0.16, 1) : 1;
-    return { cardW, cardH, ringR, ringScale, drumR, bow: cardH * BOW, depth: cardH * LENS, title: cardH * TITLE, index: cardH * INDEX };
+    return { cardW, cardH, ringR, ringScale, drumR, bow: cardH * BOW, depth: cardH * LENS, title: cardH * TITLE, side: cardH * SIDE_TITLE, sideMax: Math.max(120, w / 2 - cardW / 2 - 32 - (w >= 1024 ? Math.max(48, (w - 1440) / 2 + 48) : w >= 640 ? Math.max(32, (w - 1440) / 2 + 32) : 20)), index: cardH * INDEX };
   }, [stage, count]);
 
   React.useEffect(() => {
@@ -133,7 +134,7 @@ export function WorksWheel({ items, label = "Works '26", action = "View", classN
 
       for (let i = 0; i < count; i++) {
         const d = i - pos;
-        const drumDeg = d * STEP;
+        const drumDeg = -d * STEP; // WIRIDA: negativ – die nächste Karte kommt von unten nach oben
         const card = cardRefs.current[i];
         if (card) {
           card.style.transform = place(d * (360 / count), drumDeg, ringR, drumR, bow, m);
@@ -264,7 +265,7 @@ export function WorksWheel({ items, label = "Works '26", action = "View", classN
       <div ref={labelRef} className="pointer-events-none absolute inset-0 grid place-items-center font-wide font-semibold tracking-tight uppercase" style={{ fontSize: metrics.title }}>
         {label}
       </div>
-      <div ref={titleRef} className="pointer-events-none absolute top-1/2 left-[8%] -translate-y-1/2 font-wide font-semibold tracking-tight uppercase opacity-0" style={{ fontSize: metrics.title }}>
+      <div ref={titleRef} className="pointer-events-none absolute top-1/2 left-[max(1.25rem,calc((100%-1440px)/2+1.25rem))] -translate-y-1/2 font-wide sm:left-[max(2rem,calc((100%-1440px)/2+2rem))] lg:left-[max(3rem,calc((100%-1440px)/2+3rem))] font-semibold tracking-tight uppercase opacity-0" style={{ fontSize: metrics.side, maxWidth: metrics.sideMax }}>
         {items[active]?.title}
       </div>
 

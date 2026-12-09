@@ -1393,10 +1393,10 @@ select.field option {
 .cta-plate {
   color: var(--color-ink);
   box-shadow: 0 50px 120px -50px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.6);
-  clip-path: inset(8% 30% 8% 30% round 28px);
-  transition: clip-path 1.3s var(--ease-out-expo), opacity 0.6s ease, transform 1.3s var(--ease-out-expo);
+  /* Kein clip-path-Aufzug mehr: zusammen mit der WebGL-Fläche ließ Chrome Teile des Textes
+     ungezeichnet (waagerechte Schnittkante). Eingeblendet wird nur per .reveal (Deckkraft/Versatz). */
 }
-.cta-plate.is-in { clip-path: inset(0 0 0 0 round 28px); }
+.cta-content { transform: translateZ(0); }
 .cta-k, .cta-text { color: color-mix(in oklab, var(--color-ink) 84%, transparent); }
 .cta-plate .cta-step, .cta-title { text-shadow: 0 1px 0 color-mix(in oklab, var(--color-paper) 35%, transparent); }
 .cta-step { color: var(--color-ink); }
@@ -1431,10 +1431,8 @@ select.field option {
 .cta-step:last-child { border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 28%, transparent); }
 .cta-plate.is-in .cta-step { opacity: 1; transform: none; }
 .cta-num { color: transparent; -webkit-text-stroke: 1.2px color-mix(in oklab, var(--color-ink) 85%, transparent); }
-.no-js .cta-plate { clip-path: none; }
 .no-js .cta-step { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .cta-plate { clip-path: none; transition: none; }
   .cta-step { opacity: 1; transform: none; transition: none; }
   .cta-sheen { animation: none; }
 }
@@ -1524,13 +1522,12 @@ select.field option {
 .mv-hero .mv-map { inset: -4% -4% -4% 12%; }
 /* Lamellen in der CTA-Platte: links (Text) zart, rechts kräftig */
 .cta-blinds {
-  /* Kein mix-blend-mode: Mischmodus über einer WebGL-Fläche ließ Chrome den Text darüber
-     beim Einblenden nicht neu zeichnen (Text/Button verschwanden). */
+  /* Weder mix-blend-mode noch mask-image über der WebGL-Fläche: beides ließ Chrome den Text
+     darüber teilweise nicht neu zeichnen. Die Abschwächung nach links übernimmt .cta-blinds-fade. */
   opacity: 0.55;
-  -webkit-mask-image: linear-gradient(100deg, rgb(0 0 0 / 0.35) 0%, rgb(0 0 0 / 0.6) 40%, rgb(0 0 0) 75%);
-  mask-image: linear-gradient(100deg, rgb(0 0 0 / 0.35) 0%, rgb(0 0 0 / 0.6) 40%, rgb(0 0 0) 75%);
 }
 .cta-blinds-light { display: none; }
+.cta-blinds-fade { background: linear-gradient(100deg, color-mix(in oklab, var(--color-paper) 60%, transparent) 0%, color-mix(in oklab, var(--color-paper) 35%, transparent) 40%, transparent 75%); }
 [data-theme="light"] .cta-blinds-dark { display: none; }
 [data-theme="light"] .cta-blinds-light { display: block; }
 
@@ -2016,5 +2013,60 @@ select.field option {
 .wk-shot-fix { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 
 /* Layered Text im Footer: so hoch wie die Linkspalten daneben */
-.lt.lt-sm { --lt-fs: 26px; --lt-h: 24px; --lt-x: 13px; }
-@media (min-width: 768px) { .lt.lt-sm { --lt-fs: 30px; --lt-h: 27px; --lt-x: 15px; } }
+.lt.lt-sm { --lt-fs: 20px; --lt-h: 18px; --lt-x: 10px; }
+@media (min-width: 768px) { .lt.lt-sm { --lt-fs: 22px; --lt-h: 20px; --lt-x: 11px; } }
+
+/* Kennzahlen zentriert (Über uns) */
+.sb-center .sb-stat { text-align: center; padding-inline: 0.75rem; }
+
+/* ── Bild-Laufband (adaptiert: 21st.dev „CTA with Marquee“, nur Bildteil) ── */
+.imq { --imq-gap: 1rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.imq-track { animation: imq var(--imq-dur, 30s) linear infinite; }
+.imq-rev { animation-direction: reverse; }
+.imq-row:hover .imq-track, .imq-row:focus-within .imq-track { animation-play-state: paused; }
+@keyframes imq { to { transform: translateX(calc(-100% - var(--imq-gap))); } }
+@media (prefers-reduced-motion: reduce) { .imq-track { animation: none; } }
+
+/* ── Kennzahlen als Drehzahlmesser ── */
+.gs-card {
+  border: 1px solid rgb(var(--fg) / 0.1);
+  border-radius: 18px;
+  background: radial-gradient(120% 80% at 50% 0%, rgb(var(--fg) / 0.06), transparent 60%), rgb(var(--fg) / 0.02);
+  transition: border-color 0.4s ease;
+}
+.gs-card:hover { border-color: rgb(var(--fg) / 0.22); }
+.gs-card circle { fill: none; }
+.gs-base { stroke: rgb(var(--fg) / 0.09); stroke-width: 6; stroke-linecap: round; }
+.gs-redzone { stroke: rgb(214 69 58 / 0.55); stroke-width: 6; }
+.gs-arc { stroke: var(--fg-hi); stroke-width: 6; stroke-linecap: round; }
+.gs-tick { stroke: rgb(var(--fg) / 0.35); stroke-width: 1.4; stroke-linecap: round; }
+.gs-tick.gs-red { stroke: rgb(214 69 58 / 0.9); }
+.gs-needle { transform-origin: 60px 60px; transform: rotate(-135deg); }
+.gs-needle line { stroke: rgb(214 69 58); stroke-width: 2.4; stroke-linecap: round; }
+.gs-hub { fill: var(--fg-hi) !important; stroke: rgb(var(--fg) / 0.25); stroke-width: 1.5; }
+.gs-needle-wrap { transform-origin: 60px 60px; }
+/* Leerlauf: Nadel zittert minimal, wie ein laufender Motor */
+.gs-idle .gs-needle-wrap { animation: gs-idle 0.32s ease-in-out infinite alternate; }
+@keyframes gs-idle { from { transform: rotate(-0.8deg); } to { transform: rotate(0.8deg); } }
+@media (prefers-reduced-motion: reduce) { .gs-idle .gs-needle-wrap { animation: none; } }
+
+/* Shine: ein breites Lichtband läuft deutlich sichtbar über die Schrift („ein Anspruch.“) */
+.text-shine {
+  background-image: linear-gradient(100deg, rgb(var(--fg) / 0.42) 0%, rgb(var(--fg) / 0.42) 34%, rgb(var(--fg) / 0.85) 42%, #fff 48%, #fff 52%, rgb(var(--fg) / 0.85) 58%, rgb(var(--fg) / 0.42) 66%, rgb(var(--fg) / 0.42) 100%);
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shine 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+[data-theme="light"] .text-shine {
+  background-image: linear-gradient(100deg, rgb(var(--fg) / 0.88) 0%, rgb(var(--fg) / 0.88) 34%, rgb(var(--fg) / 0.35) 44%, rgb(var(--fg) / 0.12) 50%, rgb(var(--fg) / 0.35) 56%, rgb(var(--fg) / 0.88) 66%, rgb(var(--fg) / 0.88) 100%);
+}
+@keyframes text-shine {
+  0% { background-position: 100% 0; }
+  75%, 100% { background-position: 0% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .text-shine { animation: none; background: none; color: var(--fg-hi); }
+}

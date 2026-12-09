@@ -383,7 +383,7 @@ export function GradientBlinds({
     const resize = () => {
       view.width = Math.max(1, box.clientWidth);
       view.height = Math.max(1, box.clientHeight);
-      view.ratio = Math.min(window.devicePixelRatio || 1, 2);
+      view.ratio = Math.min(window.devicePixelRatio || 1, 1.5); // WIRIDA: 1.5 statt 2 – weniger GPU-Last
       canvas.width = Math.max(1, Math.round(view.width * view.ratio));
       canvas.height = Math.max(1, Math.round(view.height * view.ratio));
       if (!light.ready) {

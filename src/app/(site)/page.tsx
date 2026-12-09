@@ -11,8 +11,9 @@ import { LazyVideo } from "@/components/home/hero-video";
 import { ServiceAccordion } from "@/components/home/service-accordion";
 import { Marquee } from "@/components/ui/marquee";
 import { HeroTitle } from "@/components/home/hero-title";
-import { StatsBand } from "@/components/ui/stats-band";
 import { WorksWheel } from "@/components/ui/works-wheel";
+import { ImageMarquee } from "@/components/home/image-marquee";
+import { GaugeStats } from "@/components/home/gauge-stats";
 import { STOCK_SCENE, STOCK_SERVICE_IMAGES } from "@/content/stock";
 
 /** Ablauf als Works Wheel (21st.dev crafterui) – Ring → Trommel beim Scrollen/Ziehen. */
@@ -64,8 +65,9 @@ export default async function HomePage() {
           <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/70 to-transparent" />
         </div>
 
-        <Container className="@container relative z-10 pb-10 sm:pb-14">
-          {/* Kompakte Headline, damit das Video wirkt; Aktionen direkt darunter */}
+        <Container className="@container relative z-10 flex flex-1 flex-col pb-10 sm:pb-14">
+          {/* Headline + Aktionen vertikal mittig zwischen Navigation und Kennzahlen (Kundenwunsch 2026-12-09) */}
+          <div className="my-auto py-10">
           <HeroTitle className="font-wide hero-h1 leading-[0.92] tracking-[-0.03em] font-semibold uppercase" lines={[titleLines.slice(0, half).join(" "), titleLines.slice(half).join(" ")]} />
           <div className="fade-up mt-8 flex flex-col gap-3 sm:flex-row" style={{ ["--d" as string]: "1300ms" }}>
             <Btn href="/schaden-melden" data-cta="hero-schaden-melden">
@@ -75,16 +77,8 @@ export default async function HomePage() {
               Leistungen
             </Btn>
           </div>
+          </div>
 
-          <StatsBand
-            className="mt-14"
-            startDelay={1.5}
-            stats={[
-              { value: parseInt(s.years, 10) || 0, suffix: "+", label: "Jahre Erfahrung", context: "Karosserie, Lack, Technik" },
-              { value: services.length, label: "Geschäfts­bereiche", context: "Ein Ansprechpartner" },
-              { value: locations.length || 2, label: "Standorte", context: locations.length ? locations.map((l) => l.city).join(" & ") : "Tamm & Heilbronn" },
-            ]}
-          />
         </Container>
       </section>
 
@@ -100,55 +94,49 @@ export default async function HomePage() {
         </Marquee>
       </div>
 
-      {/* ── INTRO / ERFAHRUNG ────────────────────────────────── */}
+      {/* ── INTRO / ERFAHRUNG: Titel links, Bild-Laufband rechts (bündig mit dem Titel), Kennzahlen darunter ── */}
       <section className="py-24 sm:py-36" aria-labelledby="intro-title">
-        <Container className="grid gap-14 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            <h2 id="intro-title" className="reveal font-wide display-lg font-semibold uppercase">
-              Alles aus <span className="text-chrome">einer Hand.</span>
-            </h2>
-            <p className="reveal mt-8 max-w-2xl text-xl leading-relaxed text-white/70" style={{ ["--d" as string]: "80ms" }}>
-              WIRIDA ist ein modernes Fahrzeug- und Schadenzentrum. Wir verbinden jahrzehntelange Erfahrung im Automobilbereich mit moderner Technologie, handwerklicher Präzision und
-              Servicekonzepten, die Ihnen den Alltag leichter machen.
-            </p>
-            <p className="reveal mt-5 max-w-2xl text-lg leading-relaxed text-white/55" style={{ ["--d" as string]: "140ms" }}>
-              Für Privat- und Geschäftskunden. Für jede Marke, jede Fahrzeugklasse und jeden Fahrzeugwert.
-            </p>
-            <div className="reveal mt-10" style={{ ["--d" as string]: "200ms" }}>
-              <Btn href="/ueber-uns" variant="ghost">
-                Mehr über uns
-              </Btn>
-            </div>
-          </div>
-          <div className="reveal relative lg:col-span-5" style={{ ["--d" as string]: "120ms" }}>
-            <div className="relative aspect-[4/5] overflow-hidden bg-ink-3 blade-r">
-              <Media src={s.aboutImage} alt="WIRIDA Werkstatt" sizes="(min-width:1024px) 40vw, 100vw" label="Werkstatt" />
-            </div>
-            {/* Erfahrungs-Siegel: Ring zeichnet sich, Umlaufschrift dreht, Zahl rendert in Chrom */}
-            <div className="seal reveal absolute -bottom-12 -left-4 size-40 sm:-left-12 sm:size-48" style={{ ["--d" as string]: "380ms" }}>
-              <div className="seal-disc absolute inset-0 rounded-full" />
-              <svg aria-hidden viewBox="0 0 200 200" className="seal-svg absolute inset-0 size-full">
-                <defs>
-                  <path id="seal-path" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-                </defs>
-                <circle cx="100" cy="100" r="94" pathLength={1} className="seal-ring" />
-                <circle cx="100" cy="100" r="62" className="seal-inner" />
-                <g className="seal-rot">
-                  <text className="seal-txt">
-                    <textPath href="#seal-path" startOffset="0">Jahre Erfahrung · Automobilbereich · WIRIDA ·</textPath>
-                  </text>
-                </g>
-              </svg>
-              <p className="absolute inset-0 grid place-items-center">
-                <span className="seal-num relative font-wide text-[2.6rem] leading-none font-semibold sm:text-5xl">
-                  <span className="seal-wire block">{s.years}+</span>
-                  <span aria-hidden className="seal-fill text-chrome absolute inset-0 block">
-                    {s.years}+
-                  </span>
-                </span>
-                <span className="sr-only">Jahre Erfahrung im Automobilbereich</span>
+        <Container>
+          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-6">
+              <h2 id="intro-title" className="reveal font-wide display-lg font-semibold uppercase">
+                Alles aus <span className="text-chrome">einer Hand.</span>
+              </h2>
+              <p className="reveal mt-8 max-w-xl text-xl leading-relaxed text-white/70" style={{ ["--d" as string]: "80ms" }}>
+                WIRIDA ist ein modernes Fahrzeug- und Schadenzentrum. Wir verbinden jahrzehntelange Erfahrung im Automobilbereich mit moderner Technologie, handwerklicher Präzision und
+                Servicekonzepten, die Ihnen den Alltag leichter machen.
               </p>
+              <p className="reveal mt-5 max-w-xl text-lg leading-relaxed text-white/55" style={{ ["--d" as string]: "140ms" }}>
+                Für Privat- und Geschäftskunden. Für jede Marke, jede Fahrzeugklasse und jeden Fahrzeugwert.
+              </p>
+              <div className="reveal mt-10" style={{ ["--d" as string]: "200ms" }}>
+                <Btn href="/ueber-uns" variant="ghost">
+                  Mehr über uns
+                </Btn>
+              </div>
             </div>
+<ImageMarquee
+              className="reveal lg:col-span-6"
+              top={services.map((x) => ({ src: x.image || STOCK_SERVICE_IMAGES[x.slug as keyof typeof STOCK_SERVICE_IMAGES]?.src || STOCK_SCENE.car, alt: x.imageAlt || x.title, href: `/leistungen/${x.slug}` }))}
+              bottom={[
+                { src: STOCK_SCENE.car, alt: "Fahrzeug nach der Übergabe" },
+                { src: STOCK_SCENE.damage, alt: "Unfallschaden an einem Fahrzeug" },
+                { src: STOCK_SCENE.assess, alt: "Schadensbewertung am Fahrzeug" },
+                { src: "/images/cnc-felge-nachher-v4.webp", alt: "CNC-glanzgedrehte Felge" },
+                { src: STOCK_SCENE.keys, alt: "Schlüsselübergabe" },
+                { src: STOCK_SCENE.polish, alt: "Politur einer Motorhaube" },
+              ]}
+            />
+          </div>
+          <div className="mt-16 sm:mt-20">
+<GaugeStats
+              stats={[
+                { value: parseInt(s.years, 10) || 30, suffix: "+", label: "Jahre Erfahrung", share: 0.78 },
+                { value: services.length, label: "Geschäftsbereiche", share: 0.62 },
+                { value: locations.length || 2, label: locations.length ? `Standorte: ${locations.map((l) => l.city).join(" & ")}` : "Standorte", share: 0.46 },
+                { value: 1, label: "Ansprechpartner für alles", share: 0.7 },
+              ]}
+            />
           </div>
         </Container>
       </section>
@@ -161,7 +149,7 @@ export default async function HomePage() {
               title={
                 <span id="leistungen-title">
                   <span className="block">Sieben Bereiche,</span>
-                  <span className="block">ein Anspruch.</span>
+                  <span className="text-shine block w-fit">ein Anspruch.</span>
                 </span>
               }
             />
@@ -201,13 +189,13 @@ export default async function HomePage() {
       {/* ── CNC-TECHNOLOGIE ──────────────────────────────────── */}
       <section data-theme="dark" className="relative isolate overflow-hidden bg-ink" aria-labelledby="cnc-title">
         {/* Hintergrund: dieselbe Felge als ziehbarer Vorher-Nachher-Regler (links beschädigt, rechts CNC-glanzgedreht) */}
-        <div className="relative aspect-[5/4] w-full sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:w-[62%] lg:aspect-auto">
+        <div className="relative aspect-[5/4] w-full sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:-right-[5%] lg:w-[62%] lg:aspect-auto">
           <BeforeAfter fill before="/images/cnc-felge-vorher-v4.webp" after="/images/cnc-felge-nachher-v4.webp" title="Felgenaufbereitung mit CNC" />
           <div aria-hidden className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-ink via-transparent via-25% to-transparent lg:bg-gradient-to-r lg:from-ink lg:via-transparent lg:via-30%" />
           <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-20 h-24 bg-gradient-to-b from-ink to-transparent" />
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-32 bg-gradient-to-t from-ink to-transparent lg:block" />
         </div>
-        <Container className="pointer-events-none relative z-30 pt-6 pb-24 sm:pb-32 lg:pt-0 lg:flex lg:min-h-[44rem] lg:items-center lg:py-36">
+        <Container className="pointer-events-none relative z-30 pt-6 pb-24 sm:pb-32 lg:flex lg:min-h-[44rem] lg:items-center lg:py-20">
           <div className="pointer-events-auto max-w-xl">
             <h2 id="cnc-title" className="reveal font-wide display-lg font-semibold uppercase">
               CNC-Präzision <span className="text-chrome">für Ihre Felgen.</span>

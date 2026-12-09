@@ -15,30 +15,23 @@ type Item = { slug: string; title: string; shortTitle: string; tagline: string; 
  */
 export function ServiceAccordion({ items }: { items: Item[] }) {
   const [active, setActive] = useState(0);
-  // Farbe nur unter Zeiger/Fokus – sonst alle Bilder einheitlich schwarzweiß
-  const [hot, setHot] = useState(false);
+  // Die geöffnete Karte zeigt ihr Bild in Farbe, die übrigen schwarzweiß (Kundenwunsch 2026-12-09)
   return (
-    <ul onMouseLeave={() => setHot(false)} onBlur={() => setHot(false)} className="mt-16 hidden h-[clamp(480px,62vh,640px)] gap-2 lg:flex" aria-label="Leistungen im Überblick">
+    <ul className="mt-16 hidden h-[clamp(480px,62vh,640px)] gap-2 lg:flex" aria-label="Leistungen im Überblick">
       {items.map((x, i) => {
         const on = i === active;
         return (
           <li
             key={x.slug}
-            onMouseEnter={() => {
-              setActive(i);
-              setHot(true);
-            }}
+            onMouseEnter={() => setActive(i)}
             className={cn(
               "relative min-w-[84px] overflow-hidden bg-ink-3 transition-[flex-grow] duration-700 ease-[cubic-bezier(.2,1,.3,1)] motion-reduce:duration-150",
               on ? "grow-[3.2]" : "grow-[0.7]",
             )}
             style={{ flexBasis: 0 }}
           >
-            <Link data-theme="dark" href={`/leistungen/${x.slug}`} onFocus={() => {
-                setActive(i);
-                setHot(true);
-              }} className="group absolute inset-0 block focus-visible:outline-offset-[-4px]">
-              <div className={cn("absolute inset-0 transition-[transform,filter] duration-[900ms] ease-[cubic-bezier(.2,1,.3,1)]", on && hot ? "scale-100 brightness-95 grayscale-0" : on ? "scale-100 brightness-90 grayscale" : "scale-[1.04] brightness-[.55] grayscale")}>
+            <Link data-theme="dark" href={`/leistungen/${x.slug}`} onFocus={() => setActive(i)} className="group absolute inset-0 block focus-visible:outline-offset-[-4px]">
+              <div className={cn("absolute inset-0 transition-[transform,filter] duration-[900ms] ease-[cubic-bezier(.2,1,.3,1)]", on ? "scale-100 brightness-95 grayscale-0" : "scale-[1.04] brightness-[.55] grayscale")}>
                 <Media src={x.image} alt={x.imageAlt || x.title} sizes="(min-width:1024px) 50vw, 1px" />
               </div>
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/45" />

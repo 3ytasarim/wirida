@@ -24,10 +24,10 @@ export function Footer({ services, locations, settings }: { services: { slug: st
       <div aria-hidden className="pointer-events-none absolute inset-x-[15%] top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
       <Container>
         <div className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            {/* Isometrisches Typo-Band statt Logo + Kurztext */}
-            <LayeredText words={["Wir", "richten", "Ihr", "Auto.", "Tamm", "Heilbronn"]} className="lt-sm mx-0 w-fit py-6 md:py-6 lg:-mt-6" />
-            <Link href="/schaden-melden" className="blade-btn mt-6 inline-flex min-h-12 items-center gap-2 bg-paper px-6 text-[12px] font-semibold tracking-[0.14em] text-ink uppercase hover:bg-white" data-cta="footer-schaden-melden">
+          <div className="lg:col-span-4 lg:flex lg:flex-col lg:items-center lg:justify-between">
+            {/* Isometrisches Typo-Band statt Logo + Kurztext; Desktop: Button mittig darunter (optische Mitte des schrägen Bands liegt ~28px rechts) */}
+            <LayeredText words={["Wir", "richten", "Ihr", "Auto.", "Tamm", "Heilbronn"]} className="lt-sm mx-0 -mt-10 w-fit py-0 md:-mt-[4.9rem] md:py-0" />
+            <Link href="/schaden-melden" className="blade-btn mt-6 inline-flex min-h-12 lg:translate-x-[28px] lg:-translate-y-9 items-center gap-2 bg-paper px-6 text-[12px] font-semibold tracking-[0.14em] text-ink uppercase hover:bg-white" data-cta="footer-schaden-melden">
               Schaden melden <ArrowUpRight className="size-4" aria-hidden />
             </Link>
           </div>

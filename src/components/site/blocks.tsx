@@ -94,6 +94,8 @@ export function CtaBand({ whatsapp, title = "Schaden? Wir kümmern uns.", text =
           {/* Lamellen-Licht (21st.dev „Gradient Blinds“): helle Lamellen auf hellem Stahl, Chrom-Lamellen auf dunklem Stahl */}
           <GradientBlinds lightMode gradientColors={["#9ea2a9", "#5d6168", "#c4c7cc", "#7b7f86"]} noise={0.25} shine={0.5} className="cta-blinds cta-blinds-dark absolute inset-0 -z-10" />
           <GradientBlinds gradientColors={["#0d0e10", "#3a3d43", "#8a8e95", "#1c1e22"]} noise={0.25} lightColor="#e9eaec" className="cta-blinds cta-blinds-light absolute inset-0 -z-10" />
+          {/* Lamellen nach links ausblenden – als normale Verlaufsfläche statt mask-image */}
+          <span aria-hidden className="cta-blinds-fade pointer-events-none absolute inset-0 -z-10" />
           <span aria-hidden className="cta-sheen pointer-events-none absolute inset-0 -z-10" />
           {/* Bildmarke wie im Favicon, animiert wie das Footer-Wasserzeichen: Kontur, Lichtband, Chrom-Render */}
           <svg aria-hidden viewBox="18 22 500 200" className="cta-mark pointer-events-none absolute right-[4%] bottom-[3%] -z-10 h-auto w-[min(62%,30rem)] lg:top-[7%] lg:bottom-auto lg:w-[min(48%,24rem)] overflow-visible select-none">
@@ -118,7 +120,7 @@ export function CtaBand({ whatsapp, title = "Schaden? Wir kümmern uns.", text =
             <path className="cm-fill" d={W_MARK} />
             <rect className="cm-edge" x="16" y="20" width="2.5" height="204" />
           </svg>
-          <div className="relative z-[1] grid gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="cta-content relative z-[1] grid gap-14 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
               <h2 className="cta-title font-wide display-md font-semibold text-balance uppercase hyphens-none">{title}</h2>
               <p className="cta-text mt-7 max-w-lg text-lg leading-relaxed">{text}</p>
