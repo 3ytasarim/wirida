@@ -11,21 +11,22 @@ import { LazyVideo } from "@/components/home/hero-video";
 import { ServiceAccordion } from "@/components/home/service-accordion";
 import { Marquee } from "@/components/ui/marquee";
 import { HeroTitle } from "@/components/home/hero-title";
-import { WorksWheel } from "@/components/ui/works-wheel";
+import { AblaufStage, type AblaufStep } from "@/components/home/ablauf-stage";
 import { ImageMarquee } from "@/components/home/image-marquee";
 import { GaugeStats } from "@/components/home/gauge-stats";
 import { STOCK_SCENE, STOCK_SERVICE_IMAGES } from "@/content/stock";
 
 /** Ablauf als Works Wheel (21st.dev crafterui) – Ring → Trommel beim Scrollen/Ziehen. */
-const ABLAUF = [
-  { title: "01 Melden", image: STOCK_SCENE.damage },
-  { title: "02 Bewerten", image: STOCK_SCENE.assess },
-  { title: "03 Karosserie", image: STOCK_SERVICE_IMAGES["karosserie-lack"].src },
-  { title: "04 Mechanik", image: STOCK_SERVICE_IMAGES["mechanik-fahrzeugtechnik"].src },
-  { title: "05 Lack & Politur", image: STOCK_SCENE.polish },
-  { title: "06 Felgen & CNC", image: "/images/cnc-felge-nachher-v4.webp" },
-  { title: "07 Aufbereitung", image: STOCK_SERVICE_IMAGES["fahrzeugaesthetik-werterhaltung"].src },
-  { title: "08 Übergeben", image: STOCK_SCENE.car },
+// Ablauf: eine Limousine im Studio, jeder Schritt mit eigener Kamerafahrt und eigenem Effekt
+const ABLAUF: AblaufStep[] = [
+  { id: "melden", name: "01 Melden", subtitle: "Fotos hochladen oder anrufen", scene: "melden" },
+  { id: "bewerten", name: "02 Bewerten", subtitle: "Schaden prüfen, Kosten klären", scene: "bewerten" },
+  { id: "karosserie", name: "03 Karosserie", subtitle: "Instandsetzen statt tauschen", scene: "karosserie" },
+  { id: "mechanik", name: "04 Mechanik", subtitle: "Technik & Fahrzeugsicherheit", scene: "mechanik" },
+  { id: "lack", name: "05 Lack & Politur", subtitle: "Farbton exakt getroffen", scene: "lack" },
+  { id: "felgen", name: "06 Felgen & CNC", subtitle: "Glanzdrehen wie ab Werk", scene: "felgen" },
+  { id: "aufbereitung", name: "07 Aufbereitung", subtitle: "Innen & außen wie neu", scene: "aufbereitung" },
+  { id: "uebergeben", name: "08 Übergeben", subtitle: "Fertig, sauber, pünktlich", scene: "uebergeben" },
 ];
 import { RenderFeatures } from "@/components/home/render-features";
 import { BusinessList } from "@/components/home/business-list";
@@ -225,8 +226,9 @@ export default async function HomePage() {
         <Container>
           <SectionTitle title={<span id="ablauf-title">Vom Schaden zur Übergabe.</span>} text="Ein Ansprechpartner, ein klarer Ablauf – und keine Formulare, um die Sie sich kümmern müssen." />
         </Container>
-        {/* Wie im Original: volle Breite, volle Bildschirmhöhe */}
-        <WorksWheel items={ABLAUF} label="Ablauf" className="mt-6 h-[100svh]" />
+        <Container>
+          <AblaufStage items={ABLAUF} label="Ablauf" className="mt-12 sm:mt-16" />
+        </Container>
       </section>
 
       {/* ── BUSINESS (helle, gebürstete Sektion) ─────────────── */}

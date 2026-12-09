@@ -2070,3 +2070,14 @@ select.field option {
 @media (prefers-reduced-motion: reduce) {
   .text-shine { animation: none; background: none; color: var(--fg-hi); }
 }
+
+/* ── Ablauf: 3D-Bühne – transparenter WebGL-Hintergrund ── */
+.cdm-stage {
+  background: radial-gradient(80% 70% at 50% 62%, rgb(var(--fg) / 0.09), transparent 70%), rgb(var(--fg) / 0.025);
+  border: 1px solid rgb(var(--fg) / 0.08);
+}
+
+/* Ablauf: Fortschrittslinie der automatischen Vorführung */
+.abl-progress { animation: abl-progress linear forwards; transform: scaleX(0); }
+@keyframes abl-progress { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .abl-progress { display: none; } }
