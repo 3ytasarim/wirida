@@ -2,12 +2,12 @@ import type { ReactNode } from "react";
 import { HeroTitle } from "@/components/home/hero-title";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { SlitFaq } from "./faq";
+import { FaqCards } from "./faq-cards";
 import { W_MARK } from "./logo-paths";
 import { Container, JsonLd } from "@/components/ui/primitives";
 import { Media } from "@/components/ui/media";
 import { WhatsAppIcon } from "./whatsapp";
-import { NoiseSmoke } from "@/components/ui/noise-smoke";
+import { GradientBlinds } from "@/components/ui/gradient-blinds";
 import { faqLd } from "@/lib/json-ld";
 import { cn, formatDate } from "@/lib/cn";
 
@@ -61,14 +61,14 @@ export function PageHero({ eyebrow, title, text, image, visual, aside, crumbs }:
   );
 }
 
-/** FAQ: Schlitz-Titel, Suche, Stahl-Flutung beim Öffnen (siehe faq.tsx) + FAQPage-JSON-LD. */
+/** FAQ als Karten-Akkordeon (siehe faq-cards.tsx) + FAQPage-JSON-LD. */
 export function FaqSection({ items, topic }: { items: { q: string; a: string }[]; topic?: string }) {
   if (!items.length) return null;
   const ld = faqLd(items);
   return (
     <>
       <Container>
-        <SlitFaq items={items} topic={topic} />
+        <FaqCards items={items} topic={topic} />
       </Container>
       {ld && <JsonLd data={ld} />}
     </>
@@ -91,9 +91,9 @@ export function CtaBand({ whatsapp, title = "Schaden? Wir kümmern uns.", text =
     <section className="py-20 sm:py-28">
       <Container>
         <div className="cta-plate reveal brushed relative isolate overflow-hidden rounded-[28px] px-6 py-14 sm:px-12 sm:py-20 lg:px-16">
-          {/* Rauch (Shader aus dem bleibsichtbar-Abschluss): schwarz auf hellem Stahl, hell auf dunklem Stahl */}
-          <NoiseSmoke back="rgba(0,0,0,0)" mid="rgba(14,15,18,0.42)" front="rgba(0,0,0,0.85)" lo={0.68} hi={1.05} strength={0.95} className="cta-smoke cta-smoke-dark absolute inset-0 -z-10 h-full w-full" />
-          <NoiseSmoke back="rgba(0,0,0,0)" mid="rgba(200,204,210,0.28)" front="rgba(255,255,255,0.7)" lo={0.7} hi={1.05} strength={0.85} className="cta-smoke cta-smoke-light absolute inset-0 -z-10 h-full w-full" />
+          {/* Lamellen-Licht (21st.dev „Gradient Blinds“): helle Lamellen auf hellem Stahl, Chrom-Lamellen auf dunklem Stahl */}
+          <GradientBlinds lightMode gradientColors={["#9ea2a9", "#5d6168", "#c4c7cc", "#7b7f86"]} noise={0.25} shine={0.5} className="cta-blinds cta-blinds-dark absolute inset-0 -z-10" />
+          <GradientBlinds gradientColors={["#0d0e10", "#3a3d43", "#8a8e95", "#1c1e22"]} noise={0.25} lightColor="#e9eaec" className="cta-blinds cta-blinds-light absolute inset-0 -z-10" />
           <span aria-hidden className="cta-sheen pointer-events-none absolute inset-0 -z-10" />
           {/* Bildmarke wie im Favicon, animiert wie das Footer-Wasserzeichen: Kontur, Lichtband, Chrom-Render */}
           <svg aria-hidden viewBox="18 22 500 200" className="cta-mark pointer-events-none absolute right-[4%] bottom-[3%] -z-10 h-auto w-[min(62%,30rem)] lg:top-[7%] lg:bottom-auto lg:w-[min(48%,24rem)] overflow-visible select-none">
@@ -118,7 +118,7 @@ export function CtaBand({ whatsapp, title = "Schaden? Wir kümmern uns.", text =
             <path className="cm-fill" d={W_MARK} />
             <rect className="cm-edge" x="16" y="20" width="2.5" height="204" />
           </svg>
-          <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="relative z-[1] grid gap-14 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
               <h2 className="cta-title font-wide display-md font-semibold text-balance uppercase hyphens-none">{title}</h2>
               <p className="cta-text mt-7 max-w-lg text-lg leading-relaxed">{text}</p>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { Logo } from "./logo";
+import { LayeredText } from "@/components/ui/layered-text";
 import { SWOOSH, WORD } from "./logo-paths";
 import { Container } from "@/components/ui/primitives";
 import { CookieSettingsLink } from "./consent";
@@ -25,11 +25,9 @@ export function Footer({ services, locations, settings }: { services: { slug: st
       <Container>
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo slogan className="h-auto w-full max-w-[360px] text-paper" />
-            <p className="mt-8 max-w-sm text-white/55">
-              Modernes Fahrzeug- und Schadenzentrum. {BRAND.claim}. Für Privat- und Geschäftskunden im Raum {BRAND.region}.
-            </p>
-            <Link href="/schaden-melden" className="blade-btn mt-8 inline-flex min-h-12 items-center gap-2 bg-paper px-6 text-[12px] font-semibold tracking-[0.14em] text-ink uppercase hover:bg-white" data-cta="footer-schaden-melden">
+            {/* Isometrisches Typo-Band statt Logo + Kurztext */}
+            <LayeredText words={["Wir", "richten", "Ihr", "Auto.", "Tamm", "Heilbronn"]} className="lt-sm mx-0 w-fit py-6 md:py-6 lg:-mt-6" />
+            <Link href="/schaden-melden" className="blade-btn mt-6 inline-flex min-h-12 items-center gap-2 bg-paper px-6 text-[12px] font-semibold tracking-[0.14em] text-ink uppercase hover:bg-white" data-cta="footer-schaden-melden">
               Schaden melden <ArrowUpRight className="size-4" aria-hidden />
             </Link>
           </div>

@@ -1,7 +1,8 @@
 import { Container, JsonLd } from "@/components/ui/primitives";
 import { CtaBand, PageHero } from "@/components/site/blocks";
 import { SqueezeCarousel } from "@/components/ui/squeeze-carousel";
-import { PerspectiveGallery } from "@/components/ui/perspective-gallery";
+import { NotchedCard } from "@/components/ui/notched-card";
+import { STOCK_SERVICE_IMAGES } from "@/content/stock";
 import { StatsBand } from "@/components/ui/stats-band";
 import { getLocations, getPageSeo, getServices } from "@/lib/data";
 import { getSettings, whatsappLink } from "@/lib/settings";
@@ -16,11 +17,11 @@ export async function generateMetadata() {
 }
 
 const VALUES = [
-  ["Qualität", "Reparaturen nach Herstellervorgaben und eine Endkontrolle, bevor ein Fahrzeug unser Haus verlässt."],
-  ["Innovation", "Moderne Mess-, Diagnose- und CNC-Technik für präzise, reproduzierbare Ergebnisse."],
-  ["Kompetenz", "Spezialisten für Karosserie, Lack, Mechanik, Smart Repair, Felgen und Aufbereitung."],
-  ["Erfahrung", "Über 30 Jahre im Automobilbereich – und das Wissen, worauf es wirklich ankommt."],
-  ["Vertrauen", "Transparente Einschätzungen, klare Absprachen und eine unkomplizierte Abwicklung."],
+  { title: "Qualität", text: "Reparaturen nach Herstellervorgaben und eine Endkontrolle, bevor ein Fahrzeug unser Haus verlässt.", href: "/leistungen/karosserie-lack", ...STOCK_SERVICE_IMAGES["karosserie-lack"] },
+  { title: "Innovation", text: "Moderne Mess-, Diagnose- und CNC-Technik für präzise, reproduzierbare Ergebnisse.", href: "/leistungen/felgeninstandsetzung-cnc", src: "/images/cnc-felge-nachher-v4.webp", alt: "Felge nach der CNC-Aufbereitung" },
+  { title: "Kompetenz", text: "Spezialisten für Karosserie, Lack, Mechanik, Smart Repair, Felgen und Aufbereitung.", href: "/leistungen", ...STOCK_SERVICE_IMAGES["mechanik-fahrzeugtechnik"] },
+  { title: "Erfahrung", text: "Über 30 Jahre im Automobilbereich – und das Wissen, worauf es wirklich ankommt.", href: "/standorte", ...STOCK_SERVICE_IMAGES["smart-repair"] },
+  { title: "Vertrauen", text: "Transparente Einschätzungen, klare Absprachen und eine unkomplizierte Abwicklung.", href: "/schaden-melden", ...STOCK_SERVICE_IMAGES["mobilitaet-fahrzeugservice"] },
 ];
 
 export default async function AboutPage() {
@@ -84,7 +85,13 @@ export default async function AboutPage() {
       <section className="py-24 sm:py-32">
         <Container>
           <h2 className="reveal font-wide display-md font-semibold uppercase">Wofür wir stehen.</h2>
-          <PerspectiveGallery label="Unsere Werte" items={VALUES.map(([title, text]) => ({ title, text }))} className="mt-14" />
+          <ul aria-label="Unsere Werte" className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {VALUES.map((v, i) => (
+              <li key={v.title} className="reveal" style={{ ["--d" as string]: `${(i % 3) * 110}ms` }}>
+                <NotchedCard href={v.href} title={v.title} text={v.text} image={v.src} alt={v.alt} index={i} />
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 

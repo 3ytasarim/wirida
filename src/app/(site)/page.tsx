@@ -2,18 +2,34 @@ import Link from "next/link";
 import { ArrowUpRight, Cpu, Gauge, ScanLine, ShieldCheck } from "lucide-react";
 import { Btn, Container, SectionTitle } from "@/components/ui/primitives";
 import { Media } from "@/components/ui/media";
+import Image from "next/image";
 import { BeforeAfter } from "@/components/ui/before-after";
+
+/** Werkstatt-Einblick vor dem CNC-Bereich. */
+const WORKSHOP_IMG = "/images/werkstatt-einfahrt.webp";
 import { LazyVideo } from "@/components/home/hero-video";
 import { ServiceAccordion } from "@/components/home/service-accordion";
 import { Marquee } from "@/components/ui/marquee";
 import { HeroTitle } from "@/components/home/hero-title";
 import { StatsBand } from "@/components/ui/stats-band";
-import { ProcessPanel } from "@/components/home/process-panel";
+import { WorksWheel } from "@/components/ui/works-wheel";
+import { STOCK_SCENE, STOCK_SERVICE_IMAGES } from "@/content/stock";
+
+/** Ablauf als Works Wheel (21st.dev crafterui) – Ring → Trommel beim Scrollen/Ziehen. */
+const ABLAUF = [
+  { title: "01 Melden", image: STOCK_SCENE.damage },
+  { title: "02 Bewerten", image: STOCK_SCENE.assess },
+  { title: "03 Karosserie", image: STOCK_SERVICE_IMAGES["karosserie-lack"].src },
+  { title: "04 Mechanik", image: STOCK_SERVICE_IMAGES["mechanik-fahrzeugtechnik"].src },
+  { title: "05 Lack & Politur", image: STOCK_SCENE.polish },
+  { title: "06 Felgen & CNC", image: "/images/cnc-felge-nachher-v4.webp" },
+  { title: "07 Aufbereitung", image: STOCK_SERVICE_IMAGES["fahrzeugaesthetik-werterhaltung"].src },
+  { title: "08 Übergeben", image: STOCK_SCENE.car },
+];
 import { RenderFeatures } from "@/components/home/render-features";
 import { BusinessList } from "@/components/home/business-list";
 import { LocationCard } from "@/components/home/location-card";
-import { LayeredText } from "@/components/ui/layered-text";
-import { Manifesto } from "@/components/home/manifesto";
+// import { Manifesto } from "@/components/home/manifesto"; // Statement-Sektion ausgeblendet
 import { CtaBand, FaqSection } from "@/components/site/blocks";
 import { getFaqs, getLocations, getPageSeo, getServices } from "@/lib/data";
 import { getSettings, whatsappLink } from "@/lib/settings";
@@ -48,9 +64,9 @@ export default async function HomePage() {
           <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/70 to-transparent" />
         </div>
 
-        <Container className="relative z-10 pb-10 sm:pb-14">
+        <Container className="@container relative z-10 pb-10 sm:pb-14">
           {/* Kompakte Headline, damit das Video wirkt; Aktionen direkt darunter */}
-          <HeroTitle className="font-wide text-[clamp(2rem,4.6vw,4.4rem)] leading-[0.92] tracking-[-0.03em] font-semibold uppercase" lines={[titleLines.slice(0, half).join(" "), titleLines.slice(half).join(" ")]} />
+          <HeroTitle className="font-wide hero-h1 leading-[0.92] tracking-[-0.03em] font-semibold uppercase" lines={[titleLines.slice(0, half).join(" "), titleLines.slice(half).join(" ")]} />
           <div className="fade-up mt-8 flex flex-col gap-3 sm:flex-row" style={{ ["--d" as string]: "1300ms" }}>
             <Btn href="/schaden-melden" data-cta="hero-schaden-melden">
               Schaden melden
@@ -173,11 +189,20 @@ export default async function HomePage() {
         </Container>
       </section>
 
+      {/* ── WERKSTATT-BILD: feststehendes Bild, das beim Scrollen durch ein „Fenster“ freigelegt wird ─── */}
+      <section data-theme="dark" className="wk-shot relative mb-16 h-[clamp(18rem,48vw,44rem)] w-full bg-ink sm:mb-24" aria-label="Einblick in die Werkstatt">
+        <div className="wk-shot-fix">
+          <Image src={WORKSHOP_IMG} alt="Fahrzeug vor der beleuchteten Werkstatthalle von WIRIDA" fill sizes="100vw" className="object-cover object-[55%_60%]" />
+        </div>
+        <div aria-hidden className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-ink to-transparent" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink to-transparent" />
+      </section>
+
       {/* ── CNC-TECHNOLOGIE ──────────────────────────────────── */}
       <section data-theme="dark" className="relative isolate overflow-hidden bg-ink" aria-labelledby="cnc-title">
         {/* Hintergrund: dieselbe Felge als ziehbarer Vorher-Nachher-Regler (links beschädigt, rechts CNC-glanzgedreht) */}
-        <div className="relative aspect-[5/4] w-full sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:w-[62%] lg:aspect-auto">
-          <BeforeAfter fill before="/images/cnc-felge-vorher-1512.webp" after="/images/cnc-felge-nachher-1512.webp" title="Felgenaufbereitung mit CNC" />
+        <div className="relative aspect-[5/4] w-full sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:w-[62%] lg:aspect-auto">
+          <BeforeAfter fill before="/images/cnc-felge-vorher-v4.webp" after="/images/cnc-felge-nachher-v4.webp" title="Felgenaufbereitung mit CNC" />
           <div aria-hidden className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-ink via-transparent via-25% to-transparent lg:bg-gradient-to-r lg:from-ink lg:via-transparent lg:via-30%" />
           <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-20 h-24 bg-gradient-to-b from-ink to-transparent" />
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-32 bg-gradient-to-t from-ink to-transparent lg:block" />
@@ -211,10 +236,9 @@ export default async function HomePage() {
       <section className="py-24 sm:py-32" aria-labelledby="ablauf-title">
         <Container>
           <SectionTitle title={<span id="ablauf-title">Vom Schaden zur Übergabe.</span>} text="Ein Ansprechpartner, ein klarer Ablauf – und keine Formulare, um die Sie sich kümmern müssen." />
-          <div className="mt-16">
-            <ProcessPanel />
-          </div>
         </Container>
+        {/* Wie im Original: volle Breite, volle Bildschirmhöhe */}
+        <WorksWheel items={ABLAUF} label="Ablauf" className="mt-6 h-[100svh]" />
       </section>
 
       {/* ── BUSINESS (helle, gebürstete Sektion) ─────────────── */}
@@ -239,6 +263,14 @@ export default async function HomePage() {
         </Container>
       </section>
 
+      {/* ── STATEMENT – vorerst ausgeblendet (Kundenwunsch 2026-12-09), zum Wiedereinblenden den Kommentar entfernen:
+            <section className="relative overflow-x-clip border-t border-white/[0.08] py-24 sm:py-36" aria-label="Unser Versprechen">
+        <Container>
+          <Manifesto years={s.years} />
+        </Container>
+      </section>
+      */}
+
       {/* ── STANDORTE ────────────────────────────────────────── */}
       <section className="py-24 sm:py-32" aria-labelledby="standorte-title">
         <Container>
@@ -248,13 +280,6 @@ export default async function HomePage() {
               <LocationCard key={l.slug} l={l} index={i} />
             ))}
           </div>
-        </Container>
-      </section>
-
-      {/* ── STATEMENT (geschichtete Typografie) ─────────────── */}
-      <section className="relative overflow-x-clip border-t border-white/[0.08] py-24 sm:py-36" aria-label="Unser Versprechen">
-        <Container>
-          <Manifesto years={s.years} aside={<LayeredText words={["Wir", "richten", "Ihr", "Auto.", "Tamm", "Heilbronn"]} />} />
         </Container>
       </section>
 

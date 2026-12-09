@@ -1522,15 +1522,17 @@ select.field option {
 .mv-hero .mv-hud { top: calc(var(--header-h) + 2.5rem); }
 .mv-hero .mv-pin { left: 58%; top: 50%; }
 .mv-hero .mv-map { inset: -4% -4% -4% 12%; }
-/* Rauch in der CTA-Platte: links (Text) zart, rechts kräftig */
-.cta-smoke {
+/* Lamellen in der CTA-Platte: links (Text) zart, rechts kräftig */
+.cta-blinds {
+  /* Kein mix-blend-mode: Mischmodus über einer WebGL-Fläche ließ Chrome den Text darüber
+     beim Einblenden nicht neu zeichnen (Text/Button verschwanden). */
   opacity: 0.55;
-  -webkit-mask-image: linear-gradient(100deg, rgb(0 0 0 / 0.12) 0%, rgb(0 0 0 / 0.3) 42%, rgb(0 0 0 / 0.85) 80%);
-  mask-image: linear-gradient(100deg, rgb(0 0 0 / 0.12) 0%, rgb(0 0 0 / 0.3) 42%, rgb(0 0 0 / 0.85) 80%);
+  -webkit-mask-image: linear-gradient(100deg, rgb(0 0 0 / 0.35) 0%, rgb(0 0 0 / 0.6) 40%, rgb(0 0 0) 75%);
+  mask-image: linear-gradient(100deg, rgb(0 0 0 / 0.35) 0%, rgb(0 0 0 / 0.6) 40%, rgb(0 0 0) 75%);
 }
-.cta-smoke-light { display: none; }
-[data-theme="light"] .cta-smoke-dark { display: none; }
-[data-theme="light"] .cta-smoke-light { display: block; }
+.cta-blinds-light { display: none; }
+[data-theme="light"] .cta-blinds-dark { display: none; }
+[data-theme="light"] .cta-blinds-light { display: block; }
 
 /* ── FAQ (adaptiert: 21st.dev „Slit Type FAQ“) ─────────────── */
 .fq {
@@ -2000,3 +2002,19 @@ select.field option {
   .sticky-cta { transition: none; }
   .sticky-cta-dot::after { animation: none; }
 }
+
+/* Hero-Titel: Zeilenende fluchtet ab xl mit dem Beginn der Navigationskapsel
+   ("WIR RICHTEN" ≈ 8.27em breit; Kapselbeginn liegt 647px vor dem rechten Inhaltsrand) */
+.hero-h1 { font-size: clamp(2rem, 4.6vw, 4.4rem); }
+@media (min-width: 1280px) {
+  .hero-h1 { font-size: clamp(3rem, calc((100cqi - 647px) / 8.27), 5.6rem); }
+}
+
+/* Werkstatt-Einblick: Bild steht fest (Viewport), die Sektion ist nur das Fenster darauf.
+   clip-path schneidet auch fixierte Kinder ab – funktioniert anders als background-attachment:fixed auch auf iOS. */
+.wk-shot { clip-path: inset(0); }
+.wk-shot-fix { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* Layered Text im Footer: so hoch wie die Linkspalten daneben */
+.lt.lt-sm { --lt-fs: 26px; --lt-h: 24px; --lt-x: 13px; }
+@media (min-width: 768px) { .lt.lt-sm { --lt-fs: 30px; --lt-h: 27px; --lt-x: 15px; } }
