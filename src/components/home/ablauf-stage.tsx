@@ -121,7 +121,7 @@ float b1 = 0.5 + 0.5 * sin(vWp.x * 53.0 + sin(vWp.z * 31.0) * 2.0) * sin(vWp.z *
 float b2 = 0.5 + 0.5 * sin(vWp.y * 71.0 + vWp.z * 23.0) * sin(vWp.x * 67.0 - vWp.z * 59.0);
 float bn = b1 * 0.6 + b2 * 0.4;
 float fm = uFoam * smoothstep(uFoamY - 0.04, uFoamY + 0.04, vWp.y + (bn - 0.5) * 0.14)
-  * (1.0 - smoothstep(uRinseZ - 0.07, uRinseZ + 0.07, vWp.z + (bn - 0.5) * 0.18));
+  * smoothstep(uRinseZ - 0.07, uRinseZ + 0.07, vWp.z + (bn - 0.5) * 0.18);
 vec2 dq = vec2(vWp.z - uDentC.z, vWp.y - uDentC.y);
 float r0 = length(dq) / uDentR;
 float onSide = step(uDentC.x - 0.3, vWp.x);
@@ -706,6 +706,77 @@ if (dm > 0.001) {
   keyHolder.scale.setScalar(0);
   fx.add(keyHolder);
 
+  // 07 Waschportal (Modell wird nachgeladen), Bürsten drehen
+  const archMetal = new THREE.MeshPhysicalMaterial({ color: 0x2a2d31, metalness: 0.8, roughness: 0.35, transparent: true, opacity: 0 });
+  const archGlass = new THREE.MeshBasicMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0, toneMapped: false });
+  const brushMat = new THREE.MeshPhysicalMaterial({ color: 0xd6453a, roughness: 0.9, transparent: true, opacity: 0, side: THREE.DoubleSide });
+  disposables.push(archMetal, archGlass, brushMat);
+  const arch = new THREE.Group();
+  arch.visible = false;
+  scene.add(arch);
+  const brushes: { o: T.Object3D; axis: "x" | "y" }[] = [];
+  const archTop = top + 0.32;
+  // Bürstenstreifen: feine Fasern in zwei Rottönen, damit die Drehung sichtbar ist
+  const bc = document.createElement("canvas");
+  bc.width = 256;
+  bc.height = 64;
+  const bg = bc.getContext("2d")!;
+  bg.fillStyle = "#7a1712";
+  bg.fillRect(0, 0, 256, 64);
+  for (let i = 0; i < 260; i++) {
+    bg.fillStyle = i % 3 ? "rgba(255,120,105,0.4)" : "rgba(20,0,0,0.55)";
+    bg.fillRect(Math.random() * 256, 0, 1 + Math.random() * 2, 64);
+  }
+  const bTex = new THREE.CanvasTexture(bc);
+  bTex.colorSpace = THREE.SRGBColorSpace;
+  bTex.wrapS = bTex.wrapT = THREE.RepeatWrapping;
+  bTex.repeat.set(3, 6);
+  brushMat.map = bTex;
+  brushMat.color.set(0xffffff);
+  disposables.push(bTex);
+  {
+    const postGeo = new RoundedBoxGeometry(0.16, archTop, 0.34, 3, 0.05);
+    const beamGeo = new RoundedBoxGeometry(halfW * 2 + 1.06, 0.18, 0.34, 3, 0.05);
+    const ledGeo = new THREE.BoxGeometry(halfW * 2 + 0.9, 0.025, 0.36);
+    // Bürsten mit unruhiger Kontur (Fasern), nicht als glatte Rolle
+    const fuzz = (g: T.BufferGeometry, r: number) => {
+      const p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) {
+        const k = 1 + (Math.random() - 0.5) * 0.22 * (0.04 / r) * 5;
+        p.setX(i, p.getX(i) * k);
+        p.setZ(i, p.getZ(i) * k);
+      }
+      g.computeVertexNormals();
+      return g;
+    };
+    const vGeo = fuzz(new THREE.CylinderGeometry(0.2, 0.2, archTop - 0.3, 64, 24, true), 0.2);
+    const hGeo = fuzz(new THREE.CylinderGeometry(0.18, 0.18, halfW * 2 + 0.1, 64, 24, true), 0.18);
+    disposables.push(postGeo, beamGeo, ledGeo, vGeo, hGeo);
+    for (const s of [-1, 1]) {
+      const p = new THREE.Mesh(postGeo, archMetal);
+      p.position.set(s * (halfW + 0.45), archTop / 2, 0);
+      p.castShadow = true;
+      arch.add(p);
+      const v = new THREE.Mesh(vGeo, brushMat);
+      v.position.set(s * (halfW + 0.14), (archTop - 0.3) / 2 + 0.04, 0);
+      arch.add(v);
+      brushes.push({ o: v, axis: "y" });
+    }
+    const beam = new THREE.Mesh(beamGeo, archMetal);
+    beam.position.y = archTop;
+    beam.castShadow = true;
+    arch.add(beam);
+    const led = new THREE.Mesh(ledGeo, archGlass);
+    led.position.y = archTop - 0.1;
+    arch.add(led);
+    const h = new THREE.Mesh(hGeo, brushMat);
+    h.rotation.order = "ZYX";
+    h.rotation.z = Math.PI / 2;
+    h.position.y = top + 0.15;
+    arch.add(h);
+    brushes.push({ o: h, axis: "x" });
+  }
+
   // Echte Werkzeug-Modelle nachladen (Schleifer, Schleife, Schlüssel); bis dahin die einfachen Formen
   let gone = false;
   const sMetal = new THREE.MeshPhysicalMaterial({ color: 0xc9ccd1, metalness: 1, roughness: 0.22, transparent: true, opacity: 0 });
@@ -1002,7 +1073,9 @@ if (dm > 0.001) {
     const washing = active === "aufbereitung" && landed;
     wash.foam.value = amt.aufbereitung;
     wash.y.value = washing ? THREE.MathUtils.lerp(top + 0.1, -0.05, span(t, 0.3, 1.9)) : -1;
-    wash.rinse.value = washing ? THREE.MathUtils.lerp(front + 0.4, rear - 0.4, span(t, 2.3, 4.9)) : rear - 1;
+    // Portal fährt von hinten nach vorn über das Auto; dahinter ist der Schaum abgespült
+    const archZ = THREE.MathUtils.lerp(rear - 1.1, front + 0.55, span(t, 1.9, 5.3));
+    wash.rinse.value = washing ? archZ - 0.3 : front + 1;
     const wet = span(t, 2.4, 5.1);
     wash.wet.value = amt.aufbereitung * wet * 0.55;
     if (washing && !reduced && t > 0.25 && t < 2.0) {
@@ -1012,14 +1085,21 @@ if (dm > 0.001) {
       toolOn = amt.aufbereitung;
       tool.position.copy(nozzle);
       tool.rotation.z = 0.64;
-    } else if (washing && !reduced && t > 2.2 && t < 5.0) {
-      nozzle.set(halfW + 0.6, 0.85 + Math.sin(t * 6.5) * 0.3, wash.rinse.value);
-      aim.set(-1, -0.2, 0).normalize();
-      water.emit(nozzle, aim, 0.9, 5.5, 560, dt, 0.3);
-      toolOn = amt.aufbereitung;
-      tool.position.copy(nozzle);
-      tool.rotation.z = 0.2;
+    } else if (washing && !reduced && t > 1.9 && t < 5.3) {
+      // Sprühbalken oben im Portal + seitliche Düsen
+      for (let k = 0; k < 3; k++) {
+        water.emit(nozzle.set((Math.random() - 0.5) * halfW * 1.8, archTop - 0.12, archZ + 0.25), aim.set(0, -1, 0.15), 0.35, 3.4, 320, dt, 0.42);
+        water.emit(nozzle.set(halfW + 0.35, 0.3 + Math.random() * 0.9, archZ), aim.set(-1, -0.15, 0), 0.4, 3.5, 70, dt, 0.25);
+      }
     }
+    const archOn = washing ? span(t, 1.5, 1.9) * (1 - span(t, 5.4, 5.9)) : 0;
+    arch.visible = archOn * amt.aufbereitung > 0.01;
+    archMetal.opacity = brushMat.opacity = archOn * amt.aufbereitung;
+    archGlass.opacity = archOn * amt.aufbereitung;
+    arch.position.z = archZ;
+    for (const br of brushes) br.o.rotation.y += dt * (reduced ? 0 : br.axis === "y" ? 9 : 7);
+    // Dachbürste folgt grob der Dachlinie: über Motorhaube/Kofferraum tiefer
+    if (brushes[2]) brushes[2].o.position.y = THREE.MathUtils.lerp(top + 0.15, top * 0.72 + 0.15, Math.min(1, Math.abs(archZ) / Math.max(0.01, (front - rear) / 2)));
     // Tropfen laufen nach dem Spülen ab
     if (washing && !reduced && t > 2.6 && t < 6.5) water.emit(aim.set(halfW - 0.05, 0.45, THREE.MathUtils.lerp(wash.rinse.value, front, Math.random())), nozzle.set(0, -1, 0), 0.05, 0.4, 40, dt, 0.5);
     water.update(dt, 9, 0.6);
