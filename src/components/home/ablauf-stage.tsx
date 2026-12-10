@@ -1074,8 +1074,9 @@ if (dm > 0.001) {
     wash.foam.value = amt.aufbereitung;
     wash.y.value = washing ? THREE.MathUtils.lerp(top + 0.1, -0.05, span(t, 0.3, 1.9)) : -1;
     // Portal fährt von hinten nach vorn über das Auto; dahinter ist der Schaum abgespült
-    const archZ = THREE.MathUtils.lerp(rear - 1.1, front + 0.55, span(t, 1.9, 5.3));
-    wash.rinse.value = washing ? archZ - 0.3 : front + 1;
+    // endet an der Fahrzeugfront und blendet dort aus (nicht in die Kamera fahren)
+    const archZ = THREE.MathUtils.lerp(rear - 1.1, front + 0.05, span(t, 1.9, 5.0));
+    wash.rinse.value = washing ? archZ - 0.3 + span(t, 4.4, 5.2) * 0.75 : front + 1;
     const wet = span(t, 2.4, 5.1);
     wash.wet.value = amt.aufbereitung * wet * 0.55;
     if (washing && !reduced && t > 0.25 && t < 2.0) {
@@ -1085,14 +1086,14 @@ if (dm > 0.001) {
       toolOn = amt.aufbereitung;
       tool.position.copy(nozzle);
       tool.rotation.z = 0.64;
-    } else if (washing && !reduced && t > 1.9 && t < 5.3) {
+    } else if (washing && !reduced && t > 1.9 && t < 4.9) {
       // Sprühbalken oben im Portal + seitliche Düsen
       for (let k = 0; k < 3; k++) {
         water.emit(nozzle.set((Math.random() - 0.5) * halfW * 1.8, archTop - 0.12, archZ + 0.25), aim.set(0, -1, 0.15), 0.35, 3.4, 320, dt, 0.42);
         water.emit(nozzle.set(halfW + 0.35, 0.3 + Math.random() * 0.9, archZ), aim.set(-1, -0.15, 0), 0.4, 3.5, 70, dt, 0.25);
       }
     }
-    const archOn = washing ? span(t, 1.5, 1.9) * (1 - span(t, 5.4, 5.9)) : 0;
+    const archOn = washing ? span(t, 1.5, 1.9) * (1 - span(t, 4.55, 5.05)) : 0;
     arch.visible = archOn * amt.aufbereitung > 0.01;
     archMetal.opacity = brushMat.opacity = archOn * amt.aufbereitung;
     archGlass.opacity = archOn * amt.aufbereitung;
