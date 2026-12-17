@@ -26,14 +26,10 @@ export const STOCK_SCENE = {
 
 /** Business-Zielgruppen, gleiche Reihenfolge wie BUSINESS_SEGMENTS. */
 export const STOCK_BUSINESS = [
-  { src: U("1450101499163-c8848c66ca85"), alt: "Unterlagen werden unterschrieben" },
   { src: U("1777175013302-eaf4b3ef785a"), alt: "Neuwagen in einem Autohaus" },
+  { src: U("1450101499163-c8848c66ca85"), alt: "Unterlagen werden unterschrieben" },
   { src: U("1506521781263-d8422e82f27a"), alt: "Luftaufnahme eines Parkplatzes mit vielen Fahrzeugen" },
-  { src: U("1643792801605-1f8081811439"), alt: "Fahrzeugschlüssel vor einem silbernen Auto" },
-  { src: U("1630165356623-266076eaceb6"), alt: "Reihe geparkter Mietfahrzeuge" },
-  { src: U("1723099971299-3789db53604c"), alt: "Fahrzeug auf der Hebebühne" },
   { src: U("1771340012319-0b4fca008b54"), alt: "Mechaniker in der Werkstatt" },
-  { src: U("1521791136064-7986c2920216"), alt: "Handschlag zweier Geschäftspartner" },
 ];
 
 export function withStockImage<T extends { slug: string; image: string; imageAlt?: string }>(s: T): T {

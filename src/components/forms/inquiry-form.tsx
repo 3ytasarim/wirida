@@ -16,6 +16,21 @@ type Props = {
 };
 
 const MAX_FILES = 8;
+/** Grenze des Servers je Bild (siehe savePrivateImage). */
+const MAX_MB = 12;
+
+/** Anliegen am Formularanfang; Schlüssel = URL-Parameter ?anliegen=… */
+const REQUESTS = [
+  { key: "schaden", label: "Schaden melden" },
+  { key: "angebot", label: "Angebot anfragen" },
+  { key: "termin", label: "Termin anfragen" },
+  { key: "transport", label: "Transport anfragen" },
+  { key: "business", label: "Geschäftskundenanfrage" },
+  { key: "rueckruf", label: "Rückruf anfragen" },
+] as const;
+type RequestKey = (typeof REQUESTS)[number]["key"];
+/** Weitere Link-Ziele, die auf eines der Anliegen abgebildet werden. */
+const REQUEST_ALIAS: Record<string, RequestKey> = { ersatz: "angebot" };
 
 /** Verkleinert Fotos im Browser (max. 2000 px, JPEG) → schneller Upload auch über Mobilfunk. */
 async function shrink(file: File): Promise<File> {
@@ -38,6 +53,8 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
   // Live-Werte für die Zusammenfassung (Felder bleiben unkontrolliert)
   const [vals, setVals] = useState<Record<string, string>>({});
   const [business, setBusiness] = useState(false);
+  const [request, setRequest] = useState<RequestKey>("schaden");
+  const [fileMsg, setFileMsg] = useState("");
   const [service, setService] = useState("");
   const [location, setLocation] = useState("");
 
@@ -45,7 +62,10 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     /* eslint-disable react-hooks/set-state-in-effect -- einmalige Übernahme aus der URL nach der Hydration (Seite bleibt statisch) */
-    if (sp.get("anliegen") === "business") setBusiness(true);
+    const an = sp.get("anliegen") ?? "";
+    const rq = REQUESTS.find((r) => r.key === (REQUEST_ALIAS[an] ?? an));
+    if (rq) setRequest(rq.key);
+    if (an === "business" || sp.get("kunde") === "business") setBusiness(true);
     const sv = services.find((x) => x.slug === sp.get("leistung"));
     if (sv) setService(sv.title);
     const lc = locations.find((x) => x.slug === sp.get("standort"));
@@ -69,12 +89,14 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
   async function addFiles(list: FileList | null) {
     if (!list?.length) return;
     const room = MAX_FILES - files.length;
-    const picked = Array.from(list)
-      .filter((f) => f.type.startsWith("image/"))
-      .slice(0, room);
+    const all = Array.from(list);
+    const picked = all.filter((f) => f.type.startsWith("image/")).slice(0, room);
+    setFileMsg(all.some((f) => !f.type.startsWith("image/")) ? "Dieser Dateityp wird nicht unterstützt." : "");
     setBusy(true);
     const shrunk = await Promise.all(picked.map(shrink));
-    setFiles((cur) => [...cur, ...shrunk.map((file) => ({ file, url: URL.createObjectURL(file) }))]);
+    const ok = shrunk.filter((f) => f.size <= MAX_MB * 1024 * 1024);
+    if (ok.length < shrunk.length) setFileMsg("Die Datei überschreitet die zulässige Größe.");
+    setFiles((cur) => [...cur, ...ok.map((file) => ({ file, url: URL.createObjectURL(file) }))]);
     setBusy(false);
     if (inputRef.current) inputRef.current.value = "";
   }
@@ -96,8 +118,9 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
         setFiles([]);
         setService("");
         setLocation("");
+        setFileMsg("");
         window.scrollTo({ top: (formRef.current?.getBoundingClientRect().top ?? 0) + window.scrollY - 120 });
-        (window as Window & { dataLayer?: unknown[] }).dataLayer?.push({ event: "form_submit", form: business ? "business" : "schaden" });
+        (window as Window & { dataLayer?: unknown[] }).dataLayer?.push({ event: "form_submit", form: business ? "business" : "schaden", anliegen: request });
       }
     } catch {
       setState({ error: "Senden fehlgeschlagen. Bitte prüfen Sie Ihre Verbindung oder schreiben Sie uns per WhatsApp." });
@@ -111,8 +134,16 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
         <span aria-hidden className="ks-done-mark grid size-16 place-items-center rounded-full border border-white/20">
           <CheckCircle2 className="size-8 text-paper" />
         </span>
-        <h2 className="mt-8 font-wide text-3xl font-semibold uppercase sm:text-4xl">Vielen Dank!</h2>
-        <p className="mt-4 max-w-lg text-lg text-white/70">Ihre Meldung ist bei uns eingegangen. Wir melden uns schnellstmöglich mit einer ersten Einschätzung.</p>
+        <h2 className="mt-8 font-wide text-3xl font-semibold uppercase sm:text-4xl">Vielen Dank für Ihre Anfrage.</h2>
+        <p className="mt-4 max-w-lg text-lg text-white/70">Wir haben Ihre Angaben erhalten und melden uns über den angegebenen Kontaktweg.</p>
+        {state.ref && (
+          <p className="mt-6 max-w-lg text-white/70">
+            Ihre Vorgangsnummer: <strong className="font-mono text-paper">{state.ref}</strong>
+            <br />
+            Bitte geben Sie diese Nummer bei Rückfragen an.
+          </p>
+        )}
+        {request === "termin" && <p className="mt-6 max-w-lg text-white/70">Ihr Terminwunsch ist eingegangen. Wir melden uns zur Abstimmung und bestätigen den Termin separat.</p>}
         <button type="button" onClick={() => setState({})} className="mt-10 min-h-12 text-sm font-semibold tracking-[0.14em] uppercase underline underline-offset-8">
           Weitere Anfrage senden
         </button>
@@ -141,9 +172,10 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
   }
 
   const summary: [string, string | undefined][] = [
-    ["Anliegen", business ? "Geschäftskunde" : "Privatkunde"],
+    ["Anliegen", REQUESTS.find((r) => r.key === request)?.label],
+    ["Kunde", business ? "Geschäftskunde" : "Privatkunde"],
     ["Name", vals.name?.trim()],
-    ...(business ? ([["Firma", vals.company?.trim()]] as [string, string | undefined][]) : []),
+    ...(business ? ([["Unternehmen", vals.company?.trim()]] as [string, string | undefined][]) : []),
     ["Fahrzeug", vals.vehicle?.trim()],
     ["Leistung", service || undefined],
     ["Standort", location || undefined],
@@ -153,6 +185,24 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
       <form ref={formRef} onSubmit={onSubmit} onInput={onInput} onChange={onInput} noValidate className="ks-form grid gap-14 lg:col-span-7" aria-describedby={state.error ? "form-error" : undefined}>
         <Step n="01" title="Ihre Angaben">
+          <Field label="Anliegen" cls={label}>
+            <select
+              name="anliegen"
+              value={request}
+              onChange={(e) => {
+                const v = e.target.value as RequestKey;
+                setRequest(v);
+                if (v === "business") setBusiness(true);
+              }}
+              className="field mb-8"
+            >
+              {REQUESTS.map((r) => (
+                <option key={r.key} value={r.key}>
+                  {r.label}
+                </option>
+              ))}
+            </select>
+          </Field>
           <fieldset>
             <legend className="sr-only">Art der Anfrage</legend>
             <div className="ks-switch relative inline-grid grid-cols-2 rounded-full border border-white/15 p-1" data-b={business || undefined}>
@@ -169,11 +219,11 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
             </div>
           </fieldset>
           <div className="mt-8 grid gap-8 sm:grid-cols-2">
-            <Field label="Name *" error={err("name")} cls={label}>
+            <Field label="Vor- und Nachname *" error={err("name")} cls={label}>
               <input name="name" autoComplete="name" required className="field" aria-invalid={!!err("name")} />
             </Field>
             {business && (
-              <Field label="Firma" error={err("company")} cls={label}>
+              <Field label="Unternehmen" error={err("company")} cls={label}>
                 <input name="company" autoComplete="organization" className="field" />
               </Field>
             )}
@@ -191,7 +241,7 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
             <Field label="Fahrzeugmarke und Modell" error={err("vehicle")} cls={label}>
               <input name="vehicle" placeholder="z. B. BMW 3er Touring" className="field" />
             </Field>
-            <Field label="Gewünschte Leistung" error={err("service")} cls={label}>
+            <Field label="Gewünschte Leistungen" error={err("service")} cls={label}>
               <select name="service" value={service} onChange={(e) => setService(e.target.value)} className="field">
                 <option value="">Bitte wählen</option>
                 {services.map((s) => (
@@ -204,7 +254,7 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
             </Field>
           </div>
           <fieldset className="mt-8">
-            <legend className={label}>Bevorzugter Standort</legend>
+            <legend className={label}>Standort</legend>
             <div className="mt-3 flex flex-wrap gap-2">
               {[{ slug: "", city: "Egal / bitte beraten" }, ...locations].map((l) => (
                 <label key={l.slug || "any"} className="ks-chip has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-paper" data-on={location === (l.slug ? l.city : "") || undefined}>
@@ -217,12 +267,15 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
         </Step>
 
         <Step n="03" title="Schaden & Fotos">
-          <Field label="Kurze Schadenbeschreibung *" error={err("message")} cls={label}>
+          <Field label="Beschreibung Ihres Anliegens *" error={err("message")} cls={label}>
             <textarea name="message" rows={4} required className="field min-h-32 resize-y" placeholder="Was ist passiert? Welche Stelle ist betroffen?" aria-invalid={!!err("message")} />
           </Field>
 
           <div className="mt-10">
-            <span className={label}>Fahrzeug- und Schadenbilder (max. {MAX_FILES})</span>
+            <span className={label}>Fotos und Dokumente (max. {MAX_FILES})</span>
+            <p className="mt-2 mb-1 max-w-xl text-sm leading-relaxed text-white/65">
+              Laden Sie bitte eine Gesamtansicht des Fahrzeugs, ein Foto des betroffenen Bauteils und eine Nahaufnahme des Schadens hoch. Fotografieren Sie weitere Schäden bei Bedarf separat.
+            </p>
             <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
               {files.map((f, i) => (
                 <div key={f.url} className="ks-thumb group relative aspect-square overflow-hidden rounded-xl bg-ink-3">
@@ -231,7 +284,7 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
                   <button
                     type="button"
                     onClick={() => setFiles((cur) => cur.filter((_, j) => j !== i))}
-                    aria-label={`Bild ${i + 1} entfernen`}
+                    aria-label={`Datei entfernen (Bild ${i + 1})`}
                     className="absolute top-1.5 right-1.5 grid size-8 place-items-center rounded-full bg-black/70 text-[#fff]"
                   >
                     <X className="size-4" />
@@ -247,10 +300,10 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
                 >
                   <span className="grid place-items-center gap-2 px-4 text-center text-sm">
                     {busy ? <Loader2 className="size-6 animate-spin" /> : <ImagePlus className="size-6" />}
-                    {files.length ? "Weitere" : (
+                    {files.length ? "Dateien hinzufügen" : (
                       <>
-                        <span className="font-semibold text-paper">Fotos hinzufügen</span>
-                        <span className="text-xs text-white/50">Übersicht, Nahaufnahme des Schadens, Fahrzeugschein</span>
+                        <span className="font-semibold text-paper">Dateien hinzufügen</span>
+                        <span className="text-xs text-white/50">Gesamtfahrzeug · Betroffenes Bauteil · Detailaufnahme · Weitere Schäden</span>
                       </>
                     )}
                   </span>
@@ -258,7 +311,12 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
               )}
             </div>
             <input ref={inputRef} type="file" accept="image/*" multiple hidden onChange={(e) => addFiles(e.target.files)} />
-            <p className="mt-3 text-sm text-white/55">Fotos werden vor dem Hochladen im Browser verkleinert – auch über Mobilfunk schnell.</p>
+            <p className="mt-3 text-sm text-white/55">
+              Zulässige Dateitypen: JPG, PNG, WEBP, AVIF · Maximale Dateigröße: {MAX_MB} MB
+            </p>
+            <p role="status" aria-live="polite" className="mt-2 text-sm text-white/75 empty:hidden">
+              {busy && files.length ? "Die Datei wird hochgeladen." : fileMsg}
+            </p>
           </div>
         </Step>
 
@@ -274,9 +332,9 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
           <label className="flex items-start gap-3 text-sm leading-relaxed text-white/65">
             <input type="checkbox" name="consent" required className="mt-1 size-5 shrink-0 accent-white" aria-invalid={!!err("consent")} />
             <span>
-              Ich stimme zu, dass meine Angaben und Bilder zur Bearbeitung meiner Anfrage verarbeitet werden. Details in der{" "}
+              Ich stimme zu, dass meine Angaben und Bilder zur Bearbeitung meiner Anfrage verarbeitet werden. Details:{" "}
               <Link href="/datenschutz" className="text-paper underline underline-offset-4">
-                Datenschutzerklärung
+                Datenschutzhinweise
               </Link>
               . *
               {err("consent") && <span className="mt-1 block text-red-300">{err("consent")}</span>}
@@ -289,10 +347,14 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
             </p>
           )}
 
+          <p className="mt-6 max-w-xl text-sm leading-relaxed text-white/55">
+            Ihre Anfrage ermöglicht eine erste Einschätzung. Ein verbindliches Angebot erhalten Sie nach gesonderter Prüfung.
+          </p>
+
           <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center">
             <button type="submit" disabled={busy} data-cta="form-submit" className="blade-btn inline-flex min-h-14 items-center justify-center gap-3 bg-paper px-10 text-[13px] font-semibold tracking-[0.16em] text-ink uppercase transition hover:bg-white disabled:opacity-60">
               {busy && <Loader2 className="size-4 animate-spin" />}
-              {business ? "Anfrage senden" : "Schaden melden"}
+              {request === "schaden" && !business ? "Schaden melden" : "Anfrage senden"}
             </button>
             <div className="flex flex-1 items-center gap-3 text-xs text-white/55 lg:hidden" aria-hidden>
               <span className="ks-bar flex-1">

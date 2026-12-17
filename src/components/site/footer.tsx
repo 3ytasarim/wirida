@@ -26,7 +26,7 @@ export function Footer({ services, locations, settings }: { services: { slug: st
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4 lg:flex lg:flex-col lg:items-center lg:justify-between">
             {/* Isometrisches Typo-Band statt Logo + Kurztext; Desktop: Button mittig darunter (optische Mitte des schrägen Bands liegt ~28px rechts) */}
-            <LayeredText words={["Wir", "richten", "Ihr", "Auto.", "Tamm", "Heilbronn"]} className="lt-sm mx-0 -mt-10 w-fit py-0 md:-mt-[4.9rem] md:py-0" />
+            <LayeredText words={["Wir", "richten", "dein", "Auto.", "Tamm", "Heilbronn"]} className="lt-sm mx-0 -mt-10 w-fit py-0 md:-mt-[4.9rem] md:py-0" />
             <Link href="/schaden-melden" className="blade-btn mt-6 inline-flex min-h-12 lg:translate-x-[28px] lg:-translate-y-9 items-center gap-2 bg-paper px-6 text-[12px] font-semibold tracking-[0.14em] text-ink uppercase hover:bg-white" data-cta="footer-schaden-melden">
               Schaden melden <ArrowUpRight className="size-4" aria-hidden />
             </Link>
@@ -49,10 +49,10 @@ export function Footer({ services, locations, settings }: { services: { slug: st
             <p className="eyebrow mb-5">WIRIDA</p>
             <ul className="space-y-2.5">
               {[
-                ["/business", "Business"],
+                ["/business", "Geschäftskunden"],
                 ["/ueber-uns", "Über WIRIDA"],
                 ["/standorte", "Standorte"],
-                ["/blog", "Blog"],
+                ["/blog", "WIRIDA MAGAZIN"],
                 ["/schaden-melden", "Kontakt"],
               ].map(([href, label]) => (
                 <li key={href}>
@@ -69,13 +69,21 @@ export function Footer({ services, locations, settings }: { services: { slug: st
             <ul className="space-y-3 text-white/70">
               <li>
                 <a href={`mailto:${settings.email}`} className="flex items-center gap-3 hover:text-paper">
-                  <Mail className="size-4 shrink-0" aria-hidden /> {settings.email}
+                  <Mail className="size-4 shrink-0" aria-hidden />
+                  <span>
+                    <span className="block text-xs tracking-[0.12em] text-white/45 uppercase">E-Mail</span>
+                    {settings.email}
+                  </span>
                 </a>
               </li>
               {settings.phone && (
                 <li>
                   <a href={telLink(settings.phone)} className="flex items-center gap-3 hover:text-paper">
-                    <Phone className="size-4 shrink-0" aria-hidden /> {settings.phone}
+                    <Phone className="size-4 shrink-0" aria-hidden />
+                    <span>
+                      <span className="block text-xs tracking-[0.12em] text-white/45 uppercase">Telefon</span>
+                      {settings.phone}
+                    </span>
                   </a>
                 </li>
               )}

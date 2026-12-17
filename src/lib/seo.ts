@@ -31,7 +31,8 @@ export function buildMetadata(a: BuildArgs): Metadata {
     .map((k) => k.trim())
     .filter(Boolean);
   return {
-    title: a.absoluteTitle ? { absolute: a.title } : a.title,
+    // Titel, die WIRIDA bereits enthalten, ohne angehängtes „| WIRIDA“
+    title: a.absoluteTitle || /WIRIDA/.test(a.title) ? { absolute: a.title } : a.title,
     description: a.description,
     ...(keywords?.length ? { keywords } : {}),
     alternates: { canonical },

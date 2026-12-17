@@ -7,12 +7,22 @@ import { prisma } from "@/lib/db";
 import { savePrivateImage } from "@/lib/uploads";
 import { sendInquiryMail } from "@/lib/mail";
 
-export type InquiryState = { ok?: boolean; error?: string; fieldErrors?: Record<string, string> };
+export type InquiryState = { ok?: boolean; error?: string; fieldErrors?: Record<string, string>; /** Vorgangsnummer (ID der Anfrage im Admin-Panel) */ ref?: string };
+
+const REQUEST_LABELS: Record<string, string> = {
+  schaden: "Schaden melden",
+  angebot: "Angebot anfragen",
+  termin: "Termin anfragen",
+  transport: "Transport anfragen",
+  business: "Geschäftskundenanfrage",
+  rueckruf: "Rückruf anfragen",
+};
 
 const MAX_FILES = 8;
 
 const schema = z.object({
   kind: z.enum(["schaden", "business"]).default("schaden"),
+  anliegen: z.string().trim().max(40).optional(),
   name: z.string().trim().min(2, "Bitte Namen angeben.").max(120),
   phone: z
     .string()
@@ -25,7 +35,7 @@ const schema = z.object({
   vehicle: z.string().trim().max(160).optional(),
   service: z.string().trim().max(160).optional(),
   location: z.string().trim().max(80).optional(),
-  message: z.string().trim().min(10, "Bitte beschreiben Sie den Schaden kurz (mind. 10 Zeichen).").max(4000),
+  message: z.string().trim().min(10, "Bitte beschreiben Sie Ihr Anliegen kurz (mind. 10 Zeichen).").max(4000),
   consent: z.literal("on", { error: "Bitte stimmen Sie der Datenverarbeitung zu." }),
 });
 
@@ -51,7 +61,7 @@ export async function submitInquiry(form: FormData): Promise<InquiryState> {
   const ipHash = createHash("sha256").update(ip + (process.env.DATABASE_URL ?? "")).digest("hex").slice(0, 32);
   if (limited(ipHash)) return { error: "Zu viele Anfragen. Bitte versuchen Sie es später erneut oder schreiben Sie uns per WhatsApp." };
 
-  const raw = Object.fromEntries(["kind", "name", "phone", "email", "company", "vehicle", "service", "location", "message", "consent"].map((k) => [k, form.get(k) ?? undefined]));
+  const raw = Object.fromEntries(["kind", "anliegen", "name", "phone", "email", "company", "vehicle", "service", "location", "message", "consent"].map((k) => [k, form.get(k) ?? undefined]));
   const parsed = schema.safeParse(raw);
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};
@@ -59,6 +69,9 @@ export async function submitInquiry(form: FormData): Promise<InquiryState> {
     return { error: "Bitte prüfen Sie die markierten Felder.", fieldErrors };
   }
   const d = parsed.data;
+  // Anliegen (Formularanfang) steht in der gespeicherten Nachricht vorne – kein eigenes DB-Feld nötig.
+  const anliegen = REQUEST_LABELS[d.anliegen ?? ""];
+  const message = anliegen ? `Anliegen: ${anliegen}\n\n${d.message}` : d.message;
 
   const files = form.getAll("images").filter((f): f is File => f instanceof File && f.size > 0);
   if (files.length > MAX_FILES) return { error: `Maximal ${MAX_FILES} Bilder pro Anfrage.` };
@@ -69,7 +82,8 @@ export async function submitInquiry(form: FormData): Promise<InquiryState> {
     try {
       images.push(await savePrivateImage(f, folder));
     } catch (e) {
-      return { error: `Bild „${f.name}“: ${(e as Error).message}` };
+      console.error("[inquiry] Bild abgelehnt", f.name, (e as Error).message);
+      return { error: "Diese Datei konnte nicht hochgeladen werden. Bitte versuchen Sie es erneut." };
     }
   }
 
@@ -83,7 +97,7 @@ export async function submitInquiry(form: FormData): Promise<InquiryState> {
       vehicle: d.vehicle || null,
       service: d.service || null,
       location: d.location || null,
-      message: d.message,
+      message,
       images,
       ipHash,
       sourceUrl: h.get("referer")?.slice(0, 300) ?? null,
@@ -91,12 +105,12 @@ export async function submitInquiry(form: FormData): Promise<InquiryState> {
   });
 
   try {
-    const sent = await sendInquiryMail({ ...d, id: inquiry.id, images });
+    const sent = await sendInquiryMail({ ...d, message, id: inquiry.id, images });
     if (sent) await prisma.inquiry.update({ where: { id: inquiry.id }, data: { mailSent: true } });
   } catch (err) {
     // Anfrage ist gespeichert und im Admin sichtbar – Mailfehler nur protokollieren.
     console.error("[inquiry] Mailversand fehlgeschlagen", err);
   }
 
-  return { ok: true };
+  return { ok: true, ref: inquiry.id };
 }

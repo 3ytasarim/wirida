@@ -12,7 +12,7 @@ import { faqLd } from "@/lib/json-ld";
 import { cn, formatDate } from "@/lib/cn";
 
 /** Seitenkopf für Unterseiten. */
-export function PageHero({ eyebrow, title, text, image, visual, aside, crumbs }: { eyebrow: string; title: string; text?: string; image?: string; visual?: ReactNode; /** Visual rechts neben dem Text (statt Bild im Hintergrund) */ aside?: ReactNode; crumbs?: { name: string; href: string }[] }) {
+export function PageHero({ eyebrow, title, subtitle, text, image, visual, aside, crumbs }: { eyebrow: string; title: string; /** Unterzeile direkt unter dem Titel */ subtitle?: string; text?: string; image?: string; visual?: ReactNode; /** Visual rechts neben dem Text (statt Bild im Hintergrund) */ aside?: ReactNode; crumbs?: { name: string; href: string }[] }) {
   return (
     <section className={cn("relative flex overflow-hidden pt-[var(--header-h)]", aside ? "min-h-[80svh] flex-col justify-end lg:min-h-[86svh]" : "min-h-[72svh] items-end")}>
       <div className="absolute inset-0">
@@ -51,8 +51,13 @@ export function PageHero({ eyebrow, title, text, image, visual, aside, crumbs }:
           </nav>
         )}
         <HeroTitle lines={[title]} delay={-300} className="max-w-5xl font-wide display-lg font-semibold uppercase" />
+        {subtitle && (
+          <p className="fade-in mt-7 max-w-3xl font-semiwide text-xl leading-snug font-semibold text-paper sm:text-2xl" style={{ ["--d" as string]: "160ms" }}>
+            {subtitle}
+          </p>
+        )}
         {text && (
-          <p className="fade-in mt-7 max-w-2xl text-lg leading-relaxed text-white/70" style={{ ["--d" as string]: "220ms" }}>
+          <p className={cn("fade-in max-w-2xl text-lg leading-relaxed text-white/70", subtitle ? "mt-4" : "mt-7")} style={{ ["--d" as string]: "220ms" }}>
             {text}
           </p>
         )}
@@ -158,7 +163,7 @@ export function CtaBand({ whatsapp, title = "Schaden? Wir kümmern uns.", text =
 
 export function ProcessSteps() {
   const steps = [
-    ["Melden", "Fotos und Eckdaten per WhatsApp oder Formular senden – in zwei Minuten erledigt."],
+    ["Melden", "Fotos und Eckdaten per WhatsApp oder Formular senden."],
     ["Bewerten", "Wir prüfen den Schaden, nennen den Aufwand und klären die Kostenübernahme."],
     ["Reparieren", "Fachgerechte Instandsetzung mit moderner Technik. Auf Wunsch mit Ersatzfahrzeug."],
     ["Übergeben", "Qualitätskontrolle, Reinigung und Übergabe – oder wir bringen das Fahrzeug zurück."],
@@ -197,7 +202,7 @@ export function BlogCard({ p, priority }: { p: PostCard; priority?: boolean }) {
         ) : (
           // Ohne Titelbild: typografisches Cover statt leerer Fläche
           <div aria-hidden className="blog-cover @container absolute inset-0 flex flex-col justify-between p-6">
-            <span className="text-[10px] font-semibold tracking-[0.3em] text-white/45 uppercase">{p.category?.name ?? "Ratgeber"}</span>
+            <span className="text-[10px] font-semibold tracking-[0.3em] text-white/45 uppercase">{p.category?.name ?? "Magazin"}</span>
             <span className="blog-cover-word font-wide text-[clamp(2rem,17cqi,5.5rem)] leading-[0.85] font-semibold uppercase">{(p.category?.name ?? p.title).split(/[s&-]+/)[0]}</span>
           </div>
         )}
@@ -205,7 +210,7 @@ export function BlogCard({ p, priority }: { p: PostCard; priority?: boolean }) {
       <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] tracking-[0.14em] whitespace-nowrap text-mute uppercase">
         {p.category && <span className="text-silver">{p.category.name}</span>}
         <time dateTime={p.publishedAt.toISOString()}>{formatDate(p.publishedAt)}</time>
-        <span>{p.readingMinutes} Min.</span>
+        <span>Lesedauer {p.readingMinutes} Min.</span>
       </div>
       <h3 className="mt-3 text-xl leading-snug font-semibold">
         <Link href={`/blog/${p.slug}`} className="after:absolute after:inset-0">

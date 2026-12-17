@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Building2, CarFront, ClipboardCheck, Handshake, KeyRound, ShieldCheck, Truck, Wrench } from "lucide-react";
 import { cn } from "@/lib/cn";
 
-const ICONS = [ShieldCheck, Building2, Truck, KeyRound, CarFront, Wrench, Handshake, ClipboardCheck];
+const ICONS = [Building2, ShieldCheck, KeyRound, Wrench, Truck, CarFront, Handshake, ClipboardCheck];
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /**

@@ -52,7 +52,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               </Link>{" "}
               /{" "}
               <Link href="/blog" className="hover:text-paper">
-                Blog
+                WIRIDA MAGAZIN
               </Link>
               {p.category && (
                 <>
@@ -71,10 +71,16 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               {p.excerpt}
             </p>
             <p className="fade-in mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/50" style={{ ["--d" as string]: "200ms" }}>
-              <span>{p.author}</span>
-              <time dateTime={p.publishedAt.toISOString()}>{formatDate(p.publishedAt)}</time>
-              <span>{p.readingMinutes} Min. Lesezeit</span>
-              {p.updatedAt.getTime() - p.publishedAt.getTime() > 86400000 && <span>Aktualisiert: {formatDate(p.updatedAt)}</span>}
+              <span>Autor: {p.author}</span>
+              <span>
+                Veröffentlicht am <time dateTime={p.publishedAt.toISOString()}>{formatDate(p.publishedAt)}</time>
+              </span>
+              {p.updatedAt.getTime() - p.publishedAt.getTime() > 86400000 && (
+                <span>
+                  Aktualisiert am <time dateTime={p.updatedAt.toISOString()}>{formatDate(p.updatedAt)}</time>
+                </span>
+              )}
+              <span>Lesedauer: {p.readingMinutes} Min.</span>
             </p>
           </Container>
         </header>
@@ -109,7 +115,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       {related.length > 0 && (
         <section className="border-t border-white/[0.08] py-20 sm:py-28">
           <Container>
-            <h2 className="font-wide display-md font-semibold uppercase">Weiterlesen</h2>
+            <h2 className="font-wide display-md font-semibold uppercase">Verwandte Beiträge</h2>
             <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r) => (
                 <BlogCard key={r.slug} p={r} />
@@ -120,7 +126,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       )}
       <CtaBand whatsapp={whatsappLink(s)} />
       <JsonLd data={articleLd(p)} />
-      <JsonLd data={breadcrumbLd([{ name: "Blog", path: "/blog" }, { name: p.title, path: `/blog/${p.slug}` }])} />
+      <JsonLd data={breadcrumbLd([{ name: "WIRIDA MAGAZIN", path: "/blog" }, { name: p.title, path: `/blog/${p.slug}` }])} />
     </>
   );
 }

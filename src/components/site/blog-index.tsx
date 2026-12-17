@@ -5,11 +5,11 @@ import type { getCategories, getPosts } from "@/lib/data";
 import { breadcrumbLd } from "@/lib/json-ld";
 import { cn } from "@/lib/cn";
 
-export function BlogIndex({ posts, categories, active, title = "Ratgeber & Wissen." }: { posts: Awaited<ReturnType<typeof getPosts>>; categories: Awaited<ReturnType<typeof getCategories>>; active?: string; title?: string }) {
-  const crumbs = [{ name: "Blog", href: "/blog" }, ...(active ? [{ name: categories.find((c) => c.slug === active)?.name ?? "", href: `/blog/kategorie/${active}` }] : [])];
+export function BlogIndex({ posts, categories, active, title = "WIRIDA MAGAZIN" }: { posts: Awaited<ReturnType<typeof getPosts>>; categories: Awaited<ReturnType<typeof getCategories>>; active?: string; title?: string }) {
+  const crumbs = [{ name: "WIRIDA MAGAZIN", href: "/blog" }, ...(active ? [{ name: categories.find((c) => c.slug === active)?.name ?? "", href: `/blog/kategorie/${active}` }] : [])];
   return (
     <>
-      <PageHero eyebrow="Blog" title={title} text="Praktische Tipps zu Unfallschaden, Reparatur, Felgen und Fahrzeugpflege – kurz und verständlich erklärt." crumbs={crumbs} />
+      <PageHero eyebrow="Magazin" title={title} subtitle="Wissen, was Ihr Auto braucht." text="Expertenwissen, praktische Tipps und Einblicke in moderne Fahrzeugtechnik." crumbs={crumbs} />
       <section className="py-16 sm:py-24">
         <Container>
           {categories.length > 0 && (

@@ -42,19 +42,23 @@ const PRESETS: Record<string, Preset> = {
   "karosserie-lack": {
     az: 0.62, el: 0.2, dist: 8.7,
     hots: [
-      { label: "Kotflügel", ...A.fender },
-      { label: "Tür & Flanke", ...A.door },
-      { label: "Verglasung", ...A.windshield },
+      { label: "Scheibe", ...A.windshield },
+      { label: "Motorhaube", ...A.hood },
+      { label: "Stoßfänger", ...A.front },
+      { label: "Fahrzeugseite", ...A.door },
+      { label: "Dach", ...A.roof },
+      { label: "Felge", ...A.wheelF },
       { label: "Heck", ...A.rear },
     ],
   },
   "mechanik-fahrzeugtechnik": {
     az: 0.82, el: 0.26, dist: 8.7,
     hots: [
-      { label: "Motorraum", ...A.hood },
+      { label: "Motor", ...A.hood },
       { label: "Bremsen", ...A.wheelF },
       { label: "Fahrwerk", ...A.wheelR },
-      { label: "ADAS-Kamera", ...A.camera },
+      { label: "Kamera und Sensoren", ...A.camera },
+      { label: "Klimaanlage", ...A.front },
     ],
   },
   "smart-repair": {

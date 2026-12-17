@@ -27,11 +27,11 @@ export default async function SchadenMeldenPage() {
   const wa = whatsappLink(s);
 
   const channels: Channel[] = [
-    { key: "form", icon: <FileText className="size-5" />, label: "Online-Formular", value: "Schaden melden", note: "Fotos hochladen, Fahrzeug angeben – in zwei Minuten.", href: "#formular", cta: "kontakt-kanal-formular" },
-    ...(wa ? [{ key: "wa", icon: <WhatsAppIcon className="size-5" />, label: "WhatsApp", value: "Chat öffnen", note: "Bilder senden, erste Einschätzung erhalten.", href: wa, external: true, cta: "kontakt-kanal-whatsapp" }] : []),
-    ...(s.phone ? [{ key: "tel", icon: <Phone className="size-5" />, label: "Telefon", value: s.phone, note: "Persönlich mit uns sprechen.", href: telLink(s.phone), cta: "kontakt-kanal-telefon" }] : []),
-    { key: "mail", icon: <Mail className="size-5" />, label: "E-Mail", value: s.email, note: "Für Unterlagen, Gutachten und Rückfragen.", href: `mailto:${s.email}`, cta: "kontakt-kanal-email" },
-    ...(locations.length ? [{ key: "ort", icon: <MapPin className="size-5" />, label: "Vor Ort", value: locations.map((l) => l.city).join(" · "), note: "Fahrzeug vorbeibringen und direkt begutachten lassen.", href: "#standorte", cta: "kontakt-kanal-standorte" }] : []),
+    { key: "form", icon: <FileText className="size-5" />, label: "Online-Formular", value: "Schaden melden", note: "Fotos hochladen, Fahrzeug angeben, Anliegen beschreiben.", href: "#formular", cta: "kontakt-kanal-formular" },
+    ...(wa ? [{ key: "wa", icon: <WhatsAppIcon className="size-5" />, label: "WhatsApp", value: "WhatsApp-Nachricht senden", note: "Bilder senden, erste Einschätzung erhalten.", href: wa, external: true, cta: "kontakt-kanal-whatsapp" }] : []),
+    ...(s.phone ? [{ key: "tel", icon: <Phone className="size-5" />, label: "Telefon", value: "Anrufen", note: s.phone, href: telLink(s.phone), cta: "kontakt-kanal-telefon" }] : []),
+    { key: "mail", icon: <Mail className="size-5" />, label: "E-Mail", value: "E-Mail schreiben", note: s.email, href: `mailto:${s.email}`, cta: "kontakt-kanal-email" },
+    ...(locations.length ? [{ key: "ort", icon: <MapPin className="size-5" />, label: "Vor Ort", value: "Standort auswählen", note: locations.map((l) => l.name).join(" · "), href: "#standorte", cta: "kontakt-kanal-standorte" }] : []),
   ];
 
   return (
@@ -52,7 +52,7 @@ export default async function SchadenMeldenPage() {
               <li className="flex items-center gap-2">
                 <span aria-hidden>/</span>
                 <span aria-current="page" className="text-white/80">
-                  Kontakt & Schaden melden
+                  Kontakt & Serviceanfrage
                 </span>
               </li>
             </ol>
@@ -60,9 +60,12 @@ export default async function SchadenMeldenPage() {
 
           <div className="mt-14 grid gap-14 lg:mt-20 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
-              <HeroTitle lines={["Schaden", "melden."]} delay={200} className="font-wide display-lg font-semibold uppercase" />
-              <p className="fade-up mt-8 max-w-md text-lg leading-relaxed text-white/65" style={{ "--d": "1100ms" } as CSSProperties}>
-                Wählen Sie den Weg, der Ihnen am liebsten ist. Mit Fotos geht es am schnellsten – wir melden uns mit einer ersten Einschätzung.
+              <HeroTitle lines={["Kontakt &", "Serviceanfrage"]} delay={200} className="font-wide display-lg font-semibold uppercase" />
+              <p className="fade-up mt-8 max-w-md font-semiwide text-xl leading-snug font-semibold text-paper sm:text-2xl" style={{ "--d": "1000ms" } as CSSProperties}>
+                Wie können wir Ihnen helfen?
+              </p>
+              <p className="fade-up mt-4 max-w-md text-lg leading-relaxed text-white/65" style={{ "--d": "1100ms" } as CSSProperties}>
+                Senden Sie uns Fotos Ihres Schadens, fragen Sie eine Leistung an oder sprechen Sie direkt mit unserem Team.
               </p>
             </div>
 
@@ -94,7 +97,7 @@ export default async function SchadenMeldenPage() {
       </section>
 
       {/* ── Formular ── */}
-      <section id="formular" className="scroll-mt-[calc(var(--header-h)+1rem)] border-t border-white/[0.08] py-16 sm:py-24" aria-label="Schadenformular">
+      <section id="formular" className="scroll-mt-[calc(var(--header-h)+1rem)] border-t border-white/[0.08] py-16 sm:py-24" aria-label="Anfrageformular">
         <Container>
           <InquiryForm
             whatsapp={wa}
@@ -146,7 +149,7 @@ export default async function SchadenMeldenPage() {
           </div>
         </Container>
       </section>
-      <JsonLd data={breadcrumbLd([{ name: "Kontakt & Schaden melden", path: "/schaden-melden" }])} />
+      <JsonLd data={breadcrumbLd([{ name: "Kontakt & Serviceanfrage", path: "/schaden-melden" }])} />
     </>
   );
 }

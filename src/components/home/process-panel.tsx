@@ -19,7 +19,7 @@ const STEP_MS = 6500;
 type Step = { title: string; text: string; img: string; alt: string; hud: string[] };
 
 const STEPS: Step[] = [
-  { title: "Melden", text: "Fotos und Eckdaten per WhatsApp oder Formular senden – in zwei Minuten erledigt.", img: STOCK_SCENE.damage, alt: "Beschädigter Kotflügel", hud: ["3 Fotos empfangen", "Eckdaten vollständig"] },
+  { title: "Melden", text: "Fotos und Eckdaten per WhatsApp oder Formular senden.", img: STOCK_SCENE.damage, alt: "Beschädigter Kotflügel", hud: ["3 Fotos empfangen", "Eckdaten vollständig"] },
   { title: "Bewerten", text: "Wir prüfen den Schaden, nennen den Aufwand und klären die Kostenübernahme.", img: STOCK_SCENE.assess, alt: "Unfallfahrzeug mit beschädigter Front", hud: ["Schadenzone erfasst", "Kostenübernahme geklärt"] },
   { title: "Reparieren", text: "Fachgerechte Instandsetzung mit moderner Technik. Auf Wunsch mit Ersatzfahrzeug.", img: STOCK_SCENE.polish, alt: "Lackoberfläche wird poliert", hud: ["Karosserie instand gesetzt", "Lack abgestimmt"] },
   { title: "Übergeben", text: "Qualitätskontrolle, Reinigung und Übergabe – oder wir bringen das Fahrzeug zurück.", img: STOCK_SCENE.car, alt: "Fertiges Fahrzeug bei Nacht", hud: ["Qualitätskontrolle", "Bereit zur Übergabe"] },

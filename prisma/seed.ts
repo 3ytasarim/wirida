@@ -11,9 +11,9 @@ import { FAQ_SEEDS, LOCATION_SEEDS, STATIC_PAGES } from "../src/content/site";
 const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DIRECT_URL ?? process.env.DATABASE_URL }) });
 
 const CATEGORIES = [
-  { slug: "unfall-schaden", name: "Unfall & Schaden", sortOrder: 1 },
-  { slug: "felgen-cnc", name: "Felgen & CNC", sortOrder: 2 },
-  { slug: "pflege-werterhalt", name: "Pflege & Werterhalt", sortOrder: 3 },
+  { slug: "unfall-schaden", name: "Unfall", sortOrder: 1 },
+  { slug: "felgen-cnc", name: "Felgen", sortOrder: 2 },
+  { slug: "pflege-werterhalt", name: "Pflege", sortOrder: 3 },
 ];
 
 const POSTS = [

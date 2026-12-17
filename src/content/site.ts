@@ -4,7 +4,7 @@ export const BRAND = {
   name: "WIRIDA",
   legalName: "WIRIDA GmbH",
   slogan: "WIR RICHTEN DEIN AUTO.",
-  claim: "Über 30 Jahre Erfahrung im Automobilbereich",
+  claim: "Ihr Fahrzeug- und Schadenzentrum in Tamm und Heilbronn",
   email: "info@wirida.de",
   region: "Stuttgart · Ludwigsburg · Heilbronn",
 };
@@ -14,9 +14,9 @@ export const STATIC_PAGES: { path: string; label: string; title: string; descrip
   {
     path: "/",
     label: "Startseite",
-    title: "WIRIDA – Fahrzeug- & Schadenzentrum in Tamm und Heilbronn",
+    title: "WIRIDA – Fahrzeugreparatur in Tamm und Heilbronn",
     description:
-      "Unfallreparatur, Lack, Smart Repair, CNC-Felgenaufbereitung, Aufbereitung und Schadenmanagement aus einer Hand. Über 30 Jahre Erfahrung. Jetzt Schaden melden.",
+      "Fahrzeugreparatur, Schadenmanagement und Werterhaltung bei WIRIDA in Tamm und Heilbronn. Melden Sie einen Schaden oder fragen Sie eine Leistung an.",
     keywords: "Kfz-Werkstatt Tamm, Unfallreparatur Heilbronn, Karosserie Ludwigsburg, Schadenmanagement Stuttgart, WIRIDA",
   },
   {
@@ -24,45 +24,45 @@ export const STATIC_PAGES: { path: string; label: string; title: string; descrip
     label: "Leistungen",
     title: "Leistungen – Alles aus einer Hand",
     description:
-      "Sieben Geschäftsbereiche rund um Ihr Fahrzeug: Karosserie & Lack, Mechanik, Smart Repair, CNC-Felgen, Fahrzeugästhetik, Schadenmanagement und Mobilität.",
+      "Sieben Geschäftsbereiche rund um Ihr Fahrzeug: Karosserie & Lackierung, Mechanik & Fahrzeugtechnik, Smart Repair, Felgeninstandsetzung & CNC, Fahrzeugästhetik & Werterhaltung, Schadenmanagement und Mobilität & Fahrzeugservice.",
     keywords: "Kfz Leistungen, Unfallreparatur, Smart Repair, Felgenaufbereitung, Fahrzeugaufbereitung",
   },
   {
     path: "/business",
-    label: "Business",
-    title: "Business – Partner für Versicherungen, Autohäuser & Flotten",
+    label: "Geschäftskunden",
+    title: "WIRIDA BUSINESS – Fahrzeugservice für Geschäftskunden",
     description:
-      "Schadenabwicklung und Fahrzeugservice für Versicherungen, Autohäuser, Leasinggesellschaften, Vermieter und Flotten im Raum Stuttgart und Heilbronn.",
+      "Fahrzeugaufbereitung, Reparatur und Logistik für Autohäuser, Flotten und weitere Geschäftskunden. Fragen Sie eine Zusammenarbeit an.",
     keywords: "Flottenservice, Schadensteuerung Versicherung, Autohaus Partner Werkstatt, Leasing Rückgabe, Fuhrpark",
   },
   {
     path: "/ueber-uns",
     label: "Über WIRIDA",
-    title: "Über WIRIDA – Über 30 Jahre Erfahrung im Automobilbereich",
+    title: "Über WIRIDA – Handwerk und Fahrzeugtechnik",
     description:
-      "WIRIDA verbindet jahrzehntelange Erfahrung mit moderner Technologie, handwerklicher Präzision und innovativen Servicekonzepten.",
+      "Lernen Sie WIRIDA, unser Team und unsere Standorte kennen. Wir verbinden Fahrzeugreparatur, moderne Technik und kundenorientierten Service.",
     keywords: "WIRIDA, Fahrzeugzentrum, Schadenzentrum, Kfz Erfahrung",
   },
   {
     path: "/standorte",
     label: "Standorte",
-    title: "Standorte – Tamm & Heilbronn",
-    description: "WIRIDA ist für Sie in Tamm und Heilbronn da – für Kunden im Großraum Stuttgart, Ludwigsburg und Heilbronn.",
+    title: "WIRIDA Standorte – Tamm und Heilbronn",
+    description: "Finden Sie Kontaktdaten, Öffnungszeiten und Informationen zur Anfahrt und zu den Leistungen unserer Standorte.",
     keywords: "Werkstatt Tamm, Werkstatt Heilbronn, Kfz Ludwigsburg",
   },
   {
     path: "/schaden-melden",
-    label: "Kontakt & Schaden melden",
-    title: "Schaden melden – Kontakt",
+    label: "Kontakt & Serviceanfrage",
+    title: "Kontakt & Serviceanfrage | WIRIDA",
     description:
-      "Schaden in zwei Minuten melden: Fotos hochladen, Fahrzeug und Wunschstandort angeben – oder direkt per WhatsApp. Wir melden uns schnell zurück.",
+      "Melden Sie einen Schaden, fragen Sie einen Werkstatttermin oder ein Angebot an oder kontaktieren Sie WIRIDA telefonisch.",
     keywords: "Schaden melden, Unfallschaden melden, Kfz Kontakt, WhatsApp Werkstatt",
   },
   {
     path: "/blog",
-    label: "Blog",
-    title: "Blog – Wissen rund um Reparatur, Pflege & Schaden",
-    description: "Ratgeber zu Unfallschaden, Smart Repair, Felgenaufbereitung, Fahrzeugpflege und Versicherungsabwicklung.",
+    label: "WIRIDA MAGAZIN",
+    title: "WIRIDA MAGAZIN – Wissen rund ums Auto",
+    description: "Fachwissen, praktische Tipps und Einblicke in Fahrzeugtechnik, Reparatur, Aufbereitung und Werterhaltung.",
     keywords: "Kfz Ratgeber, Unfall Tipps, Fahrzeugpflege, Felgen Ratgeber",
   },
   { path: "/impressum", label: "Impressum", title: "Impressum", description: "Impressum der WIRIDA GmbH.", keywords: "" },
@@ -70,41 +70,67 @@ export const STATIC_PAGES: { path: string; label: string; title: string; descrip
 ];
 
 export const BUSINESS_SEGMENTS: { title: string; text: string }[] = [
-  { title: "Versicherungen", text: "Strukturierte Schadensteuerung, transparente Kalkulation und lückenlose Dokumentation." },
-  { title: "Autohäuser & Automobilhändler", text: "Instandsetzung, Smart Repair und Aufbereitung für Gebraucht- und Kundenfahrzeuge." },
-  { title: "Flotten- & Fuhrparkmanagement", text: "Planbare Standzeiten, feste Ansprechpartner und Hol- und Bringservice." },
-  { title: "Leasinggesellschaften", text: "Rückgabebegutachtung und Aufbereitung vor der Vermarktung." },
-  { title: "Autovermietungen", text: "Schnelle Durchlaufzeiten, damit Fahrzeuge zügig wieder vermietbar sind." },
-  { title: "After-Sales-Dienstleistungen", text: "Leistungen, die Ihr eigenes After-Sales-Angebot sinnvoll ergänzen." },
-  { title: "Werkstattpartnerschaften", text: "Kooperation mit Betrieben, die Spezialleistungen wie CNC-Felgenaufbereitung benötigen." },
-  { title: "Individuelle Servicekonzepte", text: "Maßgeschneiderte Abläufe und Konditionen für Ihr Unternehmen." },
+  { title: "Autohäuser und Gebrauchtwagenhandel", text: "Neuwagenannahme und Fahrzeugaufbereitung für die Vermarktung." },
+  { title: "Versicherer und Schadenmanager", text: "Abgestimmte Schadenaufnahme, Reparatur und Dokumentation." },
+  { title: "Leasingunternehmen, Autovermietungen und Flotten", text: "Aufbereitung, Smart Repair und Unterstützung bei Rückgaben." },
+  { title: "Werkstätten", text: "Ergänzende Kapazität für einzelne Aufträge oder wiederkehrenden Bedarf." },
+];
+
+/** Leistungen für Geschäftskunden (Seite Geschäftskunden). */
+export const BUSINESS_SERVICES = [
+  "Karosserie & Lackierung",
+  "Neuwagenannahme",
+  "Neuwagen- und Gebrauchtwagenaufbereitung",
+  "Smart Repair",
+  "Felgeninstandsetzung & CNC",
+  "Leasingrückgabe",
+  "Schadenmanagement",
+  "Fahrzeuglogistik",
+  "Regelmäßiger Hol- und Bringservice",
 ];
 
 export const LOCATION_SEEDS = [
-  { slug: "tamm", name: "WIRIDA Tamm", city: "Tamm", sortOrder: 1, intro: "Unser Standort für den Raum Ludwigsburg und Stuttgart." },
-  { slug: "heilbronn", name: "WIRIDA Heilbronn", city: "Heilbronn", sortOrder: 2, intro: "Unser Standort für Heilbronn und Umgebung." },
+  {
+    slug: "tamm",
+    name: "WIRIDA Tamm",
+    city: "Tamm",
+    sortOrder: 1,
+    intro: "Unser Hauptsitz für Fahrzeugreparatur und Werterhaltung in der Region Ludwigsburg und Stuttgart.",
+  },
+  {
+    slug: "heilbronn",
+    name: "WIRIDA Heilbronn",
+    city: "Heilbronn",
+    sortOrder: 2,
+    intro: "Ihr Ansprechpartner für Fahrzeugreparatur und Werterhaltung in der Region Heilbronn und Neckarsulm.",
+  },
 ];
 
 export const FAQ_SEEDS: { scope: string; question: string; answer: string }[] = [
+  {
+    scope: "home",
+    question: "Wo finde ich WIRIDA?",
+    answer: "Sie finden uns in Tamm und Heilbronn. Kontaktdaten und Öffnungszeiten stehen auf der jeweiligen Standortseite.",
+  },
+  {
+    scope: "home",
+    question: "Wie kann ich einen Schaden melden?",
+    answer: "Nutzen Sie „Schaden melden“ oder rufen Sie uns an.",
+  },
   {
     scope: "home",
     question: "Für welche Fahrzeugmarken ist WIRIDA da?",
     answer: "Für alle. Wir reparieren und betreuen Fahrzeuge jeder Marke, Klasse und Preislage – vom Kleinwagen bis zum Premiumfahrzeug.",
   },
   {
-    scope: "home",
-    question: "Wie melde ich einen Schaden am schnellsten?",
-    answer: "Schicken Sie uns ein paar Fotos per WhatsApp oder nutzen Sie das Schadenformular. Wir melden uns mit einer ersten Einschätzung zurück.",
+    scope: "business",
+    question: "Kann ich auch einen einzelnen Auftrag anfragen?",
+    answer: "Ja. Wir stimmen Einzelaufträge und regelmäßige Zusammenarbeit individuell ab.",
   },
   {
-    scope: "home",
-    question: "Kümmern Sie sich auch um die Versicherung?",
-    answer: "Ja. Im Rahmen unseres Schadenmanagements übernehmen wir die Abstimmung mit der Versicherung und allen Beteiligten.",
-  },
-  {
-    scope: "home",
-    question: "Bekomme ich während der Reparatur ein Ersatzfahrzeug?",
-    answer: "Auf Wunsch stellen wir Ersatzmobilität bereit und bieten einen Hol- und Bringservice an.",
+    scope: "business",
+    question: "Wer betreut meine Anfrage?",
+    answer: "Nutzen Sie die Geschäftskundenanfrage oder vereinbaren Sie ein persönliches Gespräch mit unserem Team.",
   },
   {
     scope: "business",

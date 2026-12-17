@@ -110,7 +110,7 @@ function Gauge({ stat, delay }: { stat: Stat; delay: number }) {
 
 export function GaugeStats({ stats }: { stats: Stat[] }) {
   return (
-    <ul aria-label="WIRIDA in Zahlen" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <ul aria-label="WIRIDA in Zahlen" className={`grid grid-cols-2 gap-3 sm:gap-4 ${stats.length === 3 ? "sm:grid-cols-3" : "lg:grid-cols-4"}`}>
       {stats.map((s, i) => (
         <Gauge key={s.label} stat={s} delay={i * 160} />
       ))}

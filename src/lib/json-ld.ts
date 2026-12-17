@@ -21,7 +21,7 @@ export function organizationLd(s: SiteSettings, locations: Loc[]) {
         logo: abs("/brand/wirida-logo-black.svg"),
         email: s.email,
         ...(s.phone ? { telephone: s.phone } : {}),
-        description: "Modernes Fahrzeug- und Schadenzentrum mit über 30 Jahren Erfahrung im Automobilbereich.",
+        description: "Fahrzeug- und Schadenzentrum in Tamm und Heilbronn: Fahrzeugreparatur, Schadenmanagement und Werterhaltung.",
         areaServed: ["Stuttgart", "Ludwigsburg", "Heilbronn", "Tamm"].map((name) => ({ "@type": "City", name })),
         ...(sameAs.length ? { sameAs } : {}),
         subOrganization: locations.map((l) => ({ "@id": `${siteUrl()}/standorte/${l.slug}#business` })),

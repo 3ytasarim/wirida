@@ -3,7 +3,7 @@ import { withStockImage } from "@/content/stock";
 import { cache } from "react";
 import { prisma } from "@/lib/db";
 import { SERVICE_SEEDS, type ServiceItem } from "@/content/services";
-import { STATIC_PAGES } from "@/content/site";
+import { FAQ_SEEDS, LOCATION_SEEDS, STATIC_PAGES } from "@/content/site";
 
 export type ServiceView = {
   slug: string;
@@ -64,12 +64,46 @@ export const getPageSeo = cache(async (path: string) => {
   };
 });
 
+/** Ausgangsdaten, solange die Datenbank nicht erreichbar oder leer ist (wie bei den Leistungen). */
+const fallbackLocations = () =>
+  LOCATION_SEEDS.map((l) => ({
+    id: l.slug,
+    ...l,
+    street: "",
+    zip: "",
+    phone: "",
+    email: "",
+    hours: "",
+    mapUrl: "",
+    lat: null as number | null,
+    lng: null as number | null,
+    published: true,
+    updatedAt: new Date(0),
+  }));
+
 export const getLocations = cache(() =>
-  safe(() => prisma.location.findMany({ where: { published: true }, orderBy: { sortOrder: "asc" } }), [], "locations"),
+  safe(
+    async () => {
+      const rows = await prisma.location.findMany({ where: { published: true }, orderBy: { sortOrder: "asc" } });
+      return rows.length ? rows : fallbackLocations();
+    },
+    fallbackLocations(),
+    "locations",
+  ),
 );
 
+const fallbackFaqs = (scope: string) =>
+  FAQ_SEEDS.filter((f) => f.scope === scope).map((f, i) => ({ id: `${scope}-${i}`, ...f, sortOrder: i, published: true }));
+
 export const getFaqs = cache((scope: string) =>
-  safe(() => prisma.faq.findMany({ where: { scope, published: true }, orderBy: { sortOrder: "asc" } }), [], "faq"),
+  safe(
+    async () => {
+      const rows = await prisma.faq.findMany({ where: { scope, published: true }, orderBy: { sortOrder: "asc" } });
+      return rows.length ? rows : fallbackFaqs(scope);
+    },
+    fallbackFaqs(scope),
+    "faq",
+  ),
 );
 
 export const getBeforeAfter = cache((serviceSlug?: string) =>

@@ -25,10 +25,10 @@ export async function GET() {
     ...services.flatMap((sv) => [`- [${sv.title}](${abs(`/leistungen/${sv.slug}`)}): ${sv.intro}`, ...sv.items.map((i) => `  - ${i.title}`)]),
     "",
     "## Seiten",
-    `- [Business – Versicherungen, Autohäuser, Flotten](${abs("/business")})`,
+    `- [Geschäftskunden – WIRIDA BUSINESS](${abs("/business")})`,
     `- [Über WIRIDA](${abs("/ueber-uns")})`,
     "",
-    "## Ratgeber",
+    "## WIRIDA MAGAZIN",
     ...posts.map((p) => `- [${p.title}](${abs(`/blog/${p.slug}`)}): ${p.excerpt}`),
     "",
   ];

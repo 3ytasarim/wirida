@@ -13,6 +13,18 @@ import { coordsOf, mapSlug } from "@/components/home/location-card";
 
 export const revalidate = 3600;
 
+/** SEO-Texte je Standort (Textvorgabe WIRIDA). */
+const LOCATION_SEO: Record<string, { title: string; description: string }> = {
+  tamm: {
+    title: "WIRIDA Tamm – Fahrzeugservice bei Ludwigsburg",
+    description: "Informationen zu Leistungen, Öffnungszeiten und Anfahrt von WIRIDA in Tamm. Ihr Ansprechpartner in der Region Ludwigsburg und Stuttgart.",
+  },
+  heilbronn: {
+    title: "WIRIDA Heilbronn – Fahrzeugservice in der Region",
+    description: "Informationen zu Leistungen, Öffnungszeiten und Anfahrt von WIRIDA Heilbronn für Kunden aus der Region Heilbronn und Neckarsulm.",
+  },
+};
+
 export async function generateStaticParams() {
   return (await getLocations()).map((l) => ({ slug: l.slug }));
 }
@@ -24,10 +36,11 @@ async function find(slug: string) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const l = await find((await params).slug);
   if (!l) return {};
+  const seo = LOCATION_SEO[l.slug];
   return buildMetadata({
     path: `/standorte/${l.slug}`,
-    title: `Kfz-Werkstatt & Schadenzentrum ${l.city}`,
-    description: `WIRIDA ${l.city}: Unfallreparatur, Lack, Smart Repair, CNC-Felgenaufbereitung, Aufbereitung und Schadenmanagement. ${l.intro}`.slice(0, 158),
+    title: seo?.title ?? `WIRIDA ${l.city}`,
+    description: seo?.description ?? `WIRIDA ${l.city}: ${l.intro}`.slice(0, 158),
     keywords: `Werkstatt ${l.city}, Unfallreparatur ${l.city}, Karosserie ${l.city}, Smart Repair ${l.city}, Felgenaufbereitung ${l.city}`,
   });
 }
@@ -59,26 +72,35 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
               {phone && (
                 <li className="flex gap-4">
                   <Phone className="mt-1 size-5 shrink-0" aria-hidden />
-                  <a href={telLink(phone)} className="hover:text-paper">
-                    {phone}
-                  </a>
+                  <span>
+                    <span className="block text-xs font-semibold tracking-[0.16em] text-white/45 uppercase">Telefon</span>
+                    <a href={telLink(phone)} className="hover:text-paper">
+                      {phone}
+                    </a>
+                  </span>
                 </li>
               )}
               <li className="flex gap-4">
                 <Mail className="mt-1 size-5 shrink-0" aria-hidden />
-                <a href={`mailto:${email}`} className="hover:text-paper">
-                  {email}
-                </a>
+                <span>
+                  <span className="block text-xs font-semibold tracking-[0.16em] text-white/45 uppercase">E-Mail</span>
+                  <a href={`mailto:${email}`} className="hover:text-paper">
+                    {email}
+                  </a>
+                </span>
               </li>
               {l.hours && (
                 <li className="flex gap-4">
                   <Clock className="mt-1 size-5 shrink-0" aria-hidden />
-                  <span className="whitespace-pre-line">{l.hours}</span>
+                  <span>
+                    <span className="block text-xs font-semibold tracking-[0.16em] text-white/45 uppercase">Öffnungszeiten</span>
+                    <span className="whitespace-pre-line">{l.hours}</span>
+                  </span>
                 </li>
               )}
             </ul>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Btn href={`/schaden-melden?standort=${l.slug}`}>Schaden melden</Btn>
+              <Btn href={`/schaden-melden?anliegen=termin&standort=${l.slug}`}>{`Termin in ${l.city} anfragen`}</Btn>
               <Btn href={routeUrl(l)} external variant="ghost">
                 Route planen
               </Btn>

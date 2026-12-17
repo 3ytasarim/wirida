@@ -12,15 +12,6 @@ import { cn } from "@/lib/cn";
  * Kartendaten © OpenStreetMap-Mitwirkende (ODbL), Kartografie CC BY-SA.
  */
 
-/** Stuttgart-Mitte als Bezugspunkt für die Entfernungsangabe. */
-const REF = { lat: 48.7784, lng: 9.18 };
-function distanceKm(lat: number, lng: number) {
-  const r = Math.PI / 180;
-  const dφ = (REF.lat - lat) * r, dλ = (REF.lng - lng) * r;
-  const a = Math.sin(dφ / 2) ** 2 + Math.cos(lat * r) * Math.cos(REF.lat * r) * Math.sin(dλ / 2) ** 2;
-  return Math.round(6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-}
-const fmt = (v: number, pos: string, neg: string) => `${Math.abs(v).toFixed(4).replace(".", ",")}° ${v >= 0 ? pos : neg}`;
 
 
 const COLS = 8;
@@ -54,8 +45,6 @@ export function MapVisual({
   hud?: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null);
-  const coord = `${fmt(lat, "N", "S")} · ${fmt(lng, "O", "W")}`;
-  const km = distanceKm(lat, lng);
 
   useEffect(() => {
     const el = root.current;
@@ -95,7 +84,7 @@ export function MapVisual({
   }, []);
 
   return (
-    <div ref={root} aria-hidden className={cn("mv absolute inset-0 overflow-hidden", tilt && "mv-tilt", className)}>
+    <div ref={root} aria-hidden data-lat={lat} data-lng={lng} className={cn("mv absolute inset-0 overflow-hidden", tilt && "mv-tilt", className)}>
       <div className="mv-map absolute -inset-[4%]">
         <Image src={`/maps/${slug}-dark.webp`} alt="" fill sizes={sizes} priority={priority} className="mv-img mv-dark object-cover" />
         <Image src={`/maps/${slug}-light.webp`} alt="" fill sizes={sizes} className="mv-img mv-light object-cover" />
@@ -120,10 +109,6 @@ export function MapVisual({
 
       {hud && (
         <>
-          <span className="mv-hud absolute top-7 right-7 text-right font-mono text-[10.5px] leading-relaxed tracking-[0.12em] text-white/60 uppercase tabular-nums sm:top-9 sm:right-9">
-            {coord}
-            <span className="block text-white/40">{km} km bis Stuttgart-Mitte</span>
-          </span>
           <span className="mv-osm absolute right-3 bottom-2 text-[9px] tracking-[0.04em] text-white/35">© OpenStreetMap-Mitwirkende</span>
         </>
       )}

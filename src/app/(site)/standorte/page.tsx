@@ -21,7 +21,7 @@ export default async function StandortePage() {
   const [locations, s] = await Promise.all([getLocations(), getSettings()]);
   return (
     <>
-      <PageHero eyebrow="Standorte" title="Tamm & Heilbronn." text="Für Kunden im Großraum Stuttgart, Ludwigsburg und Heilbronn – zweimal in Ihrer Nähe." crumbs={[{ name: "Standorte", href: "/standorte" }]} />
+      <PageHero eyebrow="Standorte" title="Zweimal in Ihrer Nähe." subtitle="Zwei Standorte. Eine gemeinsame Kompetenz." text="WIRIDA in Tamm und Heilbronn – Ihr Ansprechpartner für Fahrzeugreparatur und Werterhaltung." crumbs={[{ name: "Standorte", href: "/standorte" }]} />
       <section className="py-20 sm:py-28">
         <Container className="grid gap-6 lg:grid-cols-2">
           {locations.map((l, i) => (
@@ -61,6 +61,7 @@ function LocationCard({ l, index, fallbackPhone, fallbackEmail }: { l: Loc; inde
           {phone && (
             <li className="flex gap-3">
               <Phone className="mt-0.5 size-4 shrink-0" aria-hidden />
+              <span className="sr-only">Telefon:</span>
               <a href={telLink(phone)} className="hover:text-paper">
                 {phone}
               </a>
@@ -68,6 +69,7 @@ function LocationCard({ l, index, fallbackPhone, fallbackEmail }: { l: Loc; inde
           )}
           <li className="flex gap-3">
             <Mail className="mt-0.5 size-4 shrink-0" aria-hidden />
+            <span className="sr-only">E-Mail:</span>
             <a href={`mailto:${email}`} className="hover:text-paper">
               {email}
             </a>
@@ -75,6 +77,7 @@ function LocationCard({ l, index, fallbackPhone, fallbackEmail }: { l: Loc; inde
           {l.hours && (
             <li className="flex gap-3">
               <Clock className="mt-0.5 size-4 shrink-0" aria-hidden />
+              <span className="sr-only">Öffnungszeiten:</span>
               <span className="whitespace-pre-line">{l.hours}</span>
             </li>
           )}

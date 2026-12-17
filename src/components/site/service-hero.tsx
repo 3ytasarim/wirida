@@ -42,6 +42,7 @@ export function ServiceHero({
   crumbs,
   facts,
   primary,
+  secondary,
   whatsapp,
 }: {
   title: string;
@@ -50,6 +51,7 @@ export function ServiceHero({
   crumbs: { name: string; href: string }[];
   facts: Fact[];
   primary: { label: string; href: string; cta: string };
+  secondary?: { label: string; href: string; cta: string };
   whatsapp?: string | null;
 }) {
   // Längstes Wort bestimmt die Titelgröße – lange deutsche Komposita dürfen nie überlaufen
@@ -106,6 +108,11 @@ export function ServiceHero({
               <Btn href={primary.href} data-cta={primary.cta}>
                 {primary.label}
               </Btn>
+              {secondary && (
+                <Btn href={secondary.href} variant="ghost" data-cta={secondary.cta}>
+                  {secondary.label}
+                </Btn>
+              )}
               {whatsapp && (
                 <Btn href={whatsapp} external variant="ghost" icon={<WhatsAppIcon className="size-5" />} data-cta={`${primary.cta}-whatsapp`}>
                   WhatsApp
@@ -116,7 +123,7 @@ export function ServiceHero({
         </div>
 
         {/* Datenblatt */}
-        <dl className="sx-sheet mt-14 grid grid-cols-2 sm:mt-16 lg:grid-cols-4">
+        <dl className={`sx-sheet mt-14 grid grid-cols-2 sm:mt-16 ${facts.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
           {facts.map((f, i) => (
             <div key={f.label} className="sx-cell" style={{ "--i": i } as CSSProperties}>
               <dt className="text-[12px] font-medium tracking-[0.04em] text-white/50">{f.label}</dt>

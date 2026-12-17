@@ -8,7 +8,8 @@ import { ServiceHero } from "@/components/site/service-hero";
 import { StickyCta } from "@/components/site/sticky-cta";
 import { WhatsAppIcon } from "@/components/site/whatsapp";
 import { getBeforeAfter, getService, getServices } from "@/lib/data";
-import { getSettings, whatsappLink } from "@/lib/settings";
+import { getSettings, telLink, whatsappLink } from "@/lib/settings";
+import { SERVICE_PAGE, type ServiceCta } from "@/content/services";
 import { buildMetadata } from "@/lib/seo";
 import { renderMarkdown } from "@/lib/markdown";
 import { breadcrumbLd, serviceLd } from "@/lib/json-ld";
@@ -42,25 +43,33 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const wa = whatsappLink(s);
   const idx = all.findIndex((x) => x.slug === sv.slug);
   const next = all[(idx + 1) % all.length];
+  const page = SERVICE_PAGE[sv.slug];
+  const ctaHref = (to: ServiceCta["to"]) =>
+    to === "tel" ? (s.phone ? telLink(s.phone) : null) : to === "schaden" ? `/schaden-melden?leistung=${sv.slug}` : `/schaden-melden?anliegen=${to}&leistung=${sv.slug}`;
+  // Buttons ohne Ziel (z. B. „Anrufen“ ohne hinterlegte Telefonnummer) werden ausgeblendet
+  const ctas = (page?.ctas ?? [{ label: "Schaden melden", to: "schaden" as const }])
+    .map((c) => ({ label: c.label, href: ctaHref(c.to) }))
+    .filter((c): c is { label: string; href: string } => !!c.href);
+  const [primary, secondary] = ctas;
 
   return (
     <>
       <ServiceHero
-        title={sv.title}
+        title={page?.heroTitle || sv.title}
         shortTitle={sv.shortTitle}
         slug={sv.slug}
         crumbs={[{ name: "Leistungen", href: "/leistungen" }, { name: sv.title, href: `/leistungen/${sv.slug}` }]}
-        primary={{ label: "Schaden melden", href: `/schaden-melden?leistung=${sv.slug}`, cta: `service-${sv.slug}-hero` }}
+        primary={{ label: primary.label, href: primary.href, cta: `service-${sv.slug}-hero` }}
+        secondary={secondary ? { label: secondary.label, href: secondary.href, cta: `service-${sv.slug}-hero-2` } : undefined}
         whatsapp={wa}
         facts={[
           { label: "Leistungsumfang", value: `${sv.items.length} Positionen`, roll: true },
-          { label: "Erfahrung", value: `${s.years}+ Jahre`, roll: true },
           { label: "Standorte", value: "Tamm · Heilbronn" },
           { label: "Anfrage", value: "Formular oder WhatsApp" },
         ]}
       />
 
-      <StickyCta href={`/schaden-melden?leistung=${sv.slug}`} anchorId="service-hero-cta" cta={`service-${sv.slug}-sticky`} aboveWhatsApp={!!wa} />
+      <StickyCta href={primary.href} label={primary.label} anchorId="service-hero-cta" cta={`service-${sv.slug}-sticky`} aboveWhatsApp={!!wa} />
 
       <section className="py-20 sm:py-28">
         <Container className="grid gap-14 lg:grid-cols-12">
@@ -74,7 +83,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <aside className="lg:col-span-5">
             <div className="sticky top-[calc(var(--header-h)+24px)] border border-white/10 bg-ink-2 p-7 sm:p-9">
               <Eyebrow>Schnell & digital</Eyebrow>
-              <p className="mt-4 font-semiwide text-xl font-semibold">Schaden melden in zwei Minuten</p>
+              <p className="mt-4 font-semiwide text-xl font-semibold">Schaden melden</p>
               <p className="mt-3 text-white/60">Fotos senden, Fahrzeug angeben – wir melden uns mit einer ersten Einschätzung.</p>
               <div className="mt-7 grid gap-3">
                 <Btn href={`/schaden-melden?leistung=${sv.slug}`} data-cta={`service-${sv.slug}-schaden`}>

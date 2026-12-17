@@ -21,87 +21,105 @@ export type ServiceSeed = {
 export const SERVICE_SEEDS: ServiceSeed[] = [
   {
     slug: "karosserie-lack",
-    title: "Karosserie & Lack",
-    shortTitle: "Karosserie & Lack",
-    tagline: "Unfallschaden? Wir bringen Form und Farbe zurück.",
-    intro:
-      "Vom Parkrempler bis zum schweren Unfallschaden: Wir setzen Karosserie, Lack und Verglasung Ihres Fahrzeugs fachgerecht instand — nach Herstellervorgaben und mit einem Finish, das man nicht mehr sieht.",
-    body:
-      "Eine Unfallreparatur ist mehr als Ausbeulen und Lackieren. Wir vermessen die Karosserie, prüfen tragende Strukturen und reparieren nach Herstellerangaben. Farbtöne werden digital bestimmt und in der Lackierkabine unter kontrollierten Bedingungen aufgetragen.\n\nAuf Wunsch übernehmen wir die komplette Abwicklung mit Ihrer Versicherung — Sie bekommen Ihr Fahrzeug repariert zurück, ohne sich um Formulare kümmern zu müssen.",
+    title: "Karosserie & Lackierung",
+    shortTitle: "Karosserie & Lackierung",
+    tagline: "Unfallschaden? Wir bringen Ihr Fahrzeug wieder in Form.",
+    intro: "Vom kleinen Kratzer bis zum komplexen Unfallschaden. Moderne Technik. Erfahrenes Handwerk. Überzeugende Ergebnisse.",
+    body: [
+      "Vom kleinen Kratzer bis zum komplexen Unfallschaden. Moderne Technik. Erfahrenes Handwerk. Überzeugende Ergebnisse.",
+      "### Ablauf",
+      "1. Schaden melden\n2. Schaden begutachten\n3. Reparatur abstimmen\n4. Fahrzeug reparieren\n5. Qualität kontrollieren\n6. Fahrzeug übergeben",
+      "Vor der Übergabe prüfen wir die ausgeführten Arbeiten.",
+    ].join("\n\n"),
     items: [
-      { title: "Unfall- und Schadeninstandsetzung", text: "Fachgerechte Reparatur nach Herstellervorgaben — vom kleinen Blechschaden bis zur Strukturreparatur." },
-      { title: "Karosserie- und Fahrzeugbau", text: "Richtarbeiten, Teileersatz und individuelle Karosseriearbeiten mit präziser Vermessung." },
-      { title: "Fahrzeuglackierung", text: "Digitale Farbtonbestimmung und Lackierung in der Kabine — für ein Ergebnis wie ab Werk." },
-      { title: "Hagelschadeninstandsetzung", text: "Schonende Ausbeultechnik, die den Originallack wo immer möglich erhält." },
-      { title: "Autoglas", text: "Steinschlagreparatur und Scheibentausch inklusive anschließender Kalibrierung der Assistenzsysteme." },
+      { title: "Unfallinstandsetzung", text: "Wir erfassen den Schaden und stimmen die notwendigen Reparaturschritte mit Ihnen ab." },
+      { title: "Karosserieinstandsetzung", text: "Wir prüfen beschädigte Karosserieteile und klären, welche Arbeiten möglich sind." },
+      { title: "Fahrzeuglackierung", text: "Wir bereiten die betroffene Fläche vor und stimmen den Farbton auf Ihr Fahrzeug ab." },
+      { title: "Hagelschadeninstandsetzung", text: "Wir prüfen, welches Verfahren sich für die entstandenen Dellen eignet." },
+      { title: "Autoglas und Assistenzsysteme", text: "Wir prüfen den Glasschaden und klären, ob nach der Reparatur eine Kalibrierung erforderlich ist." },
     ],
     faq: [
-      { q: "Übernehmen Sie die Abwicklung mit meiner Versicherung?", a: "Ja. Wir dokumentieren den Schaden, erstellen die Kalkulation und stimmen uns direkt mit der Versicherung ab." },
-      { q: "Wird nach Herstellervorgaben repariert?", a: "Ja. Reparaturwege, Ersatzteile und Lackaufbau richten sich nach den Vorgaben des jeweiligen Fahrzeugherstellers." },
+      { q: "Unterstützen Sie mich bei der Abstimmung mit meiner Versicherung?", a: "Wir erläutern den Ablauf und welche Unterlagen dafür benötigt werden." },
+      {
+        q: "Wie lange dauert die Reparatur und wann erhalte ich einen Kostenvoranschlag?",
+        a: "Das hängt vom Schaden und vom Reparaturumfang ab. Nach der Begutachtung besprechen wir mit Ihnen die nächsten Schritte.",
+      },
+      { q: "Sind Lackierung, Hagelschadenreparatur oder Fahrzeugtransport an beiden Standorten verfügbar?", a: "Fragen Sie den Standort und die gewünschte Leistung direkt bei uns an." },
     ],
-    seoTitle: "Karosserie & Lack – Unfallreparatur in Tamm & Heilbronn",
+    seoTitle: "Karosserie & Lackierung in Tamm und Heilbronn | WIRIDA",
     seoDescription:
-      "Unfallinstandsetzung, Lackierung, Hagelschaden und Autoglas aus einer Hand. WIRIDA repariert nach Herstellervorgaben – in Tamm und Heilbronn.",
-    seoKeywords: "Unfallreparatur, Karosseriebau, Autolackierung, Hagelschaden, Autoglas, Tamm, Heilbronn",
+      "Kratzer, Hagel- oder Unfallschaden? Erfahren Sie mehr über Karosseriearbeiten, Lackierung und Unfallinstandsetzung bei WIRIDA.",
+    seoKeywords: "Unfallreparatur, Karosserie, Autolackierung, Hagelschaden, Autoglas, Tamm, Heilbronn",
   },
   {
     slug: "mechanik-fahrzeugtechnik",
     title: "Mechanik & Fahrzeugtechnik",
-    shortTitle: "Mechanik & Technik",
-    tagline: "Moderne Diagnose. Saubere Reparatur.",
-    intro:
-      "Wartung, Reparatur und Diagnose für alle Marken. Mit aktueller Prüftechnik finden wir Fehler schnell — und reparieren nur, was wirklich nötig ist.",
-    body:
-      "Moderne Fahrzeuge sind rollende Elektronik. Deshalb arbeiten wir mit aktueller Diagnose- und Messtechnik, von der Fehlerauslese bis zur Achsvermessung.\n\nNach Scheibentausch, Unfallreparatur oder Fahrwerksarbeiten kalibrieren wir Kameras und Radarsensoren der Fahrerassistenzsysteme — damit Spurhalte-, Abstands- und Notbremsassistent wieder zuverlässig arbeiten.",
+    shortTitle: "Mechanik & Fahrzeugtechnik",
+    tagline: "Moderne Fahrzeugtechnik. Präzise Diagnose. Fachgerechte Reparatur.",
+    intro: "Technische Kompetenz. Präzision. Sicherheit.",
+    body: [
+      "Technische Kompetenz. Präzision. Sicherheit.",
+      "Nach Ihrer Anfrage prüfen wir das Fahrzeug und besprechen die Ergebnisse und nächsten Schritte mit Ihnen. Nach einem Unfall klären wir, ob eine Achsvermessung oder eine Kalibrierung der Fahrerassistenzsysteme erforderlich ist.",
+    ].join("\n\n"),
     items: [
-      { title: "Kfz-Mechanik", text: "Reparaturen an Motor, Getriebe, Bremsen, Fahrwerk und Abgasanlage." },
-      { title: "Wartung und Reparatur", text: "Inspektion nach Herstellervorgaben — mit Erhalt der Gewährleistung." },
-      { title: "Fahrzeugdiagnose und Prüfdienstleistungen", text: "Fehlerspeicher, Elektronik und Systemprüfungen mit aktueller Diagnosetechnik." },
-      { title: "Achsvermessung", text: "Präzise Einstellung von Spur und Sturz für sicheres Fahrverhalten und gleichmäßigen Reifenverschleiß." },
-      { title: "Kalibrierung von Fahrerassistenzsystemen (ADAS)", text: "Statische und dynamische Kalibrierung von Kameras und Radarsensoren." },
-      { title: "Klimaservice", text: "Prüfung, Desinfektion und Befüllung der Klimaanlage." },
+      { title: "Kfz-Mechanik", text: "Wir prüfen mechanische Bauteile und besprechen den Reparaturbedarf mit Ihnen." },
+      { title: "Wartung und Reparatur", text: "Wir stimmen die anstehenden Arbeiten auf Ihr Fahrzeug ab." },
+      { title: "Fahrzeugdiagnose und Prüfdienstleistungen", text: "Wir lesen relevante Fehler aus und prüfen mögliche Ursachen." },
+      { title: "Achsvermessung", text: "Wir prüfen die Fahrwerksgeometrie, etwa nach einem Unfall oder bei ungleichmäßigem Reifenverschleiß." },
+      { title: "ADAS-Kalibrierung", text: "Wir klären, ob Kamera- oder Sensorsysteme nach einer Reparatur oder einem Scheibentausch kalibriert werden müssen." },
+      { title: "Klimaservice", text: "Wir prüfen die Funktion der Klimaanlage und klären den Servicebedarf." },
     ],
     faq: [
-      { q: "Wann muss ADAS kalibriert werden?", a: "Nach einem Scheibentausch, Arbeiten an Front oder Heck, Fahrwerksänderungen oder nach einer Achsvermessung sollten Kamera- und Radarsysteme neu kalibriert werden." },
+      { q: "Was bedeutet eine Warnleuchte?", a: "Die Bedeutung hängt vom Fahrzeug und der angezeigten Meldung ab. Teilen Sie uns die Meldung bei der Anfrage mit." },
+      { q: "Ist nach einem Scheibentausch eine Kalibrierung nötig?", a: "Das hängt vom Fahrzeug und den verbauten Assistenzsystemen ab." },
+      { q: "Wie frage ich eine Wartung oder einen Klimaservice an?", a: "Wählen Sie die gewünschte Leistung und geben Sie Ihren Terminwunsch an. Wir melden uns zur Abstimmung." },
     ],
-    seoTitle: "Kfz-Mechanik, Diagnose & ADAS-Kalibrierung",
-    seoDescription:
-      "Wartung, Reparatur, Fahrzeugdiagnose, Achsvermessung, ADAS-Kalibrierung und Klimaservice für alle Marken – WIRIDA in Tamm und Heilbronn.",
+    seoTitle: "Mechanik & Fahrzeugtechnik | WIRIDA",
+    seoDescription: "Fahrzeugdiagnose, Wartung, Achsvermessung und ADAS-Kalibrierung. Fragen Sie einen Werkstatttermin bei WIRIDA an.",
     seoKeywords: "Kfz-Werkstatt, Fahrzeugdiagnose, Achsvermessung, ADAS Kalibrierung, Klimaservice",
   },
   {
     slug: "smart-repair",
     title: "Smart Repair",
     shortTitle: "Smart Repair",
-    tagline: "Kleine Schäden. Kleiner Aufwand. Großes Ergebnis.",
-    intro:
-      "Dellen, Kratzer und kleine Beschädigungen beseitigen wir punktuell — schnell, wirtschaftlich und ohne das ganze Bauteil neu zu lackieren.",
-    body:
-      "Smart Repair bedeutet: nur dort arbeiten, wo der Schaden ist. Das spart Zeit, Kosten und erhält möglichst viel Originalsubstanz.\n\nBesonders vor einer Leasingrückgabe oder dem Fahrzeugverkauf lohnt sich Smart Repair, um teure Nachbelastungen zu vermeiden.",
+    tagline: "Kleine Schäden. Große Wirkung.",
+    intro: "Kleine Schäden. Gezielte Reparatur. Werterhaltung für Ihr Fahrzeug.",
+    body: [
+      "Kleine Schäden. Gezielte Reparatur. Werterhaltung für Ihr Fahrzeug.",
+      "Smart Repair eignet sich für bestimmte, lokal begrenzte Schäden. Bei größeren oder tieferen Beschädigungen kann eine konventionelle Reparatur erforderlich sein. Senden Sie uns Fotos für eine erste Einschätzung. Danach klären wir, ob eine Begutachtung vor Ort und ein Termin sinnvoll sind.",
+      "Vor der Leasingrückgabe oder dem Wiederverkauf prüfen wir, welche kleineren Schäden sich sinnvoll beheben lassen. Die Bewertung bei der Rückgabe erfolgt nach den Vorgaben des Leasinggebers. Auch für Autohäuser und Flotten stimmen wir geeignete Leistungen individuell ab.",
+    ].join("\n\n"),
     items: [
-      { title: "Dellenentfernung ohne Lackieren (PDR)", text: "Ausbeulen von innen — der Originallack bleibt erhalten." },
-      { title: "Kratzerbeseitigung", text: "Polieren oder punktuelles Ausbessern je nach Tiefe des Kratzers." },
-      { title: "Spot Repair", text: "Lackreparatur auf kleiner Fläche mit unsichtbarem Übergang." },
-      { title: "Leder- und Innenraumreparatur", text: "Risse, Brandlöcher und Abnutzung an Sitzen und Verkleidungen." },
-      { title: "Kunststoffreparatur", text: "Stoßfänger und Kunststoffteile reparieren statt ersetzen." },
+      { title: "Spot Repair", text: "Kleine, örtlich begrenzte Lackschäden lassen sich je nach Zustand gezielt bearbeiten." },
+      { title: "Lackschadenfreies Ausbeulen", text: "Bei geeigneten Dellen kann der Originallack erhalten bleiben." },
+      { title: "Kunststoffreparatur", text: "Wir prüfen, ob sich beschädigte Kunststoffteile fachgerecht instand setzen lassen." },
+      { title: "Lederreparatur", text: "Wir prüfen Kratzer, Abriebstellen und kleine Schäden an Lederoberflächen." },
+      { title: "Innenraumreparatur", text: "Wir prüfen Schäden an Verkleidungen, Sitzen und weiteren Oberflächen." },
+      { title: "Felgeninstandsetzung & CNC", text: "" },
     ],
     faq: [
-      { q: "Wie lange dauert eine Smart-Repair-Reparatur?", a: "Viele kleine Schäden lassen sich innerhalb eines Tages beheben. Den genauen Aufwand nennen wir nach Sichtung der Fotos." },
+      {
+        q: "Was kostet Smart Repair und wie lange dauert die Reparatur?",
+        a: "Das hängt von Art, Umfang und Lage des Schadens ab. Nach der Prüfung besprechen wir Aufwand und nächste Schritte mit Ihnen.",
+      },
+      { q: "Kann ich mehrere Schäden gleichzeitig melden?", a: "Ja. Fotografieren Sie die betroffenen Stellen möglichst einzeln und senden Sie uns eine Übersicht des Fahrzeugs." },
     ],
-    seoTitle: "Smart Repair – Dellen, Kratzer & Spot Repair",
-    seoDescription:
-      "Dellenentfernung ohne Lackieren, Kratzerbeseitigung, Spot Repair sowie Leder- und Kunststoffreparatur. Schnell und wirtschaftlich bei WIRIDA.",
-    seoKeywords: "Smart Repair, Dellen entfernen, PDR, Spot Repair, Kratzer entfernen, Lederreparatur",
+    seoTitle: "Smart Repair in Tamm und Heilbronn | WIRIDA",
+    seoDescription: "Kratzer, kleine Dellen oder Schäden im Innenraum? Senden Sie WIRIDA Fotos für eine erste Einschätzung.",
+    seoKeywords: "Smart Repair, Dellen entfernen, Spot Repair, Kratzer, Lederreparatur, Kunststoffreparatur",
   },
   {
     slug: "felgeninstandsetzung-cnc",
-    title: "Felgeninstandsetzung & CNC-Technologie",
-    shortTitle: "Felgen & CNC",
-    tagline: "Präzision bis auf den Hundertstel­millimeter.",
+    title: "Felgeninstandsetzung & CNC",
+    shortTitle: "Felgeninstandsetzung & CNC",
+    tagline: "Modernste CNC-Technik",
     intro:
-      "Mit CNC-Technologie bereiten wir glanzgedrehte und lackierte Aluminiumfelgen optisch wieder auf — für ein Ergebnis, das dem Neuzustand entspricht.",
-    body:
-      "Glanzgedrehte Felgen (Diamond Cut) lassen sich nicht einfach lackieren. Ihre Oberfläche entsteht auf der Drehbank. Deshalb arbeiten wir mit einer CNC-Felgendrehmaschine, die die Kontur der Felge digital erfasst und die Sichtfläche präzise neu abdreht.\n\nBordsteinschäden, Korrosion und Kratzer verschwinden — und die Felge erhält wieder ihren charakteristischen Glanz.",
+      "Wir prüfen lackierte und glanzgedrehte Felgen und klären, welche kosmetische Aufbereitung für die jeweilige Oberfläche infrage kommt.",
+    body: [
+      "Wir prüfen lackierte und glanzgedrehte Felgen und klären, welche kosmetische Aufbereitung für die jeweilige Oberfläche infrage kommt. Bei Rissen, Verformungen oder anderen sicherheitsrelevanten Schäden bieten wir keine Aufbereitung an. Vor der Übergabe kontrollieren wir die bearbeitete Oberfläche.",
+      "Bitte senden Sie je Felge eine Gesamtansicht, eine Detailaufnahme der Schadstelle und eine Aufnahme aus schräger Perspektive.",
+      "Für Autohäuser, Flotten und Reifenbetriebe stimmen wir Umfang, Standort und Ablauf individuell ab.",
+    ].join("\n\n"),
     highlight:
       "Ein besonderes Qualitätsmerkmal von WIRIDA ist die hochwertige CNC-Technologie zur präzisen optischen Aufbereitung von Aluminiumfelgen.",
     items: [
@@ -113,48 +131,64 @@ export const SERVICE_SEEDS: ServiceSeed[] = [
       { title: "Optische Werterhaltung hochwertiger Felgen", text: "Pflege und Schutz für Felgen, die lange schön bleiben sollen." },
     ],
     faq: [
-      { q: "Kann jede glanzgedrehte Felge aufbereitet werden?", a: "Die meisten Diamond-Cut-Felgen lassen sich aufbereiten, sofern genug Materialstärke vorhanden ist und keine strukturellen Schäden vorliegen. Das prüfen wir vorab." },
-      { q: "Wie lange dauert die CNC-Aufbereitung?", a: "In der Regel ein bis zwei Werktage für einen Satz Felgen, abhängig vom Zustand." },
+      { q: "Was bedeutet „glanzgedreht“ oder „Diamond Cut“?", a: "Der Begriff beschreibt die metallisch glänzende, fein gedrehte Oberfläche bestimmter Felgen." },
+      { q: "Was kostet die Aufbereitung?", a: "Wir klären den Preis nach Prüfung von Oberfläche und Schadensumfang." },
+      {
+        q: "Kann ich Felgen vor der Leasingrückgabe aufbereiten lassen?",
+        a: "Wir prüfen, ob eine kosmetische Aufbereitung möglich ist. Für die Rückgabe gelten die Vorgaben Ihres Leasinggebers.",
+      },
     ],
-    seoTitle: "Felgenaufbereitung mit CNC – Diamond Cut Felgen",
-    seoDescription:
-      "CNC-Felgenaufbereitung für glanzgedrehte Diamond-Cut-Felgen, Bordsteinschäden und Felgenlackierung. Präzise Ergebnisse bei WIRIDA in Tamm & Heilbronn.",
-    seoKeywords: "Felgenaufbereitung, CNC Felgen, Diamond Cut, glanzgedrehte Felgen, Bordsteinschaden, Felgenlackierung",
+    seoTitle: "Felgeninstandsetzung & CNC | WIRIDA",
+    seoDescription: "Lackierte und glanzgedrehte Felgen: Senden Sie uns Fotos Ihres Felgenschadens und fragen Sie eine erste Einschätzung an.",
+    seoKeywords: "Felgeninstandsetzung, CNC Felgen, Diamond Cut, glanzgedrehte Felgen, Bordsteinschaden, Felgenreparatur",
   },
   {
     slug: "fahrzeugaesthetik-werterhaltung",
     title: "Fahrzeugästhetik & Werterhaltung",
-    shortTitle: "Ästhetik & Werterhalt",
-    tagline: "Glanz, der bleibt. Schutz, den man nicht sieht.",
-    intro:
-      "Aufbereitung, Folierung und Versiegelung für Fahrzeuge, die so gut aussehen sollen, wie sie gepflegt werden — und ihren Wert behalten.",
-    body:
-      "Werterhaltung beginnt mit der richtigen Pflege. Wir bereiten Innenraum und Lack professionell auf, schützen den Lack mit Folie oder Keramikversiegelung und verändern auf Wunsch die Optik mit einer Vollfolierung.\n\nVor der Leasingrückgabe bringen wir Ihr Fahrzeug in einen Zustand, der Nachbelastungen vermeidet.",
+    shortTitle: "Fahrzeugästhetik & Werterhaltung",
+    tagline: "Weil Ihr Fahrzeug mehr verdient.",
+    intro: "Professionelle Fahrzeugaufbereitung. Glanz, Schutz und Werterhaltung.",
+    body: [
+      "Professionelle Fahrzeugaufbereitung. Glanz, Schutz und Werterhaltung.",
+      "Eine professionelle Aufbereitung geht über die Fahrzeugwäsche hinaus. Wir prüfen Lack, Innenraum und Materialien und stimmen die Behandlung auf den Zustand und die Nutzung Ihres Fahrzeugs ab.",
+      "Ob Neuwagen, Leasingrückgabe, Wiederverkauf oder Sammlerfahrzeug: Wir stimmen Aufbereitung, Schutz oder Individualisierung auf Ihr Fahrzeug ab. Für Autohäuser und Flotten erstellen wir ein Angebot passend zum Bedarf.",
+    ].join("\n\n"),
     items: [
-      { title: "Fahrzeugaufbereitung", text: "Innen- und Außenaufbereitung inklusive Lackpolitur." },
-      { title: "Fahrzeugfolierung", text: "Farbwechsel, Teilfolierung und Designs — reversibel und lackschonend." },
-      { title: "Lackschutzfolierung (PPF)", text: "Transparente Schutzfolie gegen Steinschläge und Kratzer." },
-      { title: "Keramikversiegelung", text: "Langanhaltender Glanz und leichtere Pflege durch Keramikbeschichtung." },
-      { title: "Trockeneisreinigung", text: "Rückstandsfreie Reinigung von Motorraum, Unterboden und Innenraum." },
-      { title: "Leasingrückgabe-Aufbereitung", text: "Sichtprüfung, Smart Repair und Aufbereitung vor der Rückgabe." },
+      { title: "Innenraumaufbereitung", text: "Gezielte Reinigung und Pflege von Innenraumoberflächen." },
+      { title: "Außenaufbereitung", text: "Aufbereitung und Pflege von Lack und Außenflächen." },
+      { title: "Lackkorrektur", text: "Je nach Lackzustand können feine Kratzer und Hologramme reduziert werden." },
+      { title: "Keramikversiegelung", text: "Eine Beschichtung, die die Pflege der Oberfläche erleichtern kann." },
+      { title: "Lackschutzfolie (PPF)", text: "Eine Folie zum Schutz ausgewählter Lackflächen." },
+      { title: "Fahrzeugfolierung", text: "Individuelle Gestaltung durch Folien in verschiedenen Farben und Oberflächen." },
+      { title: "Trockeneisreinigung", text: "Reinigung geeigneter Oberflächen nach vorheriger Prüfung." },
+      { title: "Lederreinigung und Lederreparatur", text: "Pflege und gezielte Bearbeitung geeigneter Schadstellen." },
     ],
     faq: [
-      { q: "PPF oder Keramikversiegelung – was ist sinnvoller?", a: "PPF schützt mechanisch vor Steinschlägen, eine Keramikversiegelung vor allem vor Umwelteinflüssen und erleichtert die Pflege. Beides lässt sich kombinieren." },
+      {
+        q: "Was ist der Unterschied zwischen Keramikversiegelung und Lackschutzfolie?",
+        a: "Keramikversiegelung ist eine Beschichtung. Lackschutzfolie ist eine zusätzliche Folie für ausgewählte Flächen. Welche Lösung sinnvoll ist, hängt von Fahrzeug, Nutzung und gewünschtem Schutz ab.",
+      },
     ],
-    seoTitle: "Fahrzeugaufbereitung, Folierung, PPF & Keramik",
-    seoDescription:
-      "Fahrzeugaufbereitung, Folierung, Lackschutzfolie (PPF), Keramikversiegelung, Trockeneisreinigung und Leasingrückgabe-Aufbereitung bei WIRIDA.",
-    seoKeywords: "Fahrzeugaufbereitung, Autofolierung, PPF, Lackschutzfolie, Keramikversiegelung, Trockeneisreinigung, Leasingrückgabe",
+    seoTitle: "Fahrzeugaufbereitung & Werterhaltung | WIRIDA",
+    seoDescription: "Von der Innenraumaufbereitung bis zu Keramikversiegelung und Lackschutzfolie. Fragen Sie ein individuelles Angebot an.",
+    seoKeywords: "Fahrzeugaufbereitung, Lackkorrektur, Keramikversiegelung, Lackschutzfolie, PPF, Fahrzeugfolierung, Trockeneisreinigung",
   },
   {
     slug: "schadenmanagement",
     title: "Schadenmanagement",
     shortTitle: "Schadenmanagement",
-    tagline: "Ein Ansprechpartner. Vom Schaden bis zur Übergabe.",
-    intro:
-      "Wir nehmen Ihren Schaden auf, bewerten ihn und koordinieren die gesamte Abwicklung — mit Versicherung, Gutachtern und Partnerbetrieben.",
-    body:
-      "Nach einem Unfall sollen Sie sich um nichts kümmern müssen. Wir dokumentieren den Schaden, erstellen die Kalkulation und stimmen uns mit allen Beteiligten ab.\n\nLeistungen, die wir nicht selbst erbringen, vermitteln wir an geprüfte Partnerbetriebe — und behalten dabei Qualität und Termine für Sie im Blick.",
+    tagline: "Unfall gehabt? Wir kümmern uns.",
+    intro: "Ein Ansprechpartner. Vom Schaden bis zur Fahrzeugübergabe.",
+    body: [
+      "Ein Ansprechpartner. Vom Schaden bis zur Fahrzeugübergabe.",
+      "Melden Sie Ihren Schaden online. Für die erste Anfrage benötigen Sie weder ein Kundenkonto noch eine App. Senden Sie uns die Angaben zum Schaden und, wenn möglich, aussagekräftige Fotos.",
+      "### Ablauf",
+      "1. Schadenmeldung\n2. Schadenaufnahme und Dokumentation\n3. Bewertung\n4. Abstimmung\n5. Reparatur\n6. Qualitätskontrolle\n7. Fahrzeugübergabe",
+      "Wir besprechen die nächsten Schritte mit Ihnen und prüfen die ausgeführten Arbeiten vor der Übergabe.",
+      "Wir unterstützen Sie bei der Organisation und Abstimmung des Reparaturablaufs. Bei Bedarf kann ein unabhängiger Gutachter den Schaden bewerten. Über die Deckung entscheidet die Versicherung. Wir bieten keine Rechtsberatung.",
+      "### Unfallratgeber",
+      "Sichern Sie die Unfallstelle. Wählen Sie im Notfall 112. Fotografieren Sie den Schaden nur, wenn das gefahrlos möglich ist.",
+    ].join("\n\n"),
     items: [
       { title: "Schadenaufnahme und Schadenbewertung", text: "Fotodokumentation, Kalkulation und transparente Einschätzung." },
       { title: "Schadenmanagement und Schadenabwicklung", text: "Wir übernehmen die Kommunikation mit allen Beteiligten." },
@@ -163,32 +197,62 @@ export const SERVICE_SEEDS: ServiceSeed[] = [
       { title: "Unterstützung bei der Versicherungsabwicklung", text: "Hilfe bei Haftpflicht-, Kasko- und Leasingschäden." },
     ],
     faq: [
-      { q: "Was muss ich nach einem Unfall tun?", a: "Melden Sie uns den Schaden mit ein paar Fotos per WhatsApp oder über das Schadenformular. Wir melden uns und besprechen die nächsten Schritte." },
+      {
+        q: "Welche Unterlagen brauche ich für die erste Meldung?",
+        a: "Beschreiben Sie den Schaden und fügen Sie, wenn möglich, Fotos bei. Falls weitere Unterlagen nötig sind, stimmen wir das mit Ihnen ab.",
+      },
+      {
+        q: "Was mache ich, wenn mein Fahrzeug nicht fahrbereit ist?",
+        a: "Geben Sie bei der Meldung an, ob das Fahrzeug fahrbereit ist und ob Sie einen Transport oder Ersatzmobilität benötigen.",
+      },
+      { q: "An wen wende ich mich bei Rückfragen?", a: "Nutzen Sie Ihre Vorgangsnummer, wenn Sie uns zu einer bereits eingereichten Meldung kontaktieren." },
     ],
-    seoTitle: "Schadenmanagement & Versicherungsabwicklung",
-    seoDescription:
-      "Schadenaufnahme, Bewertung und komplette Schadenabwicklung mit Versicherung und Partnerbetrieben. WIRIDA koordiniert alles aus einer Hand.",
-    seoKeywords: "Schadenmanagement, Schadenabwicklung, Unfallschaden Versicherung, Schadenbewertung",
+    seoTitle: "Schadenmanagement und Unfallreparatur | WIRIDA",
+    seoDescription: "Melden Sie einen Fahrzeugschaden online. Wir besprechen mit Ihnen den Ablauf von der Schadenaufnahme bis zur Fahrzeugübergabe.",
+    seoKeywords: "Schadenmanagement, Unfallschaden melden, Unfallreparatur, Schadenaufnahme",
   },
   {
     slug: "mobilitaet-fahrzeugservice",
     title: "Mobilität & Fahrzeugservice",
-    shortTitle: "Mobilität & Service",
-    tagline: "Mobil bleiben, während wir reparieren.",
-    intro:
-      "Ersatzfahrzeug, Hol- und Bringservice oder Transport: Wir sorgen dafür, dass Sie während der Reparatur mobil bleiben.",
-    body:
-      "Eine Reparatur soll Ihren Alltag nicht aufhalten. Deshalb bieten wir Ersatzmobilität, holen Ihr Fahrzeug auf Wunsch ab und bringen es nach der Reparatur zurück.\n\nNicht fahrbereite Fahrzeuge transportieren wir sicher in unsere Werkstatt.",
+    shortTitle: "Mobilität & Fahrzeugservice",
+    tagline: "Wir bewegen Ihr Auto. Damit Sie mobil bleiben.",
+    intro: "Mobil bleiben, während wir uns um Ihr Fahrzeug kümmern.",
+    body: [
+      "Mobil bleiben, während wir uns um Ihr Fahrzeug kümmern.",
+      "Wir stimmen Einzeltransporte und regelmäßige Fahrzeuglogistik mit Privatkunden, Autohäusern und Flotten ab. Dazu gehören je nach Auftrag Neu-, Gebraucht- und Sammlerfahrzeuge sowie Transporte zwischen Standorten.",
+    ].join("\n\n"),
     items: [
-      { title: "Fahrzeugvermietung", text: "Fahrzeuge für kurze und längere Zeiträume." },
-      { title: "Ersatzmobilität", text: "Ein Ersatzfahrzeug für die Dauer der Reparatur." },
-      { title: "Hol- und Bringservice", text: "Wir holen Ihr Fahrzeug ab und bringen es repariert zurück." },
-      { title: "Fahrzeugtransport", text: "Sicherer Transport nicht fahrbereiter Fahrzeuge." },
+      {
+        title: "Fahrzeugtransport",
+        text: "Wir transportieren Fahrzeuge auch unabhängig von einer Reparatur bei WIRIDA. Senden Sie uns Abholort, Zielort und Ihren Wunschtermin.",
+      },
+      { title: "Hol- und Bringservice", text: "Wir klären, ob wir Ihr Fahrzeug zum vereinbarten Termin abholen und zurückbringen können." },
+      { title: "Fahrzeugvermietung", text: "Fragen Sie ein Fahrzeug für den gewünschten Zeitraum an. Wir prüfen die Verfügbarkeit." },
+      { title: "Ersatzmobilität", text: "Fragen Sie bei der Abstimmung Ihrer Reparatur nach einem Ersatzfahrzeug." },
     ],
-    faq: [],
-    seoTitle: "Ersatzwagen, Hol- & Bringservice, Fahrzeugtransport",
-    seoDescription:
-      "Fahrzeugvermietung, Ersatzmobilität, Hol- und Bringservice sowie Fahrzeugtransport – damit Sie während der Reparatur mobil bleiben.",
-    seoKeywords: "Ersatzwagen, Hol- und Bringservice, Fahrzeugtransport, Mietwagen Werkstatt",
+    faq: [
+      { q: "Kann ich einen Transport ohne Reparatur buchen?", a: "Sie können den Transport auch unabhängig von einer Reparatur anfragen." },
+      { q: "Was kostet der Fahrzeugtransport?", a: "Wir erstellen ein individuelles Angebot anhand von Strecke, Fahrzeug und Aufwand." },
+      { q: "Wann ist ein Ersatzfahrzeug verfügbar?", a: "Wir prüfen die Verfügbarkeit für den gewünschten Zeitraum." },
+    ],
+    seoTitle: "Fahrzeugtransport & Hol- und Bringservice | WIRIDA",
+    seoDescription: "Fragen Sie Fahrzeugtransport, Hol- und Bringservice oder Ersatzmobilität bei WIRIDA an.",
+    seoKeywords: "Fahrzeugtransport, Hol- und Bringservice, Ersatzfahrzeug, Fahrzeugvermietung, Fahrzeuglogistik",
   },
 ];
+
+/**
+ * Seitenspezifische Angaben, die nicht im Admin-Panel gepflegt werden:
+ * Überschrift im Seitenkopf (falls abweichend vom Leistungsnamen) und Buttons im Seitenkopf.
+ * href-Kürzel: "schaden" = Formular, "angebot" = Formular mit Anliegen Angebot, "tel" = Telefon.
+ */
+export type ServiceCta = { label: string; to: "schaden" | "angebot" | "termin" | "transport" | "ersatz" | "tel" };
+export const SERVICE_PAGE: Record<string, { heroTitle?: string; ctas: ServiceCta[] }> = {
+  "karosserie-lack": { ctas: [{ label: "Schaden melden", to: "schaden" }, { label: "Angebot anfragen", to: "angebot" }] },
+  "mechanik-fahrzeugtechnik": { ctas: [{ label: "Werkstatttermin anfragen", to: "termin" }, { label: "Angebot anfragen", to: "angebot" }] },
+  "smart-repair": { ctas: [{ label: "Jetzt Schadenbilder senden", to: "schaden" }] },
+  "felgeninstandsetzung-cnc": { heroTitle: "Professionelle Felgenreparatur", ctas: [{ label: "Jetzt Felgenfoto hochladen", to: "schaden" }] },
+  "fahrzeugaesthetik-werterhaltung": { ctas: [{ label: "Individuelles Angebot anfragen", to: "angebot" }] },
+  schadenmanagement: { ctas: [{ label: "Schaden melden", to: "schaden" }, { label: "Anrufen", to: "tel" }] },
+  "mobilitaet-fahrzeugservice": { ctas: [{ label: "Transport anfragen", to: "transport" }, { label: "Ersatzfahrzeug anfragen", to: "ersatz" }] },
+};

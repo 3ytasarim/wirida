@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const c = (await getCategories()).find((x) => x.slug === slug);
   if (!c) return {};
-  return buildMetadata({ path: `/blog/kategorie/${slug}`, title: `${c.name} – Ratgeber`, description: `Beiträge zum Thema ${c.name}: Tipps und Wissen von WIRIDA.` });
+  return buildMetadata({ path: `/blog/kategorie/${slug}`, title: `${c.name} – WIRIDA MAGAZIN`, description: `Beiträge zum Thema ${c.name}: Tipps und Wissen von WIRIDA.` });
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {

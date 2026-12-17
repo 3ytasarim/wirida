@@ -13,7 +13,7 @@ export const SETTING_FIELDS = {
   // Startseite
   heroEyebrow: { label: "Hero – Überzeile", group: "start", def: "Fahrzeug- & Schadenzentrum" },
   heroTitle: { label: "Hero – Slogan", group: "start", def: BRAND.slogan },
-  heroText: { label: "Hero – Text", group: "start", wide: true, def: "Unfall, Lack, Smart Repair, CNC-Felgen und Schadenmanagement – alles aus einer Hand. Mit über 30 Jahren Erfahrung im Automobilbereich." },
+  heroText: { label: "Hero – Text", group: "start", wide: true, def: "Professionelle Fahrzeugreparatur, innovative Technologie und Werterhaltung in Tamm und Heilbronn." },
   heroVideo: { label: "Startseite oben – Hintergrundvideo", group: "start", def: "", video: true, hint: "Läuft stumm in Endlosschleife hinter der Überschrift. MP4, max. 35 MB, ideal 10–20 s, 1080p. Wird erst nach dem Seitenaufbau geladen." },
   heroPoster: { label: "Startseite oben – Standbild", group: "start", def: "", image: true, hint: "Erscheint sofort beim Öffnen und so lange, bis das Video geladen ist – am besten ein Einzelbild aus dem Video. Ohne Video bleibt dieses Bild stehen." },
   aboutImage: { label: "Über uns – Bild", group: "start", def: "", image: true, hint: "Werkstattbild im Abschnitt „Über uns“ der Startseite und oben auf der Seite „Über WIRIDA“." },

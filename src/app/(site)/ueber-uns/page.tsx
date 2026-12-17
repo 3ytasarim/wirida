@@ -17,18 +17,19 @@ export async function generateMetadata() {
 }
 
 const VALUES = [
-  { title: "Qualität", text: "Reparaturen nach Herstellervorgaben und eine Endkontrolle, bevor ein Fahrzeug unser Haus verlässt.", href: "/leistungen/karosserie-lack", ...STOCK_SERVICE_IMAGES["karosserie-lack"] },
-  { title: "Innovation", text: "Moderne Mess-, Diagnose- und CNC-Technik für präzise, reproduzierbare Ergebnisse.", href: "/leistungen/felgeninstandsetzung-cnc", src: "/images/cnc-felge-nachher-v4.webp", alt: "Felge nach der CNC-Aufbereitung" },
-  { title: "Kompetenz", text: "Spezialisten für Karosserie, Lack, Mechanik, Smart Repair, Felgen und Aufbereitung.", href: "/leistungen", ...STOCK_SERVICE_IMAGES["mechanik-fahrzeugtechnik"] },
-  { title: "Erfahrung", text: "Über 30 Jahre im Automobilbereich – und das Wissen, worauf es wirklich ankommt.", href: "/standorte", ...STOCK_SERVICE_IMAGES["smart-repair"] },
-  { title: "Vertrauen", text: "Transparente Einschätzungen, klare Absprachen und eine unkomplizierte Abwicklung.", href: "/schaden-melden", ...STOCK_SERVICE_IMAGES["mobilitaet-fahrzeugservice"] },
+  { title: "Qualität", text: "Wir kontrollieren die ausgeführten Arbeiten vor der Übergabe.", href: "/leistungen/karosserie-lack", ...STOCK_SERVICE_IMAGES["karosserie-lack"] },
+  { title: "Innovation", text: "Wir nutzen moderne Technik dort, wo sie den Auftrag sinnvoll unterstützt.", href: "/leistungen/felgeninstandsetzung-cnc", src: "/images/cnc-felge-nachher-v4.webp", alt: "Felge nach der CNC-Aufbereitung" },
+  { title: "Fachkompetenz", text: "Wir prüfen, welches Verfahren zum jeweiligen Fahrzeug und Schaden passt.", href: "/leistungen", ...STOCK_SERVICE_IMAGES["mechanik-fahrzeugtechnik"] },
+  { title: "Vertrauen", text: "Wir erklären den Ablauf und stimmen die nächsten Schritte transparent ab.", href: "/schaden-melden", ...STOCK_SERVICE_IMAGES["mobilitaet-fahrzeugservice"] },
+  { title: "Nachhaltigkeit", text: "Wo es fachlich sinnvoll und zulässig ist, prüfen wir eine Reparatur statt eines Austauschs.", href: "/leistungen/smart-repair", ...STOCK_SERVICE_IMAGES["smart-repair"] },
+  { title: "Verantwortung", text: "Wir betreuen den Auftrag von der Aufnahme bis zur Übergabe.", href: "/leistungen/schadenmanagement", ...STOCK_SERVICE_IMAGES["schadenmanagement"] },
 ];
 
 export default async function AboutPage() {
   const [s, services, locations] = await Promise.all([getSettings(), getServices(), getLocations()]);
   return (
     <>
-      <PageHero eyebrow="Über WIRIDA" title={`Über ${s.years} Jahre Erfahrung.`} text="WIRIDA ist ein modernes Fahrzeug- und Schadenzentrum, das jahrzehntelange Erfahrung im Automobilbereich mit moderner Technologie, handwerklicher Präzision und innovativen Servicekonzepten verbindet." image={s.aboutImage} crumbs={[{ name: "Über WIRIDA", href: "/ueber-uns" }]} />
+      <PageHero eyebrow="Über WIRIDA" title="Über WIRIDA" subtitle="Handwerk. Technologie. Verantwortung. Das ist WIRIDA." text="Eine neue Marke. Gewachsen aus Erfahrung. WIRIDA verbindet handwerkliche Fachkompetenz, moderne Reparaturtechnologien und kundenorientierte Dienstleistungen unter einer gemeinsamen Marke." image={s.aboutImage} crumbs={[{ name: "Über WIRIDA", href: "/ueber-uns" }]} />
 
       <section className="py-20 sm:py-28">
         <Container className="grid gap-14 lg:grid-cols-12">
@@ -39,8 +40,10 @@ export default async function AboutPage() {
           </div>
           <div className="space-y-6 text-lg leading-relaxed text-white/70 lg:col-span-6">
             <p className="reveal">
-              Unser Anspruch ist es, höchste Qualität, zuverlässigen Service und eine unkomplizierte Schadenabwicklung miteinander zu vereinen. Dafür bündeln wir sieben Geschäftsbereiche unter einem
-              Dach – von der Unfallinstandsetzung bis zur Ersatzmobilität.
+              WIRIDA steht für „Wir richten dein Auto“. Die WIRIDA GmbH wurde 2026 gegründet. Unser Team bringt seine persönliche Branchenerfahrung in die gemeinsame Arbeit ein.
+            </p>
+            <p className="reveal">
+              An unseren Standorten in Tamm und Heilbronn verbinden wir Werkstattservice mit digitalen Anfragen. So können Sie uns Ihr Anliegen und bei Bedarf Fotos direkt über die Website senden.
             </p>
             <p className="reveal">
               Wir sind für alle Fahrzeughalter da: unabhängig von Marke, Klasse und Fahrzeugwert. Privatkunden profitieren von einem Ansprechpartner für alles, Geschäftskunden von planbaren Abläufen und
@@ -55,7 +58,6 @@ export default async function AboutPage() {
           <StatsBand
             className="sb-center"
             stats={[
-              { value: Number.parseInt(s.years, 10) || 30, suffix: "+", label: "Jahre Erfahrung", detail: "im Automobilbereich – Wissen, das in jede Reparatur einfließt." },
               { value: services.length, label: "Geschäftsbereiche", detail: "von Karosserie & Lack bis Mobilität – alles unter einem Dach." },
               { value: locations.length || 2, label: "Standorte", detail: "in Tamm und Heilbronn, für den Raum Stuttgart, Ludwigsburg und Heilbronn." },
               { value: 1, label: "Ansprechpartner", detail: "für Ihren gesamten Schaden – inklusive Versicherung und Ersatzmobilität." },
@@ -84,6 +86,33 @@ export default async function AboutPage() {
         </Container>
       </section>
       ── */}
+
+      <section className="border-t border-white/[0.08] py-20 sm:py-28" aria-label="Vision und Mission">
+        <Container className="grid gap-12 md:grid-cols-2">
+          <div className="reveal">
+            <h2 className="font-wide display-md font-semibold uppercase">Unsere Vision</h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">Wir wollen Fahrzeugreparatur, Werterhaltung und kundenorientierten Service unter einer Marke verbinden.</p>
+          </div>
+          <div className="reveal" style={{ ["--d" as string]: "110ms" }}>
+            <h2 className="font-wide display-md font-semibold uppercase">Unsere Mission</h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
+              Wir prüfen jeden Auftrag, erklären die nächsten Schritte verständlich und stimmen die passende Leistung mit Ihnen ab.
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-20 sm:py-28" aria-labelledby="team-title">
+        <Container>
+          <h2 id="team-title" className="reveal font-wide display-md font-semibold uppercase">
+            Unser Team
+          </h2>
+          <dl className="reveal mt-10 max-w-md border-t border-white/10 pt-6">
+            <dt className="text-xs font-semibold tracking-[0.18em] text-white/50 uppercase">Geschäftsführung</dt>
+            <dd className="mt-2 font-semiwide text-2xl font-semibold">Bülent Düzgün</dd>
+          </dl>
+        </Container>
+      </section>
 
       <section className="py-24 sm:py-32">
         <Container>
