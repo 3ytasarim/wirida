@@ -89,6 +89,21 @@ export const BUSINESS_SERVICES = [
   "Regelmäßiger Hol- und Bringservice",
 ];
 
+const UB = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=80`;
+
+/** Geschäftskunden-Leistungen als Bild-Akkordeon (Fotos: Unsplash-Lizenz, vor dem Livegang ggf. durch eigene ersetzen). */
+export const BUSINESS_SERVICE_CARDS = [
+  { slug: "b-karosserie", title: "Karosserie & Lackierung", shortTitle: "Karosserie & Lack", tagline: "Unfallinstandsetzung und Lackierung für Ihre Fahrzeuge.", image: UB("1632605185825-fd583793fa73"), imageAlt: "Karosseriearbeiten an einem Fahrzeug", href: "/leistungen/karosserie-lack" },
+  { slug: "b-neuwagen", title: "Neuwagen\u00adannahme", shortTitle: "Neuwagenannahme", tagline: "Annahme neuer Fahrzeuge – abgestimmt auf Ihre Abläufe.", image: UB("1777175013302-eaf4b3ef785a"), imageAlt: "Neuwagen in einem Autohaus", href: "/schaden-melden?anliegen=business" },
+  { slug: "b-aufbereitung", title: "Neuwagen- und Gebraucht\u00adwagen\u00adaufbereitung", shortTitle: "Aufbereitung", tagline: "Aufbereitung für Vermarktung und Übergabe.", image: UB("1761312834150-4beefff097a7"), imageAlt: "Fahrzeug mit Schaum bei der Aufbereitung", href: "/leistungen/fahrzeugaesthetik-werterhaltung" },
+  { slug: "b-smart", title: "Smart Repair", shortTitle: "Smart Repair", tagline: "Kleine Schäden gezielt beheben.", image: UB("1780558852670-3f49298ecc1f"), imageAlt: "Motorhaube wird poliert", href: "/leistungen/smart-repair" },
+  { slug: "b-felgen", title: "Felgen\u00adinstand\u00adsetzung & CNC", shortTitle: "Felgen & CNC", tagline: "Optische Aufbereitung lackierter und glanzgedrehter Felgen.", image: UB("1763630817192-9650723d1157"), imageAlt: "Nahaufnahme einer Leichtmetallfelge", href: "/leistungen/felgeninstandsetzung-cnc" },
+  { slug: "b-leasing", title: "Leasing\u00adrückgabe", shortTitle: "Leasingrückgabe", tagline: "Unterstützung bei der Vorbereitung von Rückgaben.", image: UB("1450101499163-c8848c66ca85"), imageAlt: "Unterlagen werden unterschrieben", href: "/schaden-melden?anliegen=business" },
+  { slug: "b-schaden", title: "Schaden\u00admanagement", shortTitle: "Schadenmanagement", tagline: "Ein Ansprechpartner von der Schadenaufnahme bis zur Übergabe.", image: UB("1597328290883-50c5787b7c7e"), imageAlt: "Unfallfahrzeug mit beschädigter Front", href: "/leistungen/schadenmanagement" },
+  { slug: "b-logistik", title: "Fahrzeug\u00adlogistik", shortTitle: "Fahrzeuglogistik", tagline: "Transporte und Überführungen nach Absprache.", image: UB("1506521781263-d8422e82f27a"), imageAlt: "Luftaufnahme eines Parkplatzes mit vielen Fahrzeugen", href: "/leistungen/mobilitaet-fahrzeugservice" },
+  { slug: "b-holbring", title: "Regelmäßiger Hol- und Bringservice", shortTitle: "Hol- & Bringservice", tagline: "Wir holen Fahrzeuge ab und bringen sie zurück.", image: UB("1761014586544-53fe5e1f1e25"), imageAlt: "Übergabe eines Fahrzeugschlüssels", href: "/leistungen/mobilitaet-fahrzeugservice" },
+];
+
 export const LOCATION_SEEDS = [
   {
     slug: "tamm",

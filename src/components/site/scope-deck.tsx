@@ -55,7 +55,7 @@ export function ScopeDeck({ items, head }: { items: Item[]; head: ReactNode }) {
             <div className="sd-mon-stage">
               <span key={active} className="sd-mon-num font-wide font-semibold tabular-nums">
                 <span className="sd-mon-wire">{pad(active + 1)}</span>
-                <span className="sd-mon-fill text-chrome">{pad(active + 1)}</span>
+                <span className="sd-mon-fill text-chrome text-signal-grad">{pad(active + 1)}</span>
                 <i className="sd-mon-scan" />
               </span>
               <p key={`t${active}`} className="sd-mon-title font-semiwide font-semibold">
@@ -85,7 +85,7 @@ export function ScopeDeck({ items, head }: { items: Item[]; head: ReactNode }) {
           >
             <span aria-hidden className="sd-num relative font-wide text-[2.5rem] leading-none font-semibold tabular-nums sm:text-[3.5rem]">
               <span className="sd-num-wire block">{pad(i + 1)}</span>
-              <span className="sd-num-fill text-chrome absolute inset-0 block">{pad(i + 1)}</span>
+              <span className={`sd-num-fill text-chrome absolute inset-0 block ${live && i === active ? "text-signal-grad" : ""}`}>{pad(i + 1)}</span>
             </span>
             <div className="min-w-0 pt-0.5">
               <h3 className="sd-title font-semiwide text-lg font-semibold text-balance sm:text-xl">{it.title}</h3>

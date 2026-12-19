@@ -6,7 +6,6 @@ import { BeforeAfter } from "@/components/ui/before-after";
 import { CtaBand, FaqSection } from "@/components/site/blocks";
 import { ServiceHero } from "@/components/site/service-hero";
 import { StickyCta } from "@/components/site/sticky-cta";
-import { WhatsAppIcon } from "@/components/site/whatsapp";
 import { getBeforeAfter, getService, getServices } from "@/lib/data";
 import { getSettings, telLink, whatsappLink } from "@/lib/settings";
 import { SERVICE_PAGE, type ServiceCta } from "@/content/services";
@@ -14,8 +13,20 @@ import { buildMetadata } from "@/lib/seo";
 import { renderMarkdown } from "@/lib/markdown";
 import { breadcrumbLd, serviceLd } from "@/lib/json-ld";
 import { ScopeDeck } from "@/components/site/scope-deck";
+import { BeforeAfterShowcase } from "@/components/site/before-after-showcase";
+import { ProcessRender } from "@/components/site/process-render";
+import { PackageTilt } from "@/components/site/package-tilt";
 
 export const revalidate = 3600;
+
+/** Trennt einen „### Ablauf“-Block mit nummerierter Liste aus dem Fließtext – er wird als Zeitleiste gezeigt. */
+function splitAblauf(body: string) {
+  const m = body.match(/(^|\n)###\s*(Ablauf)\s*\n+((?:[ \t]*\d+\.[ \t]+.+(?:\n|$))+)/);
+  if (!m || m.index === undefined) return null;
+  const steps = m[3].split("\n").map((l) => l.replace(/^\s*\d+\.\s+/, "").trim()).filter(Boolean);
+  if (steps.length < 2) return null;
+  return { before: body.slice(0, m.index), title: m[2], steps, after: body.slice(m.index + m[0].length) };
+}
 
 export async function generateStaticParams() {
   return (await getServices()).map((s) => ({ slug: s.slug }));
@@ -51,6 +62,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     .map((c) => ({ label: c.label, href: ctaHref(c.to) }))
     .filter((c): c is { label: string; href: string } => !!c.href);
   const [primary, secondary] = ctas;
+  const flow = splitAblauf(sv.body);
 
   return (
     <>
@@ -69,36 +81,36 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         ]}
       />
 
-      <StickyCta href={primary.href} label={primary.label} anchorId="service-hero-cta" cta={`service-${sv.slug}-sticky`} aboveWhatsApp={!!wa} />
+      <StickyCta items={ctas.map((c, i) => ({ label: c.label, href: c.href, cta: `service-${sv.slug}-sticky-${i + 1}` }))} />
 
       <section className="py-20 sm:py-28">
         <Container className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="reveal font-semiwide text-2xl leading-snug font-medium sm:text-3xl">{sv.tagline}</p>
-            <div className="prose-w reveal mt-10" dangerouslySetInnerHTML={{ __html: renderMarkdown(sv.body) }} />
+            <div className="prose-w reveal mt-10" dangerouslySetInnerHTML={{ __html: renderMarkdown(flow ? `${flow.before.trim()}\n\n${flow.after.trim()}` : sv.body) }} />
             {sv.highlight && (
               <blockquote className="reveal mt-12 border-l-2 border-silver bg-white/[0.03] p-7 text-lg leading-relaxed text-paper">{sv.highlight}</blockquote>
             )}
           </div>
-          <aside className="lg:col-span-5">
-            <div className="sticky top-[calc(var(--header-h)+24px)] border border-white/10 bg-ink-2 p-7 sm:p-9">
-              <Eyebrow>Schnell & digital</Eyebrow>
-              <p className="mt-4 font-semiwide text-xl font-semibold">Schaden melden</p>
-              <p className="mt-3 text-white/60">Fotos senden, Fahrzeug angeben – wir melden uns mit einer ersten Einschätzung.</p>
-              <div className="mt-7 grid gap-3">
-                <Btn href={`/schaden-melden?leistung=${sv.slug}`} data-cta={`service-${sv.slug}-schaden`}>
-                  Anfrage senden
-                </Btn>
-                {wa && (
-                  <Btn href={wa} external variant="ghost" icon={<WhatsAppIcon className="size-5" />} data-cta={`service-${sv.slug}-whatsapp`}>
-                    WhatsApp
-                  </Btn>
-                )}
-              </div>
-            </div>
-          </aside>
         </Container>
       </section>
+
+      {flow && (
+        <section className="pb-20 sm:pb-28" aria-labelledby="ablauf">
+          <Container>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <Eyebrow>{flow.title}</Eyebrow>
+                <h2 id="ablauf" className="reveal mt-5 font-wide display-md font-semibold uppercase">
+                  In {flow.steps.length} Schritten zurück auf die Straße.
+                </h2>
+              </div>
+              <p className="reveal max-w-sm leading-relaxed text-white/60">Ein Ansprechpartner, ein klarer Ablauf – von der ersten Meldung bis zur Übergabe.</p>
+            </div>
+            <ProcessRender steps={flow.steps} className="mt-10 sm:mt-14" />
+          </Container>
+        </section>
+      )}
 
       <section className="border-t border-white/[0.08] py-20 sm:py-28" aria-labelledby="umfang">
         <Container>
@@ -133,6 +145,34 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 </div>
               ))}
             </div>
+          </Container>
+        </section>
+      )}
+
+      <BeforeAfterShowcase
+        slug={sv.slug}
+        action={
+          <Btn href={`/schaden-melden?leistung=${sv.slug}`} data-cta={`service-${sv.slug}-vorher-nachher`}>
+            Anfrage senden
+          </Btn>
+        }
+      />
+
+      {sv.slug === "fahrzeugaesthetik-werterhaltung" && (
+        <section className="py-20 sm:py-28" aria-labelledby="pakete">
+          <Container>
+            <Eyebrow>Pakete</Eyebrow>
+            <h2 id="pakete" className="reveal mt-5 font-wide display-md font-semibold uppercase">
+              Unsere Pakete
+            </h2>
+            <PackageTilt
+              className="mt-12 sm:mt-16"
+              packages={[
+                { id: "care", name: "CARE", level: 1 },
+                { id: "premium", name: "PREMIUM", level: 2, featured: true },
+                { id: "exclusive", name: "EXCLUSIVE", level: 3 },
+              ].map((p) => ({ ...p, href: `/schaden-melden?anliegen=angebot&leistung=${sv.slug}&paket=${p.name}` }))}
+            />
           </Container>
         </section>
       )}

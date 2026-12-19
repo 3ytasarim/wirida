@@ -6,18 +6,18 @@ import { ArrowUpRight } from "lucide-react";
 import { Media } from "@/components/ui/media";
 import { cn } from "@/lib/cn";
 
-type Item = { slug: string; title: string; shortTitle: string; tagline: string; image: string; imageAlt: string };
+type Item = { slug: string; title: string; shortTitle: string; tagline: string; image: string; imageAlt: string; href?: string };
 
 /**
  * Leistungen als horizontales Panel-Akkordeon (adaptiert von 21st.dev „Collapsing Cards Accordion“).
  * Hover, Fokus oder Tippen öffnet ein Panel; die übrigen zeigen den Namen senkrecht.
  * Nur ab Desktop-Breite – darunter bleibt der nummerierte Index.
  */
-export function ServiceAccordion({ items }: { items: Item[] }) {
+export function ServiceAccordion({ items, label = "Leistungen im Überblick", className }: { items: Item[]; label?: string; className?: string }) {
   const [active, setActive] = useState(0);
   // Die geöffnete Karte zeigt ihr Bild in Farbe, die übrigen schwarzweiß (Kundenwunsch 2026-12-09)
   return (
-    <ul className="mt-16 hidden h-[clamp(480px,62vh,640px)] gap-2 lg:flex" aria-label="Leistungen im Überblick">
+    <ul className={cn("mt-16 hidden h-[clamp(480px,62vh,640px)] gap-2 lg:flex", className)} aria-label={label}>
       {items.map((x, i) => {
         const on = i === active;
         return (
@@ -30,7 +30,7 @@ export function ServiceAccordion({ items }: { items: Item[] }) {
             )}
             style={{ flexBasis: 0 }}
           >
-            <Link data-theme="dark" href={`/leistungen/${x.slug}`} onFocus={() => setActive(i)} className="group absolute inset-0 block focus-visible:outline-offset-[-4px]">
+            <Link data-theme="dark" href={x.href ?? `/leistungen/${x.slug}`} onFocus={() => setActive(i)} className="group absolute inset-0 block focus-visible:outline-offset-[-4px]">
               <div className={cn("absolute inset-0 transition-[transform,filter] duration-[900ms] ease-[cubic-bezier(.2,1,.3,1)]", on ? "scale-100 brightness-95 grayscale-0" : "scale-[1.04] brightness-[.55] grayscale")}>
                 <Media src={x.image} alt={x.imageAlt || x.title} sizes="(min-width:1024px) 50vw, 1px" />
               </div>
@@ -48,8 +48,9 @@ export function ServiceAccordion({ items }: { items: Item[] }) {
               </span>
 
               <div className="relative flex h-full flex-col p-7">
-                <span className="text-[11px] font-semibold tracking-[0.25em] text-white/70">
-                  {String(i + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+                <span className="text-[11px] font-semibold tracking-[0.25em] whitespace-nowrap text-white/70">
+                  <span className={cn("transition-colors duration-500", on && "text-signal")}>{String(i + 1).padStart(2, "0")}</span>
+                  <span className={cn("transition-opacity duration-300", on ? "opacity-100" : "opacity-0")}> / {String(items.length).padStart(2, "0")}</span>
                 </span>
                 <div
                   className={cn(

@@ -70,6 +70,10 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
     if (sv) setService(sv.title);
     const lc = locations.find((x) => x.slug === sp.get("standort"));
     if (lc) setLocation(lc.city);
+    // Paket-Anfrage (?paket=PREMIUM) als Einstieg in die Nachricht übernehmen
+    const pk = sp.get("paket");
+    const msg = formRef.current?.elements.namedItem("message");
+    if (pk && msg instanceof HTMLTextAreaElement && !msg.value) msg.value = `Anfrage zum Paket ${pk.slice(0, 40)}: `;
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [services, locations]);
   const [files, setFiles] = useState<{ file: File; url: string }[]>([]);

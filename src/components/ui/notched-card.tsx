@@ -49,7 +49,7 @@ export function NotchedCard({ href, title, text, image, alt, index, className, s
         </span>
       </div>
 
-      <h3 className="mt-5 font-semiwide text-xl font-semibold tracking-[0.02em] text-[var(--fg-hi)] uppercase">{title}</h3>
+      <h3 className="mt-5 font-semiwide text-xl font-semibold tracking-[0.02em] text-[var(--fg-hi)] uppercase" style={{ hyphens: "auto", WebkitHyphens: "auto" }}>{title}</h3>
       <p className="mt-2 max-w-sm text-sm leading-relaxed text-[rgb(var(--fg)/0.62)]">{text}</p>
     </Link>
   );

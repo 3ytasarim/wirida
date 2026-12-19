@@ -2,7 +2,9 @@ import { Container, JsonLd } from "@/components/ui/primitives";
 import { CtaBand, PageHero } from "@/components/site/blocks";
 // import { SqueezeCarousel } from "@/components/ui/squeeze-carousel"; // Werkstattbereiche-Sektion ausgeblendet
 import { NotchedCard } from "@/components/ui/notched-card";
-import { STOCK_SERVICE_IMAGES } from "@/content/stock";
+import Image from "next/image";
+import { Compass, Eye } from "lucide-react";
+import { STOCK_SCENE, STOCK_SERVICE_IMAGES } from "@/content/stock";
 import { StatsBand } from "@/components/ui/stats-band";
 import { getLocations, getPageSeo, getServices } from "@/lib/data";
 import { getSettings, whatsappLink } from "@/lib/settings";
@@ -88,17 +90,24 @@ export default async function AboutPage() {
       ── */}
 
       <section className="border-t border-white/[0.08] py-20 sm:py-28" aria-label="Vision und Mission">
-        <Container className="grid gap-12 md:grid-cols-2">
-          <div className="reveal">
-            <h2 className="font-wide display-md font-semibold uppercase">Unsere Vision</h2>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">Wir wollen Fahrzeugreparatur, Werterhaltung und kundenorientierten Service unter einer Marke verbinden.</p>
-          </div>
-          <div className="reveal" style={{ ["--d" as string]: "110ms" }}>
-            <h2 className="font-wide display-md font-semibold uppercase">Unsere Mission</h2>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
-              Wir prüfen jeden Auftrag, erklären die nächsten Schritte verständlich und stimmen die passende Leistung mit Ihnen ab.
-            </p>
-          </div>
+        <Container className="grid gap-5 lg:grid-cols-2 lg:gap-6">
+          {[
+            { label: "Vision", Icon: Eye, title: "Unsere Vision", text: "Wir wollen Fahrzeugreparatur, Werterhaltung und kundenorientierten Service unter einer Marke verbinden.", image: STOCK_SCENE.car, alt: "Fahrzeug in der Werkstatt" },
+            { label: "Mission", Icon: Compass, title: "Unsere Mission", text: "Wir prüfen jeden Auftrag, erklären die nächsten Schritte verständlich und stimmen die passende Leistung mit Ihnen ab.", image: STOCK_SERVICE_IMAGES["mechanik-fahrzeugtechnik"].src, alt: STOCK_SERVICE_IMAGES["mechanik-fahrzeugtechnik"].alt },
+          ].map((c, i) => (
+            <article key={c.label} className="mv-card reveal" style={{ ["--d" as string]: `${i * 110}ms` }}>
+              <div className="mv-card-img">
+                <Image src={c.image} alt={c.alt} fill sizes="(min-width:1024px) 14rem, 100vw" className="object-cover" />
+              </div>
+              <div className="min-w-0">
+                <p className="mv-card-label">
+                  <c.Icon className="size-4" aria-hidden /> {c.label}
+                </p>
+                <h2 className="mt-3 font-wide text-2xl font-semibold uppercase sm:text-[1.7rem]">{c.title}</h2>
+                <p className="mt-4 max-w-md leading-relaxed text-white/70">{c.text}</p>
+              </div>
+            </article>
+          ))}
         </Container>
       </section>
 

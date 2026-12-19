@@ -1,52 +1,60 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { useEffect, useState, type CSSProperties } from "react";
+import { ArrowUpRight, Phone } from "lucide-react";
 import { cn } from "@/lib/cn";
 
+export type SideCta = { label: string; href: string; cta: string };
+
 /**
- * „Schaden melden“ bleibt beim Scrollen rechts sichtbar: Sobald der Hero-Button
- * (anchorId) oben aus dem Bild läuft, gleitet dieselbe Klinge rechts über dem
- * WhatsApp-Knopf ein. Am Seitenende (Footer-CTA sichtbar) zieht sie sich zurück.
+ * Seitliche Sticky-Reiter (rechts, vertikal mittig) mit den CTAs der Seite – untereinander.
+ * Der erste Reiter ist hell (Haupt-CTA), weitere dunkel; „tel:“-Ziele bekommen ein Telefon-Symbol.
+ * Auftritt im Render-Stil: Reiter fahren nacheinander vom Rand ein, die Schrift steht zuerst als
+ * Kontur, eine Lichtkante läuft wie ein Scheinwerfer darüber und füllt sie; danach in Abständen
+ * ein kurzer Reflex. Am Seitenende (Footer sichtbar) ziehen sich die Reiter zurück.
  */
-export function StickyCta({ href, anchorId, cta, label = "Schaden melden", aboveWhatsApp }: { href: string; anchorId: string; cta: string; label?: string; aboveWhatsApp?: boolean }) {
+export function StickyCta({ items }: { items: SideCta[] }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const anchor = document.getElementById(anchorId);
-    const end = document.querySelector("footer");
-    if (!anchor) return;
-    let past = false;
+    let ready = false;
     let atEnd = false;
-    const sync = () => setShow(past && !atEnd);
-    const io = new IntersectionObserver(([e]) => {
-      past = !e.isIntersecting && e.boundingClientRect.top < 0;
-      sync();
-    });
-    const io2 = new IntersectionObserver(([e]) => {
-      atEnd = e.isIntersecting;
-      sync();
-    });
-    io.observe(anchor);
-    if (end) io2.observe(end);
-    return () => {
-      io.disconnect();
-      io2.disconnect();
-    };
-  }, [anchorId]);
+    const sync = () => setShow(ready && !atEnd);
+    const t = window.setTimeout(() => { ready = true; sync(); }, 900);
+    const end = document.querySelector("footer");
+    const io = new IntersectionObserver(([e]) => { atEnd = e.isIntersecting; sync(); });
+    if (end) io.observe(end);
+    return () => { window.clearTimeout(t); io.disconnect(); };
+  }, []);
+
+  if (!items.length) return null;
 
   return (
-    <div className={cn("sticky-cta fixed right-4 z-40 sm:right-6", aboveWhatsApp ? "bottom-[5.25rem] sm:bottom-[6.25rem]" : "bottom-4 sm:bottom-6", show && "is-on")} inert={!show}>
-      <Link
-        href={href}
-        data-cta={cta}
-        className="group blade-btn inline-flex min-h-[52px] items-center gap-3 bg-paper pr-5 pl-6 text-[12.5px] font-semibold tracking-[0.14em] text-ink uppercase shadow-[0_22px_50px_-18px_rgb(0_0_0/0.7)] transition-colors hover:bg-white"
-      >
-        <span className="sticky-cta-dot" aria-hidden />
-        {label}
-        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
-      </Link>
+    <div className={cn("side-cta fixed top-1/2 right-0 z-40", show && "is-on")} inert={!show}>
+      {items.map((it, i) => {
+        const tel = it.href.startsWith("tel:");
+        const Icon = tel ? Phone : ArrowUpRight;
+        return (
+          <Link
+            key={it.href + i}
+            href={it.href}
+            data-cta={it.cta}
+            className={cn("side-cta-btn group", i > 0 && "is-alt", tel && "is-tel")}
+            style={{ "--i": i } as CSSProperties}
+            aria-label={it.label}
+          >
+            <span aria-hidden className="side-cta-edge" />
+            <Icon className="side-cta-ico" aria-hidden />
+            <span className="side-cta-txt">
+              <span className="side-cta-wire">{it.label}</span>
+              <span aria-hidden className="side-cta-fill">{it.label}</span>
+            </span>
+            {i === 0 && <span aria-hidden className="side-cta-dot" />}
+            <span aria-hidden className="side-cta-scan" />
+          </Link>
+        );
+      })}
     </div>
   );
 }

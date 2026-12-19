@@ -57,7 +57,7 @@ const PRESETS: Record<string, Preset> = {
       { label: "Motor", ...A.hood },
       { label: "Bremsen", ...A.wheelF },
       { label: "Fahrwerk", ...A.wheelR },
-      { label: "Kamera und Sensoren", ...A.camera },
+      { label: "Kamera/Sensoren", ...A.camera },
       { label: "Klimaanlage", ...A.front },
     ],
   },

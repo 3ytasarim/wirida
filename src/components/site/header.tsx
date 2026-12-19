@@ -96,13 +96,16 @@ export function Header({ services, phone }: Props) {
 
   // Über dem Video-Hero der Startseite bleibt der Kopf in beiden Themes dunkel.
   const overDarkHero = pathname === "/" && !scrolled && !mega && !open;
-  const island = scrolled || mega;
+  // Insel-Form (andere Breite/Höhe) nur beim Scrollen: würde sie beim Öffnen des Mega-Menüs
+  // greifen, rutscht der Button unter dem Mauszeiger weg → mouseleave → Menü flackert.
+  const island = scrolled;
+  const solid = mega && !scrolled;
   const tel = phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : "";
 
   return (
     <header className="hd fixed inset-x-0 top-0 z-50" data-theme={overDarkHero ? "dark" : undefined}>
       {/* ── Leiste ─────────────────────────────────────────── */}
-      <div className={cn("hd-bar relative z-20 mx-auto", island && !open && "is-island")}>
+      <div className={cn("hd-bar relative z-20 mx-auto", island && !open && "is-island", solid && !open && "is-solid")}>
         <div className="flex h-full items-center justify-between gap-4 px-5 sm:px-8 lg:px-6">
           <Link href="/" aria-label="WIRIDA – Startseite" className="relative z-10 shrink-0 text-paper">
             <Logo className="h-7 w-auto sm:h-8" />

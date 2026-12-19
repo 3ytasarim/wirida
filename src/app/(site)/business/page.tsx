@@ -5,8 +5,13 @@ import { getFaqs, getPageSeo } from "@/lib/data";
 import { getSettings, whatsappLink } from "@/lib/settings";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbLd } from "@/lib/json-ld";
-import { BUSINESS_SEGMENTS, BUSINESS_SERVICES } from "@/content/site";
-import { SegmentPanel } from "@/components/business/segment-panel";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { BUSINESS_SEGMENTS, BUSINESS_SERVICE_CARDS } from "@/content/site";
+import { STOCK_BUSINESS } from "@/content/stock";
+import { NotchedCard } from "@/components/ui/notched-card";
+import { ServiceAccordion } from "@/components/home/service-accordion";
+import { BenefitSteps } from "@/components/business/benefit-steps";
 import { TopologyMesh } from "@/components/ui/topology-mesh";
 
 export const revalidate = 3600;
@@ -25,56 +30,62 @@ export default async function BusinessPage() {
       <section className="py-20 sm:py-28">
         <Container>
           <SectionTitle title="Lösungen für Ihre Branche." text="Ob einzelner Schadenfall oder ganze Flotte – wir passen Abläufe, Kommunikation und Konditionen an Ihr Unternehmen an." />
-          <SegmentPanel segments={BUSINESS_SEGMENTS} />
+          <ul aria-label="Branchen" className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {BUSINESS_SEGMENTS.map((sg, i) => (
+              <li key={sg.title} className="reveal" style={{ ["--d" as string]: `${(i % 4) * 110}ms` }}>
+                <NotchedCard href="/schaden-melden?anliegen=business" title={sg.title} text={sg.text} image={STOCK_BUSINESS[i]?.src ?? STOCK_BUSINESS[0].src} alt={STOCK_BUSINESS[i]?.alt ?? sg.title} index={i} />
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
       <section className="border-t border-white/[0.08] py-20 sm:py-28" aria-labelledby="b2b-leistungen">
-        <Container className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h2 id="b2b-leistungen" className="reveal font-wide display-md font-semibold uppercase">
+        <Container>
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <h2 id="b2b-leistungen" className="reveal font-wide display-md font-semibold uppercase lg:col-span-5">
               Leistungen
             </h2>
-            <p className="reveal mt-8 text-lg leading-relaxed text-white/70">
+            <p className="reveal text-lg leading-relaxed text-white/70 lg:col-span-7">
               Ob Einzelauftrag, regelmäßige Zusammenarbeit oder Outsourcing: Wir stimmen Leistungsumfang, Kapazitäten, Abholung und Dokumentation mit Ihnen ab. Je nach vereinbartem Modell setzen wir eigenes
               Personal, Material und Maschinen ein. Vor der Übergabe prüfen wir die ausgeführten Arbeiten.
             </p>
           </div>
-          <ul className="grid content-start gap-px bg-white/[0.08] sm:grid-cols-2 lg:col-span-7">
-            {BUSINESS_SERVICES.map((t, i) => (
-              <li key={t} className="reveal flex min-h-16 items-center bg-ink px-6 py-5 font-semiwide font-semibold" style={{ ["--d" as string]: `${(i % 4) * 60}ms` }}>
-                {t}
+          <ServiceAccordion items={BUSINESS_SERVICE_CARDS} label="Leistungen für Geschäftskunden" />
+          <ol className="mt-12 border-t border-white/10 lg:hidden">
+            {BUSINESS_SERVICE_CARDS.map((x, i) => (
+              <li key={x.slug} className="reveal" style={{ ["--d" as string]: `${Math.min(i, 4) * 40}ms` }}>
+                <Link href={x.href} className="group relative grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-4 border-b border-white/10 py-6">
+                  <span className="text-sm font-semibold tracking-[0.2em] text-mute transition-colors duration-500 group-hover:text-signal">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-semiwide text-lg font-semibold">{x.title}</span>
+                  <ArrowUpRight className="size-5 text-white/50 transition-transform duration-500 group-hover:rotate-45" aria-hidden />
+                </Link>
               </li>
             ))}
-          </ul>
+          </ol>
         </Container>
       </section>
 
-      <section className="brushed py-24 sm:py-32">
-        <Container className="grid gap-14 lg:grid-cols-2">
-          <div>
-            <h2 className="reveal font-wide display-md font-semibold uppercase">Weniger Standzeit. Mehr Planbarkeit.</h2>
-          </div>
-          <ul className="grid gap-6">
-            {[
-              ["Ein Ansprechpartner", "Feste Kontaktperson für alle Vorgänge – keine Warteschleifen."],
-              ["Transparente Dokumentation", "Fotos, Kalkulation und Status für jeden Schadenfall nachvollziehbar."],
-              ["Alles aus einer Hand", "Karosserie, Mechanik, Smart Repair, Felgen, Aufbereitung und Mobilität."],
-              ["Hol- und Bringservice", "Wir holen Fahrzeuge ab und liefern sie repariert zurück."],
-            ].map(([t, d], i) => (
-              <li key={t} className="reveal border-t border-ink/15 pt-6" style={{ ["--d" as string]: `${i * 70}ms` }}>
-                <h3 className="font-semiwide text-lg font-semibold">{t}</h3>
-                <p className="mt-2 text-ink/70">{d}</p>
-              </li>
-            ))}
-          </ul>
+      <section className="brushed relative overflow-hidden py-24 sm:py-32" aria-labelledby="b2b-vorteile">
+        <Container>
+          <h2 id="b2b-vorteile" className="reveal mx-auto max-w-4xl text-center font-wide display-lg font-semibold uppercase">
+            Weniger Standzeit. Mehr Planbarkeit.
+          </h2>
+          <BenefitSteps
+            items={[
+              { title: "Ein Ansprechpartner", text: "Feste Kontaktperson für alle Vorgänge – keine Warteschleifen.", icon: "/images/icons3d/phone.webp" },
+              { title: "Transparente Dokumentation", text: "Fotos, Kalkulation und Status für jeden Schadenfall nachvollziehbar.", icon: "/images/icons3d/clipboard.webp" },
+              { title: "Alles aus einer Hand", text: "Karosserie, Mechanik, Smart Repair, Felgen, Aufbereitung und Mobilität.", icon: "/images/icons3d/wrench.webp" },
+              { title: "Hol- und Bringservice", text: "Wir holen Fahrzeuge ab und liefern sie repariert zurück.", icon: "/images/icons3d/car.webp" },
+            ]}
+          />
         </Container>
       </section>
 
       <section className="relative overflow-hidden py-28 sm:py-40">
         <TopologyMesh className="left-auto w-full opacity-80 lg:w-2/3" />
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent" />
-        <Container className="relative flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
+        <Container className="relative flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <h2 className="reveal font-wide display-md font-semibold uppercase">Lassen Sie uns über Ihr Servicekonzept sprechen.</h2>
           </div>

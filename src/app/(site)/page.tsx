@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ArrowUpRight, Cpu, Gauge, ScanLine, ShieldCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Btn, Container, SectionTitle } from "@/components/ui/primitives";
 import { Media } from "@/components/ui/media";
 import Image from "next/image";
-import { BeforeAfter } from "@/components/ui/before-after";
+import { BeforeAfterShowcase } from "@/components/site/before-after-showcase";
 
 /** Werkstatt-Einblick vor dem CNC-Bereich. */
 const WORKSHOP_IMG = "/images/werkstatt-einfahrt.webp";
@@ -21,22 +21,35 @@ import { STOCK_SCENE, STOCK_SERVICE_IMAGES } from "@/content/stock";
 const ABLAUF: AblaufStep[] = [
   { id: "melden", name: "01 Melden", subtitle: "Fotos hochladen oder anrufen", scene: "melden" },
   { id: "bewerten", name: "02 Bewerten", subtitle: "Schaden prüfen, Kosten klären", scene: "bewerten" },
-  { id: "karosserie", name: "03 Karosserie", subtitle: "Instandsetzen statt tauschen", scene: "karosserie" },
+  { id: "schadenmanagement", name: "03 Schadenmanagement", subtitle: "Unfall gehabt? Wir kümmern uns.", scene: "karosserie" },
   { id: "mechanik", name: "04 Mechanik", subtitle: "Technik & Fahrzeugsicherheit", scene: "mechanik" },
   { id: "lack", name: "05 Lack & Politur", subtitle: "Farbton exakt getroffen", scene: "lack" },
   { id: "felgen", name: "06 Felgen & CNC", subtitle: "Glanzdrehen wie ab Werk", scene: "felgen" },
   { id: "aufbereitung", name: "07 Aufbereitung", subtitle: "Innen & außen wie neu", scene: "aufbereitung" },
   { id: "uebergeben", name: "08 Übergeben", subtitle: "Fertig, sauber, pünktlich", scene: "uebergeben" },
 ];
-import { RenderFeatures } from "@/components/home/render-features";
 import { BusinessList } from "@/components/home/business-list";
 import { LocationCard } from "@/components/home/location-card";
 // import { Manifesto } from "@/components/home/manifesto"; // Statement-Sektion ausgeblendet
 import { CtaBand, FaqSection } from "@/components/site/blocks";
+import { StickyCta } from "@/components/site/sticky-cta";
+import { DamageProcess, type DamageStep } from "@/components/home/damage-process";
 import { getFaqs, getLocations, getPageSeo, getServices } from "@/lib/data";
 import { getSettings, telLink, whatsappLink } from "@/lib/settings";
 import { buildMetadata } from "@/lib/seo";
 import { BUSINESS_SEGMENTS } from "@/content/site";
+
+const UNS = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=80`;
+/** Schadensprozess (Startseite) – Fotos: Unsplash-Lizenz, Symbole: Microsoft Fluent Emoji 3D (MIT). */
+const DAMAGE_STEPS: DamageStep[] = [
+  { title: "Schadenmeldung", short: "Meldung", text: "Online melden – ohne Kundenkonto, gern mit Fotos vom Schaden.", image: UNS("1762049297259-f9fdd460ec99"), alt: "Beschädigtes Fahrzeug nach einem Unfall", icon: "/images/icons3d/phone.webp" },
+  { title: "Schadenaufnahme und Dokumentation", short: "Aufnahme", text: "Wir nehmen den Schaden auf und dokumentieren ihn mit Fotos.", image: UNS("1597328290883-50c5787b7c7e"), alt: "Unfallfahrzeug mit beschädigter Front", icon: "/images/icons3d/camera.webp" },
+  { title: "Bewertung", short: "Bewertung", text: "Kalkulation und transparente Einschätzung der Reparatur.", image: UNS("1450101499163-c8848c66ca85"), alt: "Unterlagen werden geprüft und unterschrieben", icon: "/images/icons3d/clipboard.webp" },
+  { title: "Abstimmung", short: "Abstimmung", text: "Wir besprechen die nächsten Schritte und den Termin mit Ihnen.", image: UNS("1771340012319-0b4fca008b54"), alt: "Mechaniker im Gespräch in der Werkstatt", icon: "/images/icons3d/handshake.webp" },
+  { title: "Reparatur", short: "Reparatur", text: "Fachgerechte Instandsetzung in unserer Werkstatt.", image: UNS("1632605185825-fd583793fa73"), alt: "Karosseriearbeiten an einem Fahrzeug", icon: "/images/icons3d/wrench.webp" },
+  { title: "Qualitätskontrolle", short: "Kontrolle", text: "Wir prüfen die ausgeführten Arbeiten vor der Übergabe.", image: UNS("1780558852670-3f49298ecc1f"), alt: "Lackoberfläche wird geprüft und poliert", icon: "/images/icons3d/check.webp" },
+  { title: "Fahrzeugübergabe", short: "Übergabe", text: "Sie erhalten Ihr Fahrzeug zurück – bereit für die Straße.", image: UNS("1761014586544-53fe5e1f1e25"), alt: "Übergabe eines Fahrzeugschlüssels", icon: "/images/icons3d/key.webp" },
+];
 
 export const revalidate = 3600;
 
@@ -95,12 +108,12 @@ export default async function HomePage() {
       </section>
 
       {/* ── LAUFBAND (Leistungen) ── */}
-      <div className="border-y border-white/[0.08] py-5 sm:py-6">
+      <div className="py-5 sm:py-6">
         <Marquee duration={38} reverse>
           {services.map((x) => (
-            <span key={x.slug} className="flex items-center gap-10 pr-10 font-wide text-sm font-semibold tracking-[0.2em] whitespace-nowrap text-white/55 uppercase">
+            <span key={x.slug} className="flex items-center gap-10 pr-10 font-wide text-sm font-semibold tracking-[0.2em] whitespace-nowrap text-white/60 uppercase">
               {x.shortTitle}
-              <span className="size-1.5 rotate-45 bg-silver/60" />
+              <span className="size-1.5 rotate-45 bg-signal" />
             </span>
           ))}
         </Marquee>
@@ -173,7 +186,7 @@ export default async function HomePage() {
                   className="group relative grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-4 border-b border-white/10 py-7 transition-colors sm:grid-cols-[5rem_minmax(0,1fr)_minmax(0,1fr)_auto] sm:py-9"
                 >
                   <span aria-hidden className="absolute inset-0 origin-left scale-x-0 bg-white/[0.035] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100" />
-                  <span className="relative text-sm font-semibold tracking-[0.2em] text-mute">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="relative text-sm font-semibold tracking-[0.2em] text-mute transition-colors duration-500 group-hover:text-signal">{String(i + 1).padStart(2, "0")}</span>
                   <span className="relative font-wide text-lg font-semibold uppercase [overflow-wrap:break-word] transition-transform duration-500 group-hover:translate-x-2 sm:text-3xl">{x.title}</span>
                   <span className="relative hidden text-white/55 sm:block">{x.tagline}</span>
                   <ArrowUpRight className="relative size-6 text-white/50 transition-all duration-500 group-hover:rotate-45 group-hover:text-paper" aria-hidden />
@@ -193,38 +206,11 @@ export default async function HomePage() {
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink to-transparent" />
       </section>
 
+      {/* ── SCHADENSPROZESS: sieben Stationen als horizontale Scroll-Strecke ─── */}
+      <DamageProcess steps={DAMAGE_STEPS} />
+
       {/* ── CNC-TECHNOLOGIE ──────────────────────────────────── */}
-      <section data-theme="dark" className="relative isolate overflow-hidden bg-ink" aria-labelledby="cnc-title">
-        {/* Hintergrund: dieselbe Felge als ziehbarer Vorher-Nachher-Regler (links beschädigt, rechts CNC-glanzgedreht) */}
-        <div className="relative aspect-[5/4] w-full sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:-right-[5%] lg:w-[62%] lg:aspect-auto">
-          <BeforeAfter fill before="/images/cnc-felge-vorher-v4.webp" after="/images/cnc-felge-nachher-v4.webp" title="Felgenaufbereitung mit CNC" />
-          <div aria-hidden className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-ink via-transparent via-25% to-transparent lg:bg-gradient-to-r lg:from-ink lg:via-transparent lg:via-30%" />
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-20 h-24 bg-gradient-to-b from-ink to-transparent" />
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-32 bg-gradient-to-t from-ink to-transparent lg:block" />
-        </div>
-        <Container className="pointer-events-none relative z-30 pt-6 pb-24 sm:pb-32 lg:flex lg:min-h-[44rem] lg:items-center lg:py-20">
-          <div className="pointer-events-auto max-w-xl">
-            <h2 id="cnc-title" className="reveal font-wide display-lg font-semibold uppercase">
-              Felgeninstandsetzung <span className="text-chrome">mit CNC-Technik</span>
-            </h2>
-            <p className="reveal mt-8 text-lg leading-relaxed text-white/75">
-              Wir prüfen den Zustand Ihrer Felgen und klären, welche Aufbereitung für die jeweilige Oberfläche infrage kommt.
-            </p>
-            <RenderFeatures
-              className="mt-10"
-              items={[
-                { icon: ScanLine, label: "Digitale Konturerfassung" },
-                { icon: Cpu, label: "CNC-gesteuertes Abdrehen" },
-                { icon: Gauge, label: "Diamond Cut wie ab Werk" },
-                { icon: ShieldCheck, label: "Klarlack-Schutzschicht" },
-              ]}
-            />
-            <div className="reveal mt-10">
-              <Btn href="/leistungen/felgeninstandsetzung-cnc">{cnc?.title ?? "Felgeninstandsetzung & CNC"}</Btn>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <BeforeAfterShowcase slug="felgeninstandsetzung-cnc" action={<Btn href="/leistungen/felgeninstandsetzung-cnc">{cnc?.title ?? "Felgeninstandsetzung & CNC"}</Btn>} />
 
       {/* ── ABLAUF ───────────────────────────────────────────── */}
       <section className="py-24 sm:py-32" aria-labelledby="ablauf-title">
@@ -240,22 +226,17 @@ export default async function HomePage() {
       <section className="brushed relative overflow-hidden py-24 sm:py-32" aria-labelledby="business-title">
         <Container className="grid gap-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
-            <h2 id="privat-title" className="reveal font-wide display-md font-semibold uppercase">
-              Für Privatkunden
-            </h2>
-            <p className="reveal mt-6 max-w-md text-lg leading-relaxed text-ink/70">Ob Reparatur oder Werterhaltung: Fragen Sie die passende Leistung für Ihr Fahrzeug an.</p>
-            <div className="reveal mt-8">
-              <Btn href="/schaden-melden?anliegen=angebot" variant="dark" data-cta="home-privat-angebot">
-                Angebot anfragen
-              </Btn>
-            </div>
-            <h2 id="business-title" className="reveal mt-16 font-wide display-md font-semibold uppercase">
-              Für Geschäftskunden
+            {/* Soft-Hyphen: bricht bei Bedarf als „Geschäfts-/kunden“ statt mitten im Wort */}
+            <h2 id="business-title" className="reveal font-wide display-md font-semibold uppercase" style={{ hyphens: "manual", WebkitHyphens: "manual" }}>
+              Für Privatkunden und Geschäfts&shy;kunden
             </h2>
             <p className="reveal mt-6 max-w-md text-lg leading-relaxed text-ink/70">
-              Wir unterstützen Autohäuser, Flotten und weitere Geschäftskunden bei Fahrzeugaufbereitung, Reparatur und Logistik. Gemeinsam stimmen wir Umfang und Ablauf auf Ihren Bedarf ab.
+              Wir unterstützen Autohäuser, Flotten und weitere Geschäftskunden bei der Fahrzeugaufbereitung, Reparatur, Werterhaltung und Logistik. Gemeinsam stimmen wir den Leistungsumfang und Ablauf individuell auf Ihren Bedarf ab. Fragen Sie jetzt die passende Leistung für Ihre Fahrzeuge an.
             </p>
-            <div className="reveal mt-8">
+            <div className="reveal mt-8 flex flex-wrap gap-3">
+              <Btn href="/schaden-melden?anliegen=angebot" variant="dark" data-cta="home-kunden-angebot">
+                Angebot anfragen
+              </Btn>
               <Btn href="/business" variant="dark">
                 Geschäftskunden
               </Btn>
@@ -289,6 +270,13 @@ export default async function HomePage() {
 
       <FaqSection items={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
 
+      <StickyCta
+        items={[
+          { label: "Schaden melden", href: "/schaden-melden", cta: "home-sticky-schaden" },
+          { label: "Angebot anfragen", href: "/schaden-melden?anliegen=angebot", cta: "home-sticky-angebot" },
+          ...(s.phone ? [{ label: "Anrufen", href: telLink(s.phone), cta: "home-sticky-anrufen" }] : []),
+        ]}
+      />
       <CtaBand whatsapp={wa} />
     </>
   );

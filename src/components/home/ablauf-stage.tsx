@@ -85,32 +85,35 @@ async function createStage(host: HTMLDivElement, cv: HTMLCanvasElement, reduced:
   const wipe = { z: { value: rear - 1 }, amt: { value: 0 }, col: { value: new THREE.Color(0xb3121e) } };
   const wash = { foam: { value: 0 }, y: { value: 9 }, rinse: { value: 99 }, wet: { value: 0 }, col: { value: new THREE.Color(0xf4f7fb) } };
   // 01–03 Schaden: echte Delle (Geometrie + Normalen), Kratzer, Lackabplatzer; 03 Schleiffläche
-  const dent = { amt: { value: 0 }, c: { value: new THREE.Vector3(halfW, 0.6, 0.55) }, r: { value: 0.36 }, sand: { value: 0 } };
+  const dent = { amt: { value: 0 }, c: { value: new THREE.Vector3(halfW, 0.6, 0.55) }, r: { value: 0.36 }, depth: { value: 1 }, sand: { value: 0 } };
   paint.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, {
       uWipeZ: wipe.z, uWipeAmt: wipe.amt, uNew: wipe.col, uFoam: wash.foam, uFoamY: wash.y, uRinseZ: wash.rinse, uWet: wash.wet, uFoamCol: wash.col,
-      uDent: dent.amt, uDentC: dent.c, uDentR: dent.r, uSand: dent.sand,
+      uDent: dent.amt, uDentC: dent.c, uDentR: dent.r, uDepth: dent.depth, uSand: dent.sand,
     });
     sh.vertexShader =
-      "uniform float uDent, uDentR;\nuniform vec3 uDentC;\nvarying vec3 vWp;\n" +
+      "uniform float uDent, uDentR, uDepth;\nuniform vec3 uDentC;\nvarying vec3 vWp;\nfloat dentShape(vec2 d, float R) {\n  float a = atan(d.y, d.x);\n  return length(d / R * vec2(0.78, 1.25)) * (1.0 + 0.17 * sin(a * 3.0 + 1.3) + 0.07 * sin(a * 5.0 - 0.4));\n}\n" +
       sh.vertexShader
         .replace(
           "#include <begin_vertex>",
           `#include <begin_vertex>
 {
   vec3 wp0 = (modelMatrix * vec4(transformed, 1.0)).xyz;
-  vec2 q = vec2(wp0.z - uDentC.z, wp0.y - uDentC.y) / uDentR;
-  float r = length(q);
+  vec2 dd = vec2(wp0.z - uDentC.z, wp0.y - uDentC.y);
+  vec2 q = dd / uDentR;
+  float r = dentShape(dd, uDentR);
   if (uDent > 0.001 && r < 1.0 && wp0.x > uDentC.x - 0.3) {
     float bowl = (1.0 - r * r) * (1.0 - r * r);
     float cr = sin(q.x * 13.0 + sin(q.y * 9.0) * 1.5) * sin(q.y * 11.0 - q.x * 4.0);
-    transformed += inverse(mat3(modelMatrix)) * vec3(-uDent * bowl * (0.075 + cr * 0.006), 0.0, 0.0);
+    // waagerechte Knickfalte wie bei einem Seitenaufprall
+    float fold = exp(-pow((dd.y + dd.x * 0.12) / 0.05, 2.0)) * (1.0 - smoothstep(0.55, 1.0, r));
+    transformed += inverse(mat3(modelMatrix)) * vec3(-uDent * uDepth * (bowl * (0.075 + cr * 0.008) + fold * 0.035), 0.0, 0.0);
   }
 }`,
         )
         .replace("#include <project_vertex>", "#include <project_vertex>\nvWp = (modelMatrix * vec4(transformed, 1.0)).xyz;");
     sh.fragmentShader =
-      "uniform float uWipeZ, uWipeAmt, uFoam, uFoamY, uRinseZ, uWet, uDent, uDentR, uSand;\nuniform vec3 uNew, uFoamCol, uDentC;\nvarying vec3 vWp;\n" +
+      "uniform float uWipeZ, uWipeAmt, uFoam, uFoamY, uRinseZ, uWet, uDent, uDentR, uSand;\nuniform vec3 uNew, uFoamCol, uDentC;\nvarying vec3 vWp;\nfloat dentShape(vec2 d, float R) {\n  float a = atan(d.y, d.x);\n  return length(d / R * vec2(0.78, 1.25)) * (1.0 + 0.17 * sin(a * 3.0 + 1.3) + 0.07 * sin(a * 5.0 - 0.4));\n}\n" +
       sh.fragmentShader
         .replace(
           "#include <color_fragment>",
@@ -123,13 +126,14 @@ float bn = b1 * 0.6 + b2 * 0.4;
 float fm = uFoam * smoothstep(uFoamY - 0.04, uFoamY + 0.04, vWp.y + (bn - 0.5) * 0.14)
   * smoothstep(uRinseZ - 0.07, uRinseZ + 0.07, vWp.z + (bn - 0.5) * 0.18);
 vec2 dq = vec2(vWp.z - uDentC.z, vWp.y - uDentC.y);
-float r0 = length(dq) / uDentR;
+float r0 = dentShape(dq, uDentR);
 float onSide = step(uDentC.x - 0.3, vWp.x);
 float dm = uDent * (1.0 - smoothstep(0.8, 1.0, r0)) * onSide;
 float n1 = fract(sin(dot(floor(dq * 60.0), vec2(12.9898, 78.233))) * 43758.5453);
 float scr = smoothstep(0.96, 1.0, abs(sin(dq.x * 85.0 + dq.y * 22.0 + sin(dq.y * 40.0) * 1.3))) * step(0.6, n1) * (1.0 - smoothstep(0.25, 0.75, r0)) * 0.7;
 float chip = step(0.94, n1) * (1.0 - smoothstep(0.15, 0.55, r0));
-diffuseColor.rgb *= 1.0 - dm * 0.45 * (1.0 - r0) * (1.0 - r0);
+float fold0 = exp(-pow((dq.y + dq.x * 0.12) / 0.05, 2.0)) * (1.0 - smoothstep(0.55, 1.0, r0));
+diffuseColor.rgb *= 1.0 - dm * (0.3 * (1.0 - r0) * (1.0 - r0) + 0.25 * fold0);
 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.72, 0.73, 0.75), dm * scr);
 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.15, 0.16, 0.17), dm * chip);
 float sd = uSand * (1.0 - smoothstep(0.85, 1.05, r0)) * onSide;
@@ -146,7 +150,9 @@ diffuseColor.rgb = mix(diffuseColor.rgb, uFoamCol * mix(0.8, 1.0, bn), fm * 0.96
           `#include <normal_fragment_maps>
 if (dm > 0.001) {
   float rn = clamp(r0, 0.0, 1.0);
-  vec2 gb = -(dq / max(length(dq), 1e-4)) * 4.0 * rn * (1.0 - rn * rn) * 1.3;
+  vec2 gb = -(dq / max(length(dq), 1e-4)) * 4.0 * rn * (1.0 - rn * rn) * 0.9;
+  float fy = (dq.y + dq.x * 0.12) / 0.05;
+  gb.y += -2.0 * fy * exp(-fy * fy) * (1.0 - smoothstep(0.55, 1.0, rn)) * 0.7;
   vec2 q = dq / uDentR;
   vec2 gc = vec2(cos(q.x * 13.0 + sin(q.y * 9.0) * 1.5) * 13.0 * sin(q.y * 11.0 - q.x * 4.0), sin(q.x * 13.0 + sin(q.y * 9.0) * 1.5) * cos(q.y * 11.0 - q.x * 4.0) * 11.0) * 0.06;
   vec2 gt = (gb * 1.25 + gc * 0.22) * (1.0 - smoothstep(0.85, 1.0, r0));
@@ -176,6 +182,23 @@ if (dm > 0.001) {
     const isGlass = m.material === glass;
     m.castShadow = !isGlass;
     m.receiveShadow = !isGlass;
+  });
+
+  // Kühlergrill: das Modell hat mittig eine schwarze Abdeckplatte vor den Chromlamellen –
+  // als dunkler Streifen sichtbar. Diese Dreiecke entfernen, damit der Grill durchgehend wirkt.
+  meshes.forEach((m) => {
+    const mat = m.material as T.Material;
+    if (!/Body/.test(m.parent?.name ?? "") || mat.name !== "W222 - Glossy Black" || !m.geometry.index) return;
+    const g = m.geometry;
+    const P = g.attributes.position;
+    const inPlate = (i: number) => Math.abs(P.getX(i)) < 0.13 && P.getY(i) > 0.59 && P.getY(i) < 0.79 && P.getZ(i) > 2.5;
+    const src = g.index!;
+    const keep: number[] = [];
+    for (let i = 0; i < src.count; i += 3) {
+      const a = src.getX(i), b = src.getX(i + 1), c = src.getX(i + 2);
+      if (!(inPlate(a) && inPlate(b) && inPlate(c))) keep.push(a, b, c);
+    }
+    g.setIndex(keep);
   });
 
   const wheels = ["Ft.L", "Ft.R", "Bk.L", "Bk.R"].map((k) => model.getObjectByName(`W222Wheel${k.replace(".", "")}`)).filter(Boolean) as T.Object3D[];
@@ -350,17 +373,70 @@ if (dm > 0.001) {
   // 02 Scan: Kantenlinien der Karosserie leuchten in einem Band, das über das Auto läuft
   const scanA = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
   const scanB = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
-  // 03 Karosserie: nur die Tür vorne links
+  // 03 Schadenmanagement: Tür vorne links wird getauscht. Das Modell hat keine eigene Tür –
+  // der Türbereich wird per Clipping aus der Karosserie geschnitten und als Kopie bewegt.
+  const DOOR = { x: halfW - 0.24, y0: 0.22, y1: top - 0.08, z0: 0.02, z1: 1.26 };
   const boxPlanes = [
-    new THREE.Plane(new THREE.Vector3(1, 0, 0), -(halfW - 0.45)),
-    new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.22),
-    new THREE.Plane(new THREE.Vector3(0, -1, 0), 1.02),
-    new THREE.Plane(new THREE.Vector3(0, 0, 1), 0.25),
-    new THREE.Plane(new THREE.Vector3(0, 0, -1), 1.35),
+    new THREE.Plane(new THREE.Vector3(1, 0, 0), -DOOR.x),
+    new THREE.Plane(new THREE.Vector3(0, 1, 0), -DOOR.y0),
+    new THREE.Plane(new THREE.Vector3(0, -1, 0), DOOR.y1),
+    new THREE.Plane(new THREE.Vector3(0, 0, 1), -DOOR.z0),
+    new THREE.Plane(new THREE.Vector3(0, 0, -1), DOOR.z1),
   ];
+  // Umgekehrte Ebenen + clipIntersection schneiden genau den Kasten heraus; „aus“ = Ebene weit weg
+  const doorCut = boxPlanes.map((p) => p.clone().negate());
+  const setCut = (on: boolean) => (doorCut[0].constant = on ? DOOR.x : 1e5);
+  setCut(false);
+  // Kopie der Tür hängt an einem Scharnier an der Vorderkante; ihr Clipping-Kasten wandert mit
+  const doorPlanes = boxPlanes.map((p) => p.clone());
+  const hinge = new THREE.Vector3(halfW - 0.12, 0, DOOR.z1);
+  const doorPivot = new THREE.Group();
+  doorPivot.position.copy(hinge);
+  const door = new THREE.Group();
+  door.position.copy(hinge).negate();
+  doorPivot.add(door);
+  const doorMats: { m: T.Material; base: number; clear: boolean }[] = [];
+  const doorPaint = paint.clone();
+  doorPaint.onBeforeCompile = paint.onBeforeCompile;
+  doorPaint.customProgramCacheKey = () => "wirida-paint-door";
+  disposables.push(doorPaint);
+  const doorMat = (mat: T.Material) => {
+    const d = mat === paint ? doorPaint : mat.clone();
+    if (d !== doorPaint) disposables.push(d);
+    d.clippingPlanes = doorPlanes;
+    d.clipIntersection = false;
+    doorMats.push({ m: d, base: d.opacity, clear: d.transparent });
+    return d;
+  };
+  {
+    const inv0 = new THREE.Matrix4().copy(car.matrixWorld).invert();
+    const own = new Map<T.Material, T.Material>();
+    meshes.forEach((m) => {
+      if (!/Body/.test(m.parent?.name ?? "") && !/Body/.test(m.name)) return;
+      // Karosserie: eigene Materialkopien (Chrom usw. teilen sich sonst die Räder), Türbereich ausgeschnitten
+      const cutOf = (mat: T.Material) => {
+        let c = own.get(mat);
+        if (!c) {
+          c = mat === paint || mat === glass ? mat : mat.clone();
+          if (c !== mat) disposables.push(c);
+          c.clippingPlanes = doorCut;
+          c.clipIntersection = true;
+          own.set(mat, c);
+        }
+        return c;
+      };
+      const mats = Array.isArray(m.material) ? m.material : [m.material];
+      const copy = new THREE.Mesh(m.geometry, Array.isArray(m.material) ? mats.map(doorMat) : doorMat(mats[0]));
+      m.material = Array.isArray(m.material) ? mats.map(cutOf) : cutOf(mats[0]);
+      m.updateWorldMatrix(true, false);
+      copy.applyMatrix4(inv0.clone().multiply(m.matrixWorld));
+      door.add(copy);
+    });
+  }
+  doorPivot.visible = false;
+  fx.add(doorPivot);
   const wireScan = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, clippingPlanes: [scanA, scanB] });
-  const wireDoor = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, clippingPlanes: boxPlanes });
-  disposables.push(wireScan, wireDoor);
+  disposables.push(wireScan);
   const inv = new THREE.Matrix4().copy(car.matrixWorld).invert();
   meshes.forEach((m) => {
     if (!/Body/.test(m.parent?.name ?? "") && !/Body/.test(m.name)) return;
@@ -368,12 +444,10 @@ if (dm > 0.001) {
     disposables.push(geo);
     m.updateWorldMatrix(true, false);
     const mtx = inv.clone().multiply(m.matrixWorld);
-    for (const mat of [wireScan, wireDoor]) {
-      const e = new THREE.LineSegments(geo, mat);
-      e.applyMatrix4(mtx);
-      e.renderOrder = 2;
-      fx.add(e);
-    }
+    const e = new THREE.LineSegments(geo, wireScan);
+    e.applyMatrix4(mtx);
+    e.renderOrder = 2;
+    fx.add(e);
   });
   const scanBar = sprite(glowTex, 0xcfe3ff, 1);
   scanBar.scale.set(0.12, top * 1.4, 1);
@@ -545,47 +619,7 @@ if (dm > 0.001) {
   const nozzle = new THREE.Vector3();
   const aim = new THREE.Vector3();
   const shards = makeSpray(160, 0.04);
-  const dust = makeSpray(380, 0.028);
   let lastT = 0;
-
-  // 03 Exzenterschleifer: Teller, Gehäuse mit Akzentring, Griff, Absaugschlauch
-  const sBody = new THREE.MeshPhysicalMaterial({ color: 0x2a2d31, roughness: 0.32, metalness: 0.25, clearcoat: 0.7, transparent: true, opacity: 0 });
-  const sAccent = new THREE.MeshPhysicalMaterial({ color: 0xd6453a, roughness: 0.35, clearcoat: 0.5, transparent: true, opacity: 0 });
-  const sPad = new THREE.MeshStandardMaterial({ color: 0x121315, roughness: 0.9, transparent: true, opacity: 0 });
-  const sGeos = [
-    new THREE.CylinderGeometry(0.078, 0.078, 0.022, 48),
-    new THREE.CylinderGeometry(0.07, 0.078, 0.045, 48),
-    new THREE.CylinderGeometry(0.073, 0.073, 0.012, 48),
-    new THREE.SphereGeometry(0.066, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2),
-    new THREE.CapsuleGeometry(0.026, 0.13, 8, 20),
-    new THREE.TubeGeometry(
-      new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0.1, -0.19), new THREE.Vector3(0, 0.12, -0.34), new THREE.Vector3(0.04, 0.3, -0.55), new THREE.Vector3(0.08, 0.75, -0.7)]),
-      48,
-      0.019,
-      12,
-    ),
-  ];
-  disposables.push(sBody, sAccent, sPad, ...sGeos);
-  const sander = new THREE.Group();
-  const sanderInner = new THREE.Group();
-  const padMesh = new THREE.Mesh(sGeos[0], sPad);
-  padMesh.position.y = 0.011;
-  const sBase = new THREE.Mesh(sGeos[1], sBody);
-  sBase.position.y = 0.044;
-  const sRing = new THREE.Mesh(sGeos[2], sAccent);
-  sRing.position.y = 0.072;
-  const sDome = new THREE.Mesh(sGeos[3], sBody);
-  sDome.position.y = 0.078;
-  const sGrip = new THREE.Mesh(sGeos[4], sBody);
-  sGrip.position.set(0, 0.1, -0.1);
-  sGrip.rotation.x = Math.PI / 2;
-  const sHose = new THREE.Mesh(sGeos[5], sPad);
-  sanderInner.add(padMesh, sBase, sRing, sDome, sGrip, sHose);
-  sanderInner.traverse((o) => ((o as T.Mesh).castShadow = true));
-  sander.add(sanderInner);
-  sander.rotation.z = -Math.PI / 2;
-  sander.scale.setScalar(1.7);
-  fx.add(sander);
 
   // 08 Geschenk: Band längs und quer, an der echten Karosserie entlang (Raycast), Schleife, Schlüssel
   const ribbonMat = new THREE.MeshPhysicalMaterial({ color: 0xc8161d, roughness: 0.42, sheen: 1, sheenRoughness: 0.35, sheenColor: new THREE.Color(0xff8a8a), clearcoat: 0.25, side: THREE.DoubleSide });
@@ -777,10 +811,8 @@ if (dm > 0.001) {
     brushes.push({ o: h, axis: "x" });
   }
 
-  // Echte Werkzeug-Modelle nachladen (Schleifer, Schleife, Schlüssel); bis dahin die einfachen Formen
+  // Echte Werkzeug-Modelle nachladen (Schleife, Schlüssel); bis dahin die einfachen Formen
   let gone = false;
-  const sMetal = new THREE.MeshPhysicalMaterial({ color: 0xc9ccd1, metalness: 1, roughness: 0.22, transparent: true, opacity: 0 });
-  disposables.push(sMetal);
   const toolLoader = new GLTFLoader();
   const loadTool = (url: string) =>
     toolLoader
@@ -798,24 +830,8 @@ if (dm > 0.001) {
     const s = b.getSize(new THREE.Vector3());
     root.scale.multiplyScalar(size / Math.max(s.x, s.y, s.z));
   };
-  void Promise.all([loadTool("/models/tools/sander.glb"), loadTool("/models/tools/bow.glb"), loadTool("/models/tools/key.glb")]).then(([sm, bm, km]) => {
+  void Promise.all([loadTool("/models/tools/bow.glb"), loadTool("/models/tools/key.glb")]).then(([bm, km]) => {
     if (gone) return;
-    if (sm) {
-      // Teller unten (y = 0), Mitte im Ursprung; Lack/Gummi/Metall eigene Materialien (für Ein-/Ausblenden)
-      ownMats(sm);
-      sm.traverse((o) => {
-        const m = o as T.Mesh;
-        if (!m.isMesh) return;
-        const n = (Array.isArray(m.material) ? m.material[0] : m.material).name;
-        m.material = /Rubber|Barrel/.test(n) ? sPad : /Sand_Paper/.test(n) ? sPad : /Yellow/.test(n) ? sAccent : /Chrome|Metal|Overlay/.test(n) ? sMetal : sBody;
-        m.castShadow = true;
-      });
-      const b = new THREE.Box3().setFromObject(sm);
-      sm.scale.setScalar(0.24 / (b.max.x - b.min.x));
-      sm.position.y = -b.min.y * sm.scale.y;
-      sanderInner.clear();
-      sanderInner.add(sm);
-    }
     if (bm) {
       // aufrechte Schleife auf dem Dach, Bänder unterhalb der Dachlinie abgeschnitten
       ownMats(bm);
@@ -861,11 +877,14 @@ if (dm > 0.001) {
     paint.envMapIntensity = light ? 0.28 : 0.9;
     paint.clearcoat = light ? 0.6 : 1;
     wireScan.color.set(light ? 0x1d2a3a : 0xdfeaff);
-    wireDoor.color.set(light ? 0x1d2a3a : 0xffffff);
+    doorPaint.color.copy(paint.color);
+    doorPaint.metalness = paint.metalness;
+    doorPaint.roughness = paint.roughness;
+    doorPaint.envMapIntensity = paint.envMapIntensity;
+    doorPaint.clearcoat = paint.clearcoat;
     floorMat.opacity = light ? 0.22 : 0.5;
     aoBase = light ? 0.45 : 0.9;
     shards.mat.color.set(light ? 0x8d939a : 0xd5d9de);
-    dust.mat.color.set(light ? 0x8a857d : 0xcfc9bf);
     wash.col.value.set(light ? 0xf6f8fb : 0xd3dde9);
     water.mat.color.set(light ? 0x6d9fd6 : 0xcfe6ff);
     water.mat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
@@ -961,18 +980,22 @@ if (dm > 0.001) {
     const t = reduced ? 6 : stepT;
 
     // 01 Aufprall: Delle, Splitter, Warnblinker vorn, Warndreieck
+    // 03: seitlicher Treffer in die Tür
+    if (active === "karosserie" && landed && !reduced && lastT < 0.3 && t >= 0.3) {
+      shards.emit(nozzle.set(surfX + 0.03, dent.c.value.y, dent.c.value.z), aim.set(1, 0.3, -0.2).normalize(), 2, 2.1, 60 / Math.max(dt, 1e-3), dt, 1);
+      shake = 1;
+    }
     if (active === "melden" && landed && !reduced && lastT < 0.35 && t >= 0.35) {
       shards.emit(nozzle.set(surfX + 0.03, dent.c.value.y, dent.c.value.z), aim.set(1, 0.45, 0.25).normalize(), 2.2, 2.3, 80 / Math.max(dt, 1e-3), dt, 1.1);
       shake = 1;
     }
     shards.update(dt, 9, 0.4);
-    shards.mat.opacity = amt.melden;
+    shards.mat.opacity = Math.max(amt.melden, amt.karosserie);
     let dentTarget = 0;
     if (active === "melden") dentTarget = landed ? span(t, 0.33, 0.38) : 0;
     else if (active === "bewerten") dentTarget = 1;
-    else if (active === "karosserie") dentTarget = 1 - span(t, 1.0, 3.6);
+    else if (active === "karosserie") dentTarget = landed && t < 2.45 ? span(t, 0.28, 0.34) : 0;
     dent.amt.value += (dentTarget - dent.amt.value) * (reduced ? 1 : Math.min(1, dt * 12));
-    dent.sand.value = active === "karosserie" ? amt.karosserie * span(t, 1.0, 2.0) : dent.sand.value * Math.max(0, 1 - dt * 3);
     const ph = (t - 0.6) % 0.8;
     const blink = reduced ? 1 : t > 0.6 ? span(ph, 0, 0.05) * (1 - span(ph, 0.38, 0.46)) : 0;
     hazards.forEach((s, i) => (s.material.opacity = amt.melden * blink * hzGain[i % 3]));
@@ -1004,22 +1027,40 @@ if (dm > 0.001) {
     hotRing.material.opacity = hotA * (1 - pulse);
     hotRing.scale.setScalar(0.3 + pulse * 0.6);
 
-    // 03 Karosserie: Schleifer fährt an, kreist über der Delle, Staub; Delle verschwindet
-    wireDoor.opacity = amt.karosserie * 0.3;
-    const sOn = active === "karosserie" ? span(t, 0.2, 0.7) * (1 - span(t, 3.9, 4.5)) : 0;
-    const sv = amt.karosserie * sOn;
-    sander.visible = sv > 0.01;
-    sBody.opacity = sAccent.opacity = sPad.opacity = sMetal.opacity = sv;
-    if (sander.visible) {
-      const ang = t * 6;
-      const jit = reduced ? 0 : (Math.random() - 0.5) * 0.004;
-      sander.position.set(surfX + 0.004 + (1 - sOn) * 0.7, dent.c.value.y + Math.sin(ang) * 0.06 + jit, dent.c.value.z + Math.cos(ang) * 0.08 + jit);
-      padMesh.rotation.y += dt * 40;
-      if (!reduced && sOn > 0.9 && t > 0.8 && t < 3.9)
-        dust.emit(nozzle.set(sander.position.x + 0.03, sander.position.y - 0.1, sander.position.z), aim.set(0.7, 0.15, Math.random() - 0.5).normalize(), 0.6, 0.9, 150, dt, 0.9);
+    // 03 Schadenmanagement: Tür eingedrückt → schwenkt auf, wird ausgehängt; neue Tür wird eingehängt und fällt ins Schloss
+    const swap = active === "karosserie" && landed;
+    setCut(swap);
+    doorPivot.visible = swap;
+    dent.depth.value = active === "karosserie" ? 2.1 : 1;
+    dent.r.value = active === "karosserie" ? 0.44 : 0.36;
+    if (swap) {
+      const io = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const back = (x: number) => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2);
+      const OPEN = -1.05;
+      let ang = 0;
+      let lift = 0;
+      let alpha = 1;
+      if (t < 2.45) {
+        // alte Tür: aufschwenken, dann aus den Scharnieren heben und weg
+        ang = OPEN * io(span(t, 1.0, 1.75));
+        lift = io(span(t, 1.75, 2.35));
+        alpha = 1 - span(t, 2.15, 2.35);
+      } else {
+        // neue Tür: von oben einhängen, dann zuschwenken (leichtes Nachfedern)
+        lift = 1 - io(span(t, 2.5, 3.1));
+        ang = OPEN * (1 - back(span(t, 3.15, 3.8)));
+        alpha = span(t, 2.5, 2.7);
+      }
+      doorPivot.rotation.y = ang;
+      doorPivot.position.set(hinge.x + lift * 0.55, hinge.y + lift * 0.45, hinge.z + lift * 0.25);
+      doorPivot.updateMatrixWorld(true);
+      boxPlanes.forEach((p, i) => doorPlanes[i].copy(p).applyMatrix4(door.matrixWorld));
+      for (const d of doorMats) {
+        d.m.opacity = d.base * alpha;
+        d.m.transparent = d.clear || alpha < 0.999;
+      }
+      if (!reduced && lastT < 3.62 && t >= 3.62) shake = 0.45;
     }
-    dust.update(dt, 0.5, 1.4);
-    dust.mat.opacity = amt.karosserie * 0.45;
 
     // 04 Hebebühne
     const liftTarget = active === "mechanik" && landed ? span(t, 0.6, 2.4) * 0.55 : 0;
@@ -1291,7 +1332,7 @@ export function AblaufStage({ items, label = "Ablauf", className }: { items: Abl
               )}
               {/* Fortschritt der automatischen Vorführung */}
               {on && auto && state === "ready" && !reduce && (
-                <span key={`p-${index}`} aria-hidden className="abl-progress absolute inset-x-4 bottom-1.5 h-px origin-left bg-[rgb(var(--fg)/0.45)]" style={{ animationDuration: `${durOf(it.scene)}ms` }} />
+                <span key={`p-${index}`} aria-hidden className="abl-progress absolute inset-x-4 bottom-1.5 h-px origin-left bg-signal" style={{ animationDuration: `${durOf(it.scene)}ms` }} />
               )}
               <span className="relative flex min-w-0 flex-col">
                 <span
