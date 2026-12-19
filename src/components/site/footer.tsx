@@ -21,7 +21,7 @@ export function Footer({ services, locations, settings }: { services: { slug: st
     <footer className="relative overflow-hidden border-t border-white/[0.08] pt-20 pb-10">
       {/* Chrom-Lichtkante oben (aus 21st.dev „Rounded Top Footer“) */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(40%_160px_at_50%_0%,rgb(233_234_236/0.09),transparent)]" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-[15%] top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+      <div aria-hidden className="ft-line pointer-events-none absolute inset-x-[15%] top-0 h-px" />
       <Container>
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4 lg:flex lg:flex-col lg:items-center lg:justify-between">
@@ -139,7 +139,7 @@ export function Footer({ services, locations, settings }: { services: { slug: st
             <rect className="om-edge" x="16" y="5" width="3" height="230" />
           </svg>
         </div>
-        <div aria-hidden className="mt-12 h-px bg-[image:var(--chrome-line)]" />
+        <div aria-hidden className="ft-line mt-12 h-px" />
         <div className="mt-8 flex flex-col gap-5 text-sm text-white/60 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} {BRAND.legalName}. Alle Rechte vorbehalten.</p>
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">

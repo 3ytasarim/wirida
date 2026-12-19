@@ -68,28 +68,52 @@ export const SHOWCASE: Record<string, Showcase> = {
   },
 };
 
+const PAIRS = new Set(["karosserie-lack", "smart-repair", "fahrzeugaesthetik-werterhaltung", "schadenmanagement"]);
+
 export function BeforeAfterShowcase({ slug, action }: { slug: string; action?: ReactNode }) {
   const c = SHOWCASE[slug];
   if (!c) return null;
   const id = `ba-${slug}-title`;
+  // Felgen-Seite und Startseite: Felge; übrige Leistungen: eigenes Vorher-Nachher-Paar
+  const pair = PAIRS.has(slug)
+    ? { before: `/images/vorher-nachher/${slug}-vorher.webp`, after: `/images/vorher-nachher/${slug}-nachher.webp` }
+    : { before: "/images/cnc-felge-vorher-v4.webp", after: "/images/cnc-felge-nachher-v4.webp" };
+  const title = `${c.lead.replace(/\u00ad/g, "")} ${c.accent}`;
+  const head = (
+    <div className="pointer-events-auto max-w-xl">
+      <h2 id={id} className="reveal font-wide display-lg font-semibold uppercase" style={{ hyphens: "manual", WebkitHyphens: "manual" }}>
+        {c.lead} <span className="text-chrome">{c.accent}</span>
+      </h2>
+      <p className="reveal mt-8 text-lg leading-relaxed text-white/75">{c.text}</p>
+      <RenderFeatures className="mt-10" items={c.features} />
+      {action && <div className="reveal mt-10">{action}</div>}
+    </div>
+  );
+
+  // Fotos (Karosserie, Smart Repair …): gerahmte Vergleichskarte rechts neben dem Text, nichts läuft über
+  if (PAIRS.has(slug))
+    return (
+      <section data-theme="dark" className="relative isolate overflow-hidden bg-ink py-20 sm:py-28" aria-labelledby={id}>
+        <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">{head}</div>
+          <div className="reveal lg:col-span-6">
+            <BeforeAfter className="ba-frame" before={pair.before} after={pair.after} title={title} />
+          </div>
+        </Container>
+      </section>
+    );
+
   return (
     <section data-theme="dark" className="relative isolate overflow-hidden bg-ink" aria-labelledby={id}>
-      {/* Hintergrund: dieselbe Felge als ziehbarer Vorher-Nachher-Regler (links beschädigt, rechts aufbereitet) */}
+      {/* Hintergrund: Felge als ziehbarer Vorher-Nachher-Regler (links beschädigt, rechts aufbereitet) */}
       <div className="relative aspect-[5/4] w-full sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:-right-[5%] lg:w-[62%] lg:aspect-auto">
-        <BeforeAfter fill before="/images/cnc-felge-vorher-v4.webp" after="/images/cnc-felge-nachher-v4.webp" title={`${c.lead.replace(/\u00ad/g, "")} ${c.accent}`} />
+        <BeforeAfter fill before={pair.before} after={pair.after} title={title} />
         <div aria-hidden className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-ink via-transparent via-25% to-transparent lg:bg-gradient-to-r lg:from-ink lg:via-transparent lg:via-30%" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-20 h-24 bg-gradient-to-b from-ink to-transparent" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-32 bg-gradient-to-t from-ink to-transparent lg:block" />
       </div>
       <Container className="pointer-events-none relative z-30 pt-6 pb-24 sm:pb-32 lg:flex lg:min-h-[44rem] lg:items-center lg:py-20">
-        <div className="pointer-events-auto max-w-xl">
-          <h2 id={id} className="reveal font-wide display-lg font-semibold uppercase" style={{ hyphens: "manual", WebkitHyphens: "manual" }}>
-            {c.lead} <span className="text-chrome">{c.accent}</span>
-          </h2>
-          <p className="reveal mt-8 text-lg leading-relaxed text-white/75">{c.text}</p>
-          <RenderFeatures className="mt-10" items={c.features} />
-          {action && <div className="reveal mt-10">{action}</div>}
-        </div>
+        {head}
       </Container>
     </section>
   );

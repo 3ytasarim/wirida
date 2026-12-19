@@ -6,6 +6,7 @@ import { Footer } from "@/components/site/footer";
 import { WhatsAppButton } from "@/components/site/whatsapp";
 import { ConsentAndAnalytics } from "@/components/site/consent";
 import { RevealObserver } from "@/components/ui/reveal";
+import { TealDots } from "@/components/ui/teal-dots";
 import { JsonLd } from "@/components/ui/primitives";
 import { themeInitScript } from "@/components/site/theme-toggle";
 import { getLocations, getServices } from "@/lib/data";
@@ -55,6 +56,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <WhatsAppButton href={whatsappLink(settings)} />
         <ConsentAndAnalytics gtmId={settings.gtmId} clarityId={settings.clarityId} />
         <RevealObserver />
+        <TealDots />
         <JsonLd data={organizationLd(settings, locations)} />
       </body>
     </html>

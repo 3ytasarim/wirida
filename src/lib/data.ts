@@ -1,4 +1,5 @@
 import "server-only";
+import { logDbError } from "./db-log";
 import { withStockImage } from "@/content/stock";
 import { cache } from "react";
 import { prisma } from "@/lib/db";
@@ -32,7 +33,7 @@ async function safe<T>(fn: () => Promise<T>, fallback: T, label: string): Promis
   try {
     return await fn();
   } catch (err) {
-    console.error(`[data] ${label} fehlgeschlagen`, err);
+    logDbError(`[data] ${label} fehlgeschlagen`, err);
     return fallback;
   }
 }

@@ -1,5 +1,5 @@
 import { Btn, Container, JsonLd, SectionTitle } from "@/components/ui/primitives";
-import { CtaBand, FaqSection, PageHero } from "@/components/site/blocks";
+import { CtaBand, FaqSection, PageHero, CtaMark } from "@/components/site/blocks";
 import { VehicleSim } from "@/components/site/vehicle-sim";
 import { getFaqs, getPageSeo } from "@/lib/data";
 import { getSettings, whatsappLink } from "@/lib/settings";
@@ -68,15 +68,16 @@ export default async function BusinessPage() {
 
       <section className="brushed relative overflow-hidden py-24 sm:py-32" aria-labelledby="b2b-vorteile">
         <Container>
+          <CtaMark className="reveal mx-auto mb-8 block h-auto w-[min(70%,16rem)] overflow-visible select-none sm:mb-10" />
           <h2 id="b2b-vorteile" className="reveal mx-auto max-w-4xl text-center font-wide display-lg font-semibold uppercase">
             Weniger Standzeit. Mehr Planbarkeit.
           </h2>
           <BenefitSteps
             items={[
-              { title: "Ein Ansprechpartner", text: "Feste Kontaktperson für alle Vorgänge – keine Warteschleifen.", icon: "/images/icons3d/phone.webp" },
-              { title: "Transparente Dokumentation", text: "Fotos, Kalkulation und Status für jeden Schadenfall nachvollziehbar.", icon: "/images/icons3d/clipboard.webp" },
-              { title: "Alles aus einer Hand", text: "Karosserie, Mechanik, Smart Repair, Felgen, Aufbereitung und Mobilität.", icon: "/images/icons3d/wrench.webp" },
-              { title: "Hol- und Bringservice", text: "Wir holen Fahrzeuge ab und liefern sie repariert zurück.", icon: "/images/icons3d/car.webp" },
+              { title: "Ein Ansprechpartner", text: "Feste Kontaktperson für alle Vorgänge – keine Warteschleifen.", icon: "phone" },
+              { title: "Transparente Dokumentation", text: "Fotos, Kalkulation und Status für jeden Schadenfall nachvollziehbar.", icon: "clipboard" },
+              { title: "Alles aus einer Hand", text: "Karosserie, Mechanik, Smart Repair, Felgen, Aufbereitung und Mobilität.", icon: "wrench" },
+              { title: "Hol- und Bringservice", text: "Wir holen Fahrzeuge ab und liefern sie repariert zurück.", icon: "car" },
             ]}
           />
         </Container>

@@ -14,6 +14,7 @@ import { renderMarkdown } from "@/lib/markdown";
 import { breadcrumbLd, serviceLd } from "@/lib/json-ld";
 import { ScopeDeck } from "@/components/site/scope-deck";
 import { BeforeAfterShowcase } from "@/components/site/before-after-showcase";
+import { WorkshopTools } from "@/components/site/workshop-tools";
 import { ProcessRender } from "@/components/site/process-render";
 import { PackageTilt } from "@/components/site/package-tilt";
 
@@ -173,6 +174,25 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 { id: "exclusive", name: "EXCLUSIVE", level: 3 },
               ].map((p) => ({ ...p, href: `/schaden-melden?anliegen=angebot&leistung=${sv.slug}&paket=${p.name}` }))}
             />
+          </Container>
+        </section>
+      )}
+
+      {sv.slug === "mechanik-fahrzeugtechnik" && (
+        <section className="py-20 sm:py-28" aria-labelledby="werkstatttechnik">
+          <Container>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <Eyebrow>Werkstatttechnik</Eyebrow>
+                <h2 id="werkstatttechnik" className="reveal mt-5 font-wide display-md font-semibold uppercase">
+                  Echte Technik. Präzise eingestellt.
+                </h2>
+              </div>
+              <p className="reveal max-w-sm leading-relaxed text-white/60">
+                Hebebühnen, Diagnose- und Klimaservicegeräte, Kalibrierausrüstung – und Techniker, die damit arbeiten.
+              </p>
+            </div>
+            <WorkshopTools className="mt-10 sm:mt-14" />
           </Container>
         </section>
       )}

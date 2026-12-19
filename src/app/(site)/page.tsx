@@ -34,21 +34,21 @@ import { LocationCard } from "@/components/home/location-card";
 import { CtaBand, FaqSection } from "@/components/site/blocks";
 import { StickyCta } from "@/components/site/sticky-cta";
 import { DamageProcess, type DamageStep } from "@/components/home/damage-process";
+import { IntroBar } from "@/components/site/intro-bar";
 import { getFaqs, getLocations, getPageSeo, getServices } from "@/lib/data";
 import { getSettings, telLink, whatsappLink } from "@/lib/settings";
 import { buildMetadata } from "@/lib/seo";
 import { BUSINESS_SEGMENTS } from "@/content/site";
 
-const UNS = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=80`;
 /** Schadensprozess (Startseite) – Fotos: Unsplash-Lizenz, Symbole: Microsoft Fluent Emoji 3D (MIT). */
 const DAMAGE_STEPS: DamageStep[] = [
-  { title: "Schadenmeldung", short: "Meldung", text: "Online melden – ohne Kundenkonto, gern mit Fotos vom Schaden.", image: UNS("1762049297259-f9fdd460ec99"), alt: "Beschädigtes Fahrzeug nach einem Unfall", icon: "/images/icons3d/phone.webp" },
-  { title: "Schadenaufnahme und Dokumentation", short: "Aufnahme", text: "Wir nehmen den Schaden auf und dokumentieren ihn mit Fotos.", image: UNS("1597328290883-50c5787b7c7e"), alt: "Unfallfahrzeug mit beschädigter Front", icon: "/images/icons3d/camera.webp" },
-  { title: "Bewertung", short: "Bewertung", text: "Kalkulation und transparente Einschätzung der Reparatur.", image: UNS("1450101499163-c8848c66ca85"), alt: "Unterlagen werden geprüft und unterschrieben", icon: "/images/icons3d/clipboard.webp" },
-  { title: "Abstimmung", short: "Abstimmung", text: "Wir besprechen die nächsten Schritte und den Termin mit Ihnen.", image: UNS("1771340012319-0b4fca008b54"), alt: "Mechaniker im Gespräch in der Werkstatt", icon: "/images/icons3d/handshake.webp" },
-  { title: "Reparatur", short: "Reparatur", text: "Fachgerechte Instandsetzung in unserer Werkstatt.", image: UNS("1632605185825-fd583793fa73"), alt: "Karosseriearbeiten an einem Fahrzeug", icon: "/images/icons3d/wrench.webp" },
-  { title: "Qualitätskontrolle", short: "Kontrolle", text: "Wir prüfen die ausgeführten Arbeiten vor der Übergabe.", image: UNS("1780558852670-3f49298ecc1f"), alt: "Lackoberfläche wird geprüft und poliert", icon: "/images/icons3d/check.webp" },
-  { title: "Fahrzeugübergabe", short: "Übergabe", text: "Sie erhalten Ihr Fahrzeug zurück – bereit für die Straße.", image: UNS("1761014586544-53fe5e1f1e25"), alt: "Übergabe eines Fahrzeugschlüssels", icon: "/images/icons3d/key.webp" },
+  { title: "Schadenmeldung", short: "Meldung", text: "Online melden – ohne Kundenkonto, gern mit Fotos vom Schaden.", icon: "phone" },
+  { title: "Schadenaufnahme und Dokumentation", short: "Aufnahme", text: "Wir nehmen den Schaden auf und dokumentieren ihn mit Fotos.", icon: "camera" },
+  { title: "Bewertung", short: "Bewertung", text: "Kalkulation und transparente Einschätzung der Reparatur.", icon: "calc" },
+  { title: "Abstimmung", short: "Abstimmung", text: "Wir besprechen die nächsten Schritte und den Termin mit Ihnen.", icon: "handshake" },
+  { title: "Reparatur", short: "Reparatur", text: "Fachgerechte Instandsetzung in unserer Werkstatt.", icon: "wrench" },
+  { title: "Qualitätskontrolle", short: "Kontrolle", text: "Wir prüfen die ausgeführten Arbeiten vor der Übergabe.", icon: "check" },
+  { title: "Fahrzeugübergabe", short: "Übergabe", text: "Sie erhalten Ihr Fahrzeug zurück – bereit für die Straße.", icon: "key" },
 ];
 
 export const revalidate = 3600;
@@ -208,6 +208,7 @@ export default async function HomePage() {
 
       {/* ── SCHADENSPROZESS: sieben Stationen als horizontale Scroll-Strecke ─── */}
       <DamageProcess steps={DAMAGE_STEPS} />
+      <IntroBar />
 
       {/* ── CNC-TECHNOLOGIE ──────────────────────────────────── */}
       <BeforeAfterShowcase slug="felgeninstandsetzung-cnc" action={<Btn href="/leistungen/felgeninstandsetzung-cnc">{cnc?.title ?? "Felgeninstandsetzung & CNC"}</Btn>} />
@@ -224,26 +225,31 @@ export default async function HomePage() {
 
       {/* ── BUSINESS (helle, gebürstete Sektion) ─────────────── */}
       <section className="brushed relative overflow-hidden py-24 sm:py-32" aria-labelledby="business-title">
-        <Container className="grid gap-14 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-            {/* Soft-Hyphen: bricht bei Bedarf als „Geschäfts-/kunden“ statt mitten im Wort */}
+        <Container>
+          {/* Soft-Hyphen: bricht bei Bedarf als „Geschäfts-/kunden“ statt mitten im Wort */}
+          {/* Ab lg einzeilig und exakt so breit wie Text + Liste darunter (links/rechts bündig) */}
+          <div className="bz-fit">
             <h2 id="business-title" className="reveal font-wide display-md font-semibold uppercase" style={{ hyphens: "manual", WebkitHyphens: "manual" }}>
               Für Privatkunden und Geschäfts&shy;kunden
             </h2>
-            <p className="reveal mt-6 max-w-md text-lg leading-relaxed text-ink/70">
-              Wir unterstützen Autohäuser, Flotten und weitere Geschäftskunden bei der Fahrzeugaufbereitung, Reparatur, Werterhaltung und Logistik. Gemeinsam stimmen wir den Leistungsumfang und Ablauf individuell auf Ihren Bedarf ab. Fragen Sie jetzt die passende Leistung für Ihre Fahrzeuge an.
-            </p>
-            <div className="reveal mt-8 flex flex-wrap gap-3">
-              <Btn href="/schaden-melden?anliegen=angebot" variant="dark" data-cta="home-kunden-angebot">
-                Angebot anfragen
-              </Btn>
-              <Btn href="/business" variant="dark">
-                Geschäftskunden
-              </Btn>
-            </div>
           </div>
-          <div className="lg:col-span-7">
-            <BusinessList segments={BUSINESS_SEGMENTS.slice(0, 6)} />
+          <div className="mt-10 grid gap-12 sm:mt-14 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <p className="reveal max-w-md text-lg leading-relaxed text-ink/70">
+                Wir unterstützen Autohäuser, Flotten und weitere Geschäftskunden bei der Fahrzeugaufbereitung, Reparatur, Werterhaltung und Logistik. Gemeinsam stimmen wir den Leistungsumfang und Ablauf individuell auf Ihren Bedarf ab. Fragen Sie jetzt die passende Leistung für Ihre Fahrzeuge an.
+              </p>
+              <div className="reveal mt-8 flex flex-wrap gap-3">
+                <Btn href="/schaden-melden?anliegen=angebot" variant="dark" data-cta="home-kunden-angebot">
+                  Angebot anfragen
+                </Btn>
+                <Btn href="/business" variant="dark">
+                  Geschäftskunden
+                </Btn>
+              </div>
+            </div>
+            <div className="lg:col-span-7">
+              <BusinessList segments={BUSINESS_SEGMENTS.slice(0, 6)} />
+            </div>
           </div>
         </Container>
       </section>

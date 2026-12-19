@@ -27,7 +27,7 @@ export function Btn({ href, children, variant = "chrome", className, external, i
     <>
       {icon}
       <span>{children}</span>
-      {!icon && <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />}
+      {!icon && <ArrowUpRight className={cn("size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5", variant !== "chrome" && "text-signal")} aria-hidden />}
     </>
   );
   if (external)

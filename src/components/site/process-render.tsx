@@ -1,21 +1,21 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Calculator, Camera, Car, Handshake, KeyRound, Search, ShieldCheck, Smartphone, Wrench, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 
-/** 3D-Symbol passend zum Schritt-Titel (Titel kommen aus dem Panel-Text, daher per Stichwort).
- *  Quelle: Microsoft Fluent Emoji 3D (MIT-Lizenz), als WebP unter /images/icons3d. */
-const ICONS: [RegExp, string][] = [
-  [/meld/i, "phone"],
-  [/aufnahme|dokument/i, "camera"],
-  [/begutacht|prüf|diagnos/i, "magnifier"],
-  [/bewert|kalkul|angebot/i, "clipboard"],
-  [/abstimm|bespr|termin/i, "handshake"],
-  [/qualit|kontroll/i, "check"],
-  [/repar|instand|lackier/i, "wrench"],
-  [/übergab|übergeb|abhol/i, "key"],
+/** Linien-Symbol passend zum Schritt-Titel (Titel kommen aus dem Panel-Text, daher per Stichwort). */
+const ICONS: [RegExp, LucideIcon][] = [
+  [/meld/i, Smartphone],
+  [/aufnahme|dokument/i, Camera],
+  [/begutacht|prüf|diagnos/i, Search],
+  [/bewert|kalkul|angebot/i, Calculator],
+  [/abstimm|bespr|termin/i, Handshake],
+  [/qualit|kontroll/i, ShieldCheck],
+  [/repar|instand|lackier/i, Wrench],
+  [/übergab|übergeb|abhol/i, KeyRound],
 ];
-const iconFor = (t: string) => `/images/icons3d/${ICONS.find(([re]) => re.test(t))?.[1] ?? "car"}.webp`;
+const iconFor = (t: string): LucideIcon => ICONS.find(([re]) => re.test(t))?.[1] ?? Car;
 
 type Pt = { x: number; y: number };
 type Layout = { w: number; h: number; vertical: boolean; pts: Pt[]; chips: Pt[]; d: string; segs: string[]; start: Pt };
@@ -188,8 +188,8 @@ export function ProcessRender({ steps, className }: { steps: string[]; className
           </defs>
           <path className="pr-road-edge" d={L.d} pathLength={1} />
           <path ref={roadRef} className="pr-road" d={L.d} pathLength={1} />
-          <path className="pr-road-mid" d={L.d} />
           <path ref={trailRef} className="pr-trail" d={L.d} />
+          <path className="pr-road-mid" d={L.d} />
           {L.pts.map((p, i) => {
             const c = L.chips[i];
             const half = L.vertical ? 26 : 32; // halbe Kachelgröße
@@ -238,8 +238,10 @@ export function ProcessRender({ steps, className }: { steps: string[]; className
               style={{ "--i": i, ...(p ? { left: p.x, top: p.y } : {}) } as CSSProperties}
             >
               <span aria-hidden className="pr-chip">
-                {/* eslint-disable-next-line @next/next/no-img-element -- kleine statische WebP-Symbole */}
-                <img src={iconFor(s)} alt="" width={80} height={80} className="pr-icon" loading="lazy" decoding="async" />
+                {(() => {
+                  const Icon = iconFor(s);
+                  return <Icon className="pr-icon" strokeWidth={1.6} />;
+                })()}
               </span>
               <span className="pr-text">
                 <span aria-hidden className="pr-num">{String(i + 1).padStart(2, "0")}</span>

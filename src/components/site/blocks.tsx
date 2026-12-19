@@ -103,28 +103,7 @@ export function CtaBand({ whatsapp, title = "Schaden? Wir kümmern uns.", text =
           <span aria-hidden className="cta-blinds-fade pointer-events-none absolute inset-0 -z-10" />
           <span aria-hidden className="cta-sheen pointer-events-none absolute inset-0 -z-10" />
           {/* Bildmarke wie im Favicon, animiert wie das Footer-Wasserzeichen: Kontur, Lichtband, Chrom-Render */}
-          <svg aria-hidden viewBox="18 22 500 200" className="cta-mark pointer-events-none absolute right-[4%] bottom-[3%] -z-10 h-auto w-[min(62%,30rem)] lg:top-[7%] lg:bottom-auto lg:w-[min(48%,24rem)] overflow-visible select-none">
-            <defs>
-              <linearGradient id="cm-chrome" x1="18" y1="0" x2="518" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0" className="cm-s1" />
-                <stop offset=".35" className="cm-s2" />
-                <stop offset=".55" className="cm-s3" />
-                <stop offset="1" className="cm-s1" />
-              </linearGradient>
-              <linearGradient id="cm-band-g">
-                <stop offset="0" stopColor="#000" />
-                <stop offset=".5" stopColor="#fff" />
-                <stop offset="1" stopColor="#000" />
-              </linearGradient>
-              <mask id="cm-band" maskUnits="userSpaceOnUse" x="18" y="22" width="500" height="200">
-                <rect className="cm-band" x="-182" y="0" width="200" height="240" fill="url(#cm-band-g)" />
-              </mask>
-            </defs>
-            <path className="cm-line" d={W_MARK} />
-            <path className="cm-shine" mask="url(#cm-band)" d={W_MARK} />
-            <path className="cm-fill" d={W_MARK} />
-            <rect className="cm-edge" x="16" y="20" width="2.5" height="204" />
-          </svg>
+          <CtaMark className="pointer-events-none absolute right-[4%] bottom-[3%] -z-10 h-auto w-[min(62%,30rem)] lg:top-[7%] lg:bottom-auto lg:w-[min(48%,24rem)] overflow-visible select-none" />
           <div className="cta-content relative z-[1] grid gap-14 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
               <h2 className="cta-title font-wide display-md font-semibold text-balance uppercase hyphens-none">{title}</h2>
@@ -222,5 +201,33 @@ export function BlogCard({ p, priority }: { p: PostCard; priority?: boolean }) {
         Weiterlesen <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
       </span>
     </article>
+  );
+}
+
+/** W-Bildmarke als Kontur mit wanderndem Lichtband (Teal) und Chrom-Render – wie in der Abschluss-Platte. */
+export function CtaMark({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="18 22 500 200" className={cn("cta-mark", className)}>
+            <defs>
+              <linearGradient id="cm-chrome" x1="18" y1="0" x2="518" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" className="cm-s1" />
+                <stop offset=".35" className="cm-s2" />
+                <stop offset=".55" className="cm-s3" />
+                <stop offset="1" className="cm-s1" />
+              </linearGradient>
+              <linearGradient id="cm-band-g">
+                <stop offset="0" stopColor="#000" />
+                <stop offset=".5" stopColor="#fff" />
+                <stop offset="1" stopColor="#000" />
+              </linearGradient>
+              <mask id="cm-band" maskUnits="userSpaceOnUse" x="18" y="22" width="500" height="200">
+                <rect className="cm-band" x="-182" y="0" width="200" height="240" fill="url(#cm-band-g)" />
+              </mask>
+            </defs>
+            <path className="cm-line" d={W_MARK} />
+            <path className="cm-shine" mask="url(#cm-band)" d={W_MARK} />
+            <path className="cm-fill" d={W_MARK} />
+            <rect className="cm-edge" x="16" y="20" width="2.5" height="204" />
+          </svg>
   );
 }

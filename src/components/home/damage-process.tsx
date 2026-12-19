@@ -1,19 +1,22 @@
 "use client";
 
-import Image from "next/image";
+import { Calculator, Camera, Handshake, KeyRound, ShieldCheck, Smartphone, Wrench, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { CarSide3D } from "@/components/home/car-side-3d";
 
-export type DamageStep = { title: string; short: string; text: string; image: string; alt: string; icon: string };
+export type DamageIcon = "phone" | "camera" | "calc" | "handshake" | "wrench" | "check" | "key";
+export type DamageStep = { title: string; short: string; text: string; icon: DamageIcon };
+
+const ICONS: Record<DamageIcon, LucideIcon> = { phone: Smartphone, camera: Camera, calc: Calculator, handshake: Handshake, wrench: Wrench, check: ShieldCheck, key: KeyRound };
 
 const CAR_W = 168; // px, Ersatz-Fahrzeug (SVG), bis das 3D-Modell steht
 
 /**
- * Schadensprozess als horizontale Scroll-Strecke (Startseite).
- * Desktop: Abschnitt wird angeheftet, senkrechtes Scrollen schiebt die sieben Bildkarten seitlich;
- * darunter fährt ein Fahrzeug (Seitenansicht, drehende Räder, Scheinwerfer) über eine Fahrbahn
- * mit sieben anklickbaren Stationen. Mobil / reduced motion: waagerecht wischbar, Fahrzeug folgt.
+ * Schadensprozess (Startseite): sieben Schrittkarten, darunter eine Fahrbahn mit Stationen.
+ * Sobald der Abschnitt sichtbar ist, fährt das Fahrzeug selbstständig von Station zu Station,
+ * hält dort und lässt die Karte darüber aufleuchten; nach der letzten Station geht es zurück
+ * zum Start. Stationen sind anklickbar. Bei reduced motion keine Fahrt, nur Klick.
  */
 export function DamageProcess({ steps }: { steps: DamageStep[] }) {
   const sec = useRef<HTMLElement>(null);
@@ -24,7 +27,6 @@ export function DamageProcess({ steps }: { steps: DamageStep[] }) {
   const wheels = useRef<SVGGElement[]>([]);
   const trail = useRef<HTMLSpanElement>(null);
   const goRef = useRef<(i: number) => void>(() => {});
-  const [pin, setPin] = useState<number | null>(null);
   const progress = useRef(0);
   const [carPx, setCarPx] = useState(CAR_W);
   const carRef = useRef(CAR_W);
@@ -36,20 +38,9 @@ export function DamageProcess({ steps }: { steps: DamageStep[] }) {
     const s = sec.current, v = view.current, t = track.current, rd = road.current, c = car.current, tr = trail.current;
     if (!s || !v || !t || !rd || !c || !tr) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let mode: "pin" | "swipe" = "swipe";
-    let shift = 0, raf = 0, last = -1;
+    const DWELL = 1500; // ms Halt an jeder Station
+    let raf = 0, timer = 0, visible = false, cur = 0, driving = false;
 
-    const layout = () => {
-      mode = !reduced && window.innerWidth >= 1024 ? "pin" : "swipe";
-      carRef.current = window.innerWidth >= 1024 ? 200 : 140;
-      setCarPx(carRef.current);
-      t.style.transform = "";
-      // Letzte Karte muss ganz sichtbar enden – Innenabstände der Ansicht mitrechnen
-      const cs = getComputedStyle(v);
-      shift = Math.max(0, parseFloat(cs.paddingLeft) + t.scrollWidth + parseFloat(cs.paddingRight) - v.clientWidth);
-      setPin(mode === "pin" ? window.innerHeight + shift : null);
-      update();
-    };
     const apply = (p: number) => {
       progress.current = p;
       const cw = carRef.current;
@@ -57,47 +48,101 @@ export function DamageProcess({ steps }: { steps: DamageStep[] }) {
       c.style.transform = `translate3d(${x + (cw - CAR_W) / 2}px,0,0)`;
       const deg = (x / (2 * Math.PI * 14 * (CAR_W / 240))) * 360;
       wheels.current.forEach((w) => w?.setAttribute("transform", `rotate(${deg})`));
-      tr.style.width = `${x + cw / 2}px`;
-      const a = Math.min(n - 1, Math.round(p * (n - 1)));
-      if (a !== last) { last = a; setActive(a); }
+      tr.style.width = `${Math.min(rd.clientWidth, Math.max(0, x + cw / 2))}px`;
     };
-    const update = () => {
-      raf = 0;
-      if (mode === "pin") {
-        const r = s.getBoundingClientRect();
-        const total = r.height - window.innerHeight;
-        const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-        t.style.transform = `translate3d(${-p * shift}px,0,0)`;
-        apply(p);
-      } else {
-        const max = v.scrollWidth - v.clientWidth;
-        apply(max > 0 ? v.scrollLeft / max : 0);
-      }
+    // Kartenreihe so verschieben, dass die aktive Karte sichtbar (möglichst mittig) steht
+    const focus = (i: number) => {
+      const card = t.children[i] as HTMLElement | undefined;
+      if (!card) return;
+      const inner = v.clientWidth - parseFloat(getComputedStyle(v).paddingRight);
+      const max = Math.max(0, t.scrollWidth - inner);
+      const first = t.children[0] as HTMLElement;
+      const want = card.offsetLeft - first.offsetLeft - (inner - card.offsetWidth) / 2;
+      t.style.transform = `translate3d(${-Math.min(max, Math.max(0, want))}px,0,0)`;
     };
-    goRef.current = (i: number) => {
-      const p = i / (n - 1);
-      if (mode === "pin") {
-        const total = s.offsetHeight - window.innerHeight;
-        window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY + p * total, behavior: reduced ? "auto" : "smooth" });
-      } else {
-        v.scrollTo({ left: p * (v.scrollWidth - v.clientWidth), behavior: reduced ? "auto" : "smooth" });
-      }
+    const arrive = (i: number) => {
+      cur = i;
+      driving = false;
+      setActive(i);
+      focus(i);
+      schedule();
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const schedule = () => {
+      clearTimeout(timer);
+      if (reduced || !visible) return;
+      timer = window.setTimeout(() => (cur >= n - 1 ? loop() : driveTo(cur + 1)), DWELL);
+    };
+    const driveTo = (i: number) => {
+      clearTimeout(timer);
+      cancelAnimationFrame(raf);
+      const from = progress.current, to = i / (n - 1);
+      if (reduced || from === to) { apply(to); arrive(i); return; }
+      driving = true;
+      const dur = 420 + 260 * Math.abs(to - from) * (n - 1) ** 0.6;
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const k = Math.min(1, (now - t0) / dur);
+        const e = k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
+        apply(from + (to - from) * e);
+        if (k < 1) raf = requestAnimationFrame(step);
+        else arrive(i);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    // Nach der letzten Station rechts hinausfahren, links wieder hereinkommen
+    const roll = (from: number, to: number, dur: number, ease: (k: number) => number, done: () => void) => {
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const k = Math.min(1, (now - t0) / dur);
+        apply(from + (to - from) * ease(k));
+        if (k < 1) raf = requestAnimationFrame(step);
+        else done();
+      };
+      raf = requestAnimationFrame(step);
+    };
+    const loop = () => {
+      const span = Math.max(1, rd.clientWidth - carRef.current);
+      const out = rd.clientWidth / span + 0.05, back = -carRef.current / span - 0.05;
+      driving = true;
+      roll(progress.current, out, 900, (k) => k * k * k, () => {
+        setActive(0);
+        focus(0);
+        tr.style.transition = "none";
+        apply(back);
+        void tr.offsetWidth;
+        tr.style.transition = "";
+        roll(back, 0, 1000, (k) => 1 - (1 - k) ** 3, () => arrive(0));
+      });
+    };
+    goRef.current = (i: number) => driveTo(i);
+
+    const layout = () => {
+      carRef.current = window.innerWidth >= 1024 ? 200 : 140;
+      setCarPx(carRef.current);
+      apply(progress.current);
+      focus(cur);
+    };
+    const io = new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !driving) schedule();
+        else if (!visible) clearTimeout(timer);
+      },
+      { threshold: 0.35 },
+    );
     layout();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    v.addEventListener("scroll", onScroll, { passive: true });
+    io.observe(s);
     window.addEventListener("resize", layout);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      v.removeEventListener("scroll", onScroll);
+      io.disconnect();
       window.removeEventListener("resize", layout);
-      if (raf) cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      cancelAnimationFrame(raf);
     };
   }, [n]);
 
   return (
-    <section ref={sec} className={cn("dp", pin !== null && "is-pin")} style={pin !== null ? { height: pin } : undefined} aria-labelledby="dp-title">
+    <section ref={sec} className="dp" aria-labelledby="dp-title">
       <div className="dp-stage">
         <div className="dp-head">
           <div>
@@ -111,15 +156,14 @@ export function DamageProcess({ steps }: { steps: DamageStep[] }) {
 
         <div ref={view} className="dp-view">
           <ol ref={track} className="dp-track">
-            {steps.map((s, i) => (
+            {steps.map((s, i) => {
+              const Icon = ICONS[s.icon];
+              return (
               <li key={s.title} className={cn("dp-card", i === active && "is-active", i < active && "is-done")} style={{ "--i": i } as CSSProperties}>
-                <div className="dp-photo">
-                  <Image src={s.image} alt={s.alt} fill sizes="(min-width: 1024px) 26rem, 78vw" className="object-cover" />
-                  <span aria-hidden className="dp-shade" />
-                  {/* eslint-disable-next-line @next/next/no-img-element -- kleines statisches 3D-Symbol */}
-                  <img src={s.icon} alt="" width={64} height={64} className="dp-icon" loading="lazy" decoding="async" />
-                </div>
                 <div className="dp-body">
+                  <span aria-hidden className="dp-icon">
+                    <Icon className="size-6" strokeWidth={1.6} />
+                  </span>
                   <span aria-hidden className="dp-num">
                     <span className="dp-num-wire">{String(i + 1).padStart(2, "0")}</span>
                     <span className="dp-num-fill">{String(i + 1).padStart(2, "0")}</span>
@@ -128,7 +172,8 @@ export function DamageProcess({ steps }: { steps: DamageStep[] }) {
                   <p className="dp-text">{s.text}</p>
                 </div>
               </li>
-            ))}
+              );
+            })}
           </ol>
         </div>
 

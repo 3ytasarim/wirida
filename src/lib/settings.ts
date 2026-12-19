@@ -1,4 +1,5 @@
 import "server-only";
+import { logDbError } from "./db-log";
 import { cache } from "react";
 import { prisma, hasDatabase } from "@/lib/db";
 import { BRAND } from "@/content/site";
@@ -51,7 +52,7 @@ export const getSettings = cache(async (): Promise<SiteSettings> => {
     }
     return merged;
   } catch (err) {
-    console.error("[settings] nicht lesbar – Vorgaben aktiv", err);
+    logDbError("[settings] nicht lesbar – Vorgaben aktiv", err);
     return DEFAULT_SETTINGS;
   }
 });
