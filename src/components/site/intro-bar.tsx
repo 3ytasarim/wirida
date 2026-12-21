@@ -5,7 +5,7 @@ import { GradientBlinds } from "@/components/ui/gradient-blinds";
 import { Logo } from "./logo";
 
 /**
- * Schmale Vorstellungsleiste („Hey, wir sind WIRIDA.“) auf derselben gebürsteten
+ * Schmale Vorstellungsleiste („Hallo, wir sind WIRIDA.“) auf derselben gebürsteten
  * Stahlfläche mit Lamellenlicht wie die Abschluss-Platte; Logo statt Porträts.
  */
 export function IntroBar({ href = "/schaden-melden", cta = "Schaden melden" }: { href?: string; cta?: string }) {
@@ -19,12 +19,12 @@ export function IntroBar({ href = "/schaden-melden", cta = "Schaden melden" }: {
           <span aria-hidden className="cta-sheen pointer-events-none absolute inset-0 -z-10" />
           <div className="cta-content relative z-[1] flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4 sm:gap-5">
-              <span className="ib-logo grid h-14 w-[7.5rem] shrink-0 place-items-center rounded-full px-4">
+              <span className="ib-logo block w-[6.5rem] shrink-0 sm:w-[7.5rem]">
                 <Logo className="h-auto w-full" />
               </span>
               <div>
                 <p className="cta-title font-semiwide text-[17px] font-semibold sm:text-lg">
-                  Hey, wir sind WIRIDA<span className="tdot">.</span>
+                  Hallo, wir sind WIRIDA<span className="tdot">.</span>
                 </p>
                 <p className="cta-text mt-1 text-sm">Lassen Sie uns gemeinsam Ihr Fahrzeug wieder in Bestform bringen.</p>
               </div>

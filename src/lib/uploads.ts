@@ -79,12 +79,16 @@ export async function saveVideo(file: File, nameHint?: string): Promise<string> 
 }
 
 /** Speichert ein Kunden-Schadenfoto privat (verkleinert, Metadaten/GPS entfernt). Rückgabe: relativer Dateiname. */
-export async function savePrivateImage(file: File, folder: string): Promise<string> {
+/** Kennzeichnung des Fahrzeugschein-Fotos im Dateinamen privater Anfragebilder. */
+export const FAHRZEUGSCHEIN_PREFIX = "fahrzeugschein-";
+export const isFahrzeugschein = (rel: string) => rel.split("/").pop()?.startsWith(FAHRZEUGSCHEIN_PREFIX) ?? false;
+
+export async function savePrivateImage(file: File, folder: string, prefix = ""): Promise<string> {
   const buf = await readImage(file, 12);
   const out = await sharp(buf).rotate().resize({ width: 2200, height: 2200, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
   const dir = path.join(PRIVATE_ROOT, "anfragen", folder);
   await mkdir(dir, { recursive: true });
-  const name = `${randomBytes(6).toString("hex")}.jpg`;
+  const name = `${prefix}${randomBytes(6).toString("hex")}.jpg`;
   await writeFile(path.join(dir, name), out);
   return `anfragen/${folder}/${name}`;
 }

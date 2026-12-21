@@ -1,7 +1,7 @@
 import "server-only";
 import path from "path";
 import nodemailer from "nodemailer";
-import { PRIVATE_ROOT } from "@/lib/uploads";
+import { PRIVATE_ROOT, isFahrzeugschein } from "@/lib/uploads";
 import { siteUrl } from "@/lib/seo";
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -39,7 +39,8 @@ export async function sendInquiryMail(d: MailData): Promise<boolean> {
     ["Fahrzeug", d.vehicle],
     ["Leistung", d.service],
     ["Standort", d.location],
-    ["Bilder", d.images.length ? `${d.images.length} im Anhang` : "keine"],
+    ["Fahrzeugschein", d.images.some(isFahrzeugschein) ? "im Anhang" : "nicht hochgeladen"],
+    ["Bilder", d.images.filter((x) => !isFahrzeugschein(x)).length ? `${d.images.filter((x) => !isFahrzeugschein(x)).length} im Anhang` : "keine"],
   ].filter(([, v]) => v) as [string, string][];
   const html = `<div style="font-family:Arial,sans-serif;max-width:640px;color:#111">
 <div style="background:#060607;color:#fff;padding:22px 26px;font-weight:700;letter-spacing:.18em">WIRIDA · ${subjectKind.toUpperCase()}</div>
@@ -54,7 +55,10 @@ export async function sendInquiryMail(d: MailData): Promise<boolean> {
     replyTo: d.email,
     subject: `${subjectKind}: ${d.name}${d.vehicle ? ` – ${d.vehicle}` : ""}`,
     html,
-    attachments: d.images.map((rel, i) => ({ filename: `schaden-${i + 1}.jpg`, path: path.join(PRIVATE_ROOT, rel) })),
+    attachments: [
+      ...d.images.filter(isFahrzeugschein).map((rel) => ({ filename: "fahrzeugschein.jpg", path: path.join(PRIVATE_ROOT, rel) })),
+      ...d.images.filter((x) => !isFahrzeugschein(x)).map((rel, i) => ({ filename: `schaden-${i + 1}.jpg`, path: path.join(PRIVATE_ROOT, rel) })),
+    ],
   });
   return true;
 }

@@ -3,7 +3,6 @@ import { ArrowUpRight } from "lucide-react";
 import { Btn, Container, SectionTitle } from "@/components/ui/primitives";
 import { Media } from "@/components/ui/media";
 import Image from "next/image";
-import { BeforeAfterShowcase } from "@/components/site/before-after-showcase";
 
 /** Werkstatt-Einblick vor dem CNC-Bereich. */
 const WORKSHOP_IMG = "/images/werkstatt-einfahrt.webp";
@@ -11,23 +10,23 @@ import { LazyVideo } from "@/components/home/hero-video";
 import { ServiceAccordion } from "@/components/home/service-accordion";
 import { Marquee } from "@/components/ui/marquee";
 import { HeroTitle } from "@/components/home/hero-title";
-import { AblaufStage, type AblaufStep } from "@/components/home/ablauf-stage";
+import { AblaufStage, type AblaufScene, type AblaufStep } from "@/components/home/ablauf-stage";
 import { ImageMarquee } from "@/components/home/image-marquee";
 import { GaugeStats } from "@/components/home/gauge-stats";
 import { STOCK_SCENE, STOCK_SERVICE_IMAGES } from "@/content/stock";
 
 /** Ablauf als Works Wheel (21st.dev crafterui) – Ring → Trommel beim Scrollen/Ziehen. */
-// Ablauf: eine Limousine im Studio, jeder Schritt mit eigener Kamerafahrt und eigenem Effekt
-const ABLAUF: AblaufStep[] = [
-  { id: "melden", name: "01 Melden", subtitle: "Fotos hochladen oder anrufen", scene: "melden" },
-  { id: "bewerten", name: "02 Bewerten", subtitle: "Schaden prüfen, Kosten klären", scene: "bewerten" },
-  { id: "schadenmanagement", name: "03 Schadenmanagement", subtitle: "Unfall gehabt? Wir kümmern uns.", scene: "karosserie" },
-  { id: "mechanik", name: "04 Mechanik", subtitle: "Technik & Fahrzeugsicherheit", scene: "mechanik" },
-  { id: "lack", name: "05 Lack & Politur", subtitle: "Farbton exakt getroffen", scene: "lack" },
-  { id: "felgen", name: "06 Felgen & CNC", subtitle: "Glanzdrehen wie ab Werk", scene: "felgen" },
-  { id: "aufbereitung", name: "07 Aufbereitung", subtitle: "Innen & außen wie neu", scene: "aufbereitung" },
-  { id: "uebergeben", name: "08 Übergeben", subtitle: "Fertig, sauber, pünktlich", scene: "uebergeben" },
-];
+// Ablauf: eine Limousine im Studio – die Leistungen in derselben Reihenfolge und mit denselben Namen wie auf der Leistungen-Seite,
+// jede mit eigener Kamerafahrt und eigenem Effekt
+const ABLAUF_SCENE: Record<string, AblaufScene> = {
+  "karosserie-lack": "lack",
+  "mechanik-fahrzeugtechnik": "mechanik",
+  "smart-repair": "karosserie",
+  "felgeninstandsetzung-cnc": "felgen",
+  "fahrzeugaesthetik-werterhaltung": "aufbereitung",
+  schadenmanagement: "melden",
+  "mobilitaet-fahrzeugservice": "uebergeben",
+};
 import { BusinessList } from "@/components/home/business-list";
 import { LocationCard } from "@/components/home/location-card";
 // import { Manifesto } from "@/components/home/manifesto"; // Statement-Sektion ausgeblendet
@@ -35,6 +34,7 @@ import { CtaBand, FaqSection } from "@/components/site/blocks";
 import { StickyCta } from "@/components/site/sticky-cta";
 import { DamageProcess, type DamageStep } from "@/components/home/damage-process";
 import { IntroBar } from "@/components/site/intro-bar";
+import { VideoFrame } from "@/components/site/video-frame";
 import { getFaqs, getLocations, getPageSeo, getServices } from "@/lib/data";
 import { getSettings, telLink, whatsappLink } from "@/lib/settings";
 import { buildMetadata } from "@/lib/seo";
@@ -60,10 +60,10 @@ export async function generateMetadata() {
 
 export default async function HomePage() {
   const [s, services, faqs, locations] = await Promise.all([getSettings(), getServices(), getFaqs("home"), getLocations()]);
+  const ablauf: AblaufStep[] = services.map((x, i) => ({ id: x.slug, name: `${String(i + 1).padStart(2, "0")} ${x.title}`, subtitle: x.tagline, scene: ABLAUF_SCENE[x.slug] ?? "bewerten" }));
   // Admin-Video hat Vorrang; DEMO_HERO_VIDEO nur lokal (.env.local) für Vorschau mit Fremdmaterial.
   const heroVideo = s.heroVideo || process.env.DEMO_HERO_VIDEO || "";
   const wa = whatsappLink(s);
-  const cnc = services.find((x) => x.slug === "felgeninstandsetzung-cnc");
   const titleLines = s.heroTitle.trim().split(/\s+/);
   const half = Math.ceil(titleLines.length / 2);
 
@@ -165,6 +165,33 @@ export default async function HomePage() {
         </Container>
       </section>
 
+      {/* ── ABLAUF ───────────────────────────────────────────── */}
+      <section className="py-24 sm:py-32" aria-labelledby="ablauf-title">
+        <Container>
+          <SectionTitle title={<span id="ablauf-title">Von der Schadenmeldung bis zur Fahrzeugübergabe</span>} text="Melden Sie uns Ihren Schaden. Wir nehmen ihn auf, besprechen die nächsten Schritte und informieren Sie über den weiteren Ablauf." />
+        </Container>
+        <Container>
+          <AblaufStage items={ablauf} label="Ablauf" className="mt-12 sm:mt-16" />
+        </Container>
+      </section>
+
+      {/* ── WERKSTATT-BILD: feststehendes Bild, das beim Scrollen durch ein „Fenster“ freigelegt wird ─── */}
+      <section data-theme="dark" className="wk-shot relative mb-16 h-[clamp(18rem,48vw,44rem)] w-full bg-ink sm:mb-24" aria-label="Einblick in die Werkstatt">
+        <div className="wk-shot-fix">
+          <Image src={WORKSHOP_IMG} alt="Fahrzeug vor der beleuchteten Werkstatthalle von WIRIDA" fill sizes="100vw" className="object-cover object-[55%_60%]" />
+        </div>
+        <div aria-hidden className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-ink to-transparent" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink to-transparent" />
+      </section>
+
+      {/* ── SCHADENSPROZESS: sieben Stationen als horizontale Scroll-Strecke ─── */}
+      {/* Videofläche über dem Schadensprozess – Video folgt */}
+      <VideoFrame />
+      <DamageProcess steps={DAMAGE_STEPS} />
+      <IntroBar />
+
+      {/* CNC-Vorher/Nachher auf der Startseite ausgeblendet (Kundenwunsch 2026-12-21) – bleibt auf /leistungen/felgeninstandsetzung-cnc */}
+
       {/* ── LEISTUNGEN (nummerierter Index) ──────────────────── */}
       <section className="border-t border-white/[0.08] py-24 sm:py-32" aria-labelledby="leistungen-title">
         <Container>
@@ -194,32 +221,6 @@ export default async function HomePage() {
               </li>
             ))}
           </ol>
-        </Container>
-      </section>
-
-      {/* ── WERKSTATT-BILD: feststehendes Bild, das beim Scrollen durch ein „Fenster“ freigelegt wird ─── */}
-      <section data-theme="dark" className="wk-shot relative mb-16 h-[clamp(18rem,48vw,44rem)] w-full bg-ink sm:mb-24" aria-label="Einblick in die Werkstatt">
-        <div className="wk-shot-fix">
-          <Image src={WORKSHOP_IMG} alt="Fahrzeug vor der beleuchteten Werkstatthalle von WIRIDA" fill sizes="100vw" className="object-cover object-[55%_60%]" />
-        </div>
-        <div aria-hidden className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-ink to-transparent" />
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink to-transparent" />
-      </section>
-
-      {/* ── SCHADENSPROZESS: sieben Stationen als horizontale Scroll-Strecke ─── */}
-      <DamageProcess steps={DAMAGE_STEPS} />
-      <IntroBar />
-
-      {/* ── CNC-TECHNOLOGIE ──────────────────────────────────── */}
-      <BeforeAfterShowcase slug="felgeninstandsetzung-cnc" action={<Btn href="/leistungen/felgeninstandsetzung-cnc">{cnc?.title ?? "Felgeninstandsetzung & CNC"}</Btn>} />
-
-      {/* ── ABLAUF ───────────────────────────────────────────── */}
-      <section className="py-24 sm:py-32" aria-labelledby="ablauf-title">
-        <Container>
-          <SectionTitle title={<span id="ablauf-title">Von der Schadenmeldung bis zur Fahrzeugübergabe</span>} text="Melden Sie uns Ihren Schaden. Wir nehmen ihn auf, besprechen die nächsten Schritte und informieren Sie über den weiteren Ablauf." />
-        </Container>
-        <Container>
-          <AblaufStage items={ABLAUF} label="Ablauf" className="mt-12 sm:mt-16" />
         </Container>
       </section>
 

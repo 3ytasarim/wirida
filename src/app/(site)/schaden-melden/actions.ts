@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { createHash, randomBytes } from "crypto";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
-import { savePrivateImage } from "@/lib/uploads";
+import { FAHRZEUGSCHEIN_PREFIX, savePrivateImage } from "@/lib/uploads";
 import { sendInquiryMail } from "@/lib/mail";
 
 export type InquiryState = { ok?: boolean; error?: string; fieldErrors?: Record<string, string>; /** Vorgangsnummer (ID der Anfrage im Admin-Panel) */ ref?: string };
@@ -33,6 +33,8 @@ const schema = z.object({
   email: z.email("Bitte gültige E-Mail-Adresse angeben.").max(160),
   company: z.string().trim().max(160).optional(),
   vehicle: z.string().trim().max(160).optional(),
+  hsn: z.union([z.literal(""), z.string().trim().regex(/^\d{4}$/, "HSN: bitte 4 Ziffern angeben (Feld 2.1).")]).optional(),
+  tsn: z.union([z.literal(""), z.string().trim().toUpperCase().regex(/^[A-Z0-9]{3}$/, "TSN: bitte die ersten 3 Zeichen angeben (Feld 2.2).")]).optional(),
   service: z.string().trim().max(160).optional(),
   location: z.string().trim().max(80).optional(),
   message: z.string().trim().min(10, "Bitte beschreiben Sie Ihr Anliegen kurz (mind. 10 Zeichen).").max(4000),
@@ -61,7 +63,7 @@ export async function submitInquiry(form: FormData): Promise<InquiryState> {
   const ipHash = createHash("sha256").update(ip + (process.env.DATABASE_URL ?? "")).digest("hex").slice(0, 32);
   if (limited(ipHash)) return { error: "Zu viele Anfragen. Bitte versuchen Sie es später erneut oder schreiben Sie uns per WhatsApp." };
 
-  const raw = Object.fromEntries(["kind", "anliegen", "name", "phone", "email", "company", "vehicle", "service", "location", "message", "consent"].map((k) => [k, form.get(k) ?? undefined]));
+  const raw = Object.fromEntries(["kind", "anliegen", "name", "phone", "email", "company", "vehicle", "hsn", "tsn", "service", "location", "message", "consent"].map((k) => [k, form.get(k) ?? undefined]));
   const parsed = schema.safeParse(raw);
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};
@@ -73,8 +75,15 @@ export async function submitInquiry(form: FormData): Promise<InquiryState> {
   const anliegen = REQUEST_LABELS[d.anliegen ?? ""];
   const message = anliegen ? `Anliegen: ${anliegen}\n\n${d.message}` : d.message;
 
+  // Schlüsselnummern an die Fahrzeugangabe anhängen (kein eigenes DB-Feld nötig)
+  const keys = [d.hsn && `HSN ${d.hsn}`, d.tsn && `TSN ${d.tsn}`].filter(Boolean).join(" / ");
+  const vehicle = [d.vehicle, keys].filter(Boolean).join(" · ").slice(0, 200) || undefined;
+
   const files = form.getAll("images").filter((f): f is File => f instanceof File && f.size > 0);
   if (files.length > MAX_FILES) return { error: `Maximal ${MAX_FILES} Bilder pro Anfrage.` };
+
+  const docFile = form.get("fahrzeugschein");
+  const doc = docFile instanceof File && docFile.size > 0 ? docFile : null;
 
   const folder = `${new Date().toISOString().slice(0, 10)}-${randomBytes(4).toString("hex")}`;
   const images: string[] = [];
@@ -87,6 +96,16 @@ export async function submitInquiry(form: FormData): Promise<InquiryState> {
     }
   }
 
+  // Fahrzeugschein als eigenes, gekennzeichnetes Bild (Dateiname beginnt mit FAHRZEUGSCHEIN_PREFIX)
+  if (doc) {
+    try {
+      images.unshift(await savePrivateImage(doc, folder, FAHRZEUGSCHEIN_PREFIX));
+    } catch (e) {
+      console.error("[inquiry] Fahrzeugschein abgelehnt", doc.name, (e as Error).message);
+      return { error: "Der Fahrzeugschein konnte nicht hochgeladen werden. Bitte versuchen Sie es erneut." };
+    }
+  }
+
   const inquiry = await prisma.inquiry.create({
     data: {
       kind: d.kind,
@@ -94,7 +113,7 @@ export async function submitInquiry(form: FormData): Promise<InquiryState> {
       phone: d.phone,
       email: d.email,
       company: d.company || null,
-      vehicle: d.vehicle || null,
+      vehicle: vehicle ?? null,
       service: d.service || null,
       location: d.location || null,
       message,
@@ -105,7 +124,7 @@ export async function submitInquiry(form: FormData): Promise<InquiryState> {
   });
 
   try {
-    const sent = await sendInquiryMail({ ...d, message, id: inquiry.id, images });
+    const sent = await sendInquiryMail({ ...d, vehicle, message, id: inquiry.id, images });
     if (sent) await prisma.inquiry.update({ where: { id: inquiry.id }, data: { mailSent: true } });
   } catch (err) {
     // Anfrage ist gespeichert und im Admin sichtbar – Mailfehler nur protokollieren.

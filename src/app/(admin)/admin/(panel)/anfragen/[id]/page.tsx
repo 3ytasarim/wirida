@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { ActionForm, ConfirmButton, SubmitButton } from "@/components/admin/client";
 import { Field, Glass, PageHeader, StatusPill, STATUS_LABEL, fmtDateTime, inputCls } from "@/components/admin/ui";
 import { deleteInquiry, updateInquiry } from "../../actions";
+import { isFahrzeugschein } from "@/lib/uploads";
 
 export const metadata = { title: "Anfrage" };
 
@@ -12,7 +13,9 @@ export default async function InquiryPage({ params }: { params: Promise<{ id: st
   const q = await prisma.inquiry.findUnique({ where: { id } });
   if (!q) notFound();
   if (q.status === "NEW") await prisma.inquiry.update({ where: { id }, data: { status: "IN_PROGRESS" } });
-  const images = q.images as string[];
+  const all = q.images as string[];
+  const schein = all.find(isFahrzeugschein);
+  const images = all.filter((x) => !isFahrzeugschein(x));
   const wa = q.phone.replace(/\D/g, "").replace(/^0/, "49");
   const rows = [
     ["Art", q.kind === "business" ? "Business-Anfrage" : "Schadenmeldung"],
@@ -50,6 +53,15 @@ export default async function InquiryPage({ params }: { params: Promise<{ id: st
             </dl>
             <p className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-relaxed whitespace-pre-wrap text-white/85">{q.message}</p>
           </Glass>
+          {schein && (
+            <Glass className="p-6">
+              <h2 className="font-semibold">Fahrzeugschein</h2>
+              <a href={`/admin/datei/${schein}`} target="_blank" className="mt-4 block overflow-hidden rounded-xl border border-white/10 bg-black sm:max-w-md">
+                {/* eslint-disable-next-line @next/next/no-img-element -- privates Kundendokument, nur für Admins */}
+                <img src={`/admin/datei/${schein}`} alt="Fahrzeugschein" className="w-full object-contain" />
+              </a>
+            </Glass>
+          )}
           {images.length > 0 && (
             <Glass className="p-6">
               <h2 className="font-semibold">Schadenbilder ({images.length})</h2>

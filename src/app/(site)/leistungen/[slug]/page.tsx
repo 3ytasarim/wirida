@@ -20,6 +20,9 @@ import { PackageTilt } from "@/components/site/package-tilt";
 
 export const revalidate = 3600;
 
+/** Pakete (Ästhetik-Seite) vorerst ausgeblendet, bis die Paketinhalte feststehen. */
+const SHOW_PACKAGES = false as boolean;
+
 /** Trennt einen „### Ablauf“-Block mit nummerierter Liste aus dem Fließtext – er wird als Zeitleiste gezeigt. */
 function splitAblauf(body: string) {
   const m = body.match(/(^|\n)###\s*(Ablauf)\s*\n+((?:[ \t]*\d+\.[ \t]+.+(?:\n|$))+)/);
@@ -159,7 +162,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         }
       />
 
-      {sv.slug === "fahrzeugaesthetik-werterhaltung" && (
+      {/* Pakete vorerst ausgeblendet (Inhalte stehen noch nicht fest) – zum Einblenden SHOW_PACKAGES auf true setzen */}
+      {SHOW_PACKAGES && sv.slug === "fahrzeugaesthetik-werterhaltung" && (
         <section className="py-20 sm:py-28" aria-labelledby="pakete">
           <Container>
             <Eyebrow>Pakete</Eyebrow>

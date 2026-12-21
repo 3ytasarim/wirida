@@ -1337,7 +1337,7 @@ export function AblaufStage({ items, label = "Ablauf", className }: { items: Abl
               <span className="relative flex min-w-0 flex-col">
                 <span
                   className={cn(
-                    "font-wide text-[12.5px] leading-tight font-semibold uppercase transition-colors duration-300 sm:text-[14px] lg:truncate lg:text-[22px] lg:leading-[1.15]",
+                    "font-wide text-[12.5px] leading-tight font-semibold uppercase transition-colors duration-300 sm:text-[14px] lg:text-[17px] lg:leading-[1.2] xl:text-[19px]",
                     on ? "text-[var(--fg-hi)]" : "text-[rgb(var(--fg)/0.4)] group-hover:text-[rgb(var(--fg)/0.7)]",
                   )}
                 >

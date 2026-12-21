@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, CheckCircle2, ImagePlus, Loader2, TriangleAlert, X } from "lucide-react";
+import { Camera, Check, CheckCircle2, FileUp, ImagePlus, Loader2, TriangleAlert, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { WhatsAppIcon } from "@/components/site/whatsapp";
 import { submitInquiry, type InquiryState } from "@/app/(site)/schaden-melden/actions";
 import { cn } from "@/lib/cn";
+import { VehicleKeys } from "./vehicle-keys";
+import { CameraCapture } from "./camera-capture";
 
 type Props = {
   /** WhatsApp-Link als Alternative in der Zusammenfassung */
@@ -57,6 +59,8 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
   const [fileMsg, setFileMsg] = useState("");
   const [service, setService] = useState("");
   const [location, setLocation] = useState("");
+  const [vehicle, setVehicle] = useState("");
+  const [resetKey, setResetKey] = useState(0);
 
   // Vorbelegung über Links wie /schaden-melden?leistung=smart-repair (Seite bleibt statisch).
   useEffect(() => {
@@ -81,6 +85,44 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
   const [state, setState] = useState<InquiryState>({});
   const [started] = useState(() => Date.now());
   const inputRef = useRef<HTMLInputElement>(null);
+  // Fahrzeugschein: eigenes Foto, per Kamera oder als Datei
+  const [doc, setDoc] = useState<{ file: File; url: string } | null>(null);
+  const [docMsg, setDocMsg] = useState("");
+  const camRef = useRef<HTMLInputElement>(null);
+  const docRef = useRef<HTMLInputElement>(null);
+  const docUrlRef = useRef<string | null>(null);
+  useEffect(() => {
+    docUrlRef.current = doc?.url ?? null;
+  }, [doc]);
+  useEffect(() => () => {
+    if (docUrlRef.current) URL.revokeObjectURL(docUrlRef.current);
+  }, []);
+
+  const [camOpen, setCamOpen] = useState(false);
+  const closeCam = useCallback(() => setCamOpen(false), []);
+  // Telefon/Tablet: native Kamera-App (capture); Rechner: Webcam-Fenster im Browser
+  function openCamera() {
+    if (window.matchMedia("(pointer: coarse)").matches) camRef.current?.click();
+    else setCamOpen(true);
+  }
+
+  async function pickDoc(list: FileList | null) {
+    const f = list?.[0];
+    if (camRef.current) camRef.current.value = "";
+    if (docRef.current) docRef.current.value = "";
+    if (f) await takeDocFile(f);
+  }
+
+  async function takeDocFile(f: File) {
+    if (!f.type.startsWith("image/")) return setDocMsg("Bitte ein Foto (JPG, PNG, WEBP) des Fahrzeugscheins wählen.");
+    const small = await shrink(f);
+    if (small.size > MAX_MB * 1024 * 1024) return setDocMsg("Die Datei überschreitet die zulässige Größe.");
+    setDocMsg("");
+    setDoc((cur) => {
+      if (cur) URL.revokeObjectURL(cur.url);
+      return { file: small, url: URL.createObjectURL(small) };
+    });
+  }
   const formRef = useRef<HTMLFormElement>(null);
 
   // Vorschau-URLs erst beim Verlassen der Seite freigeben (nicht bei jeder Änderung).
@@ -112,6 +154,8 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
     const fd = new FormData(e.currentTarget);
     fd.delete("images");
     files.forEach((f) => fd.append("images", f.file));
+    fd.delete("fahrzeugschein");
+    if (doc) fd.set("fahrzeugschein", doc.file);
     fd.set("t", String(started));
     try {
       const res = await submitInquiry(fd);
@@ -120,6 +164,8 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
         formRef.current?.reset();
         setVals({});
         setFiles([]);
+        setDoc(null);
+        setResetKey((k) => k + 1);
         setService("");
         setLocation("");
         setFileMsg("");
@@ -180,9 +226,10 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
     ["Kunde", business ? "Geschäftskunde" : "Privatkunde"],
     ["Name", vals.name?.trim()],
     ...(business ? ([["Unternehmen", vals.company?.trim()]] as [string, string | undefined][]) : []),
-    ["Fahrzeug", vals.vehicle?.trim()],
+    ["Fahrzeug", vehicle.trim() || undefined],
     ["Leistung", service || undefined],
     ["Standort", location || undefined],
+    ["Fahrzeugschein", doc ? "Hochgeladen" : undefined],
   ];
 
   return (
@@ -241,10 +288,8 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
         </Step>
 
         <Step n="02" title="Fahrzeug & Leistung">
-          <div className="grid gap-8 sm:grid-cols-2">
-            <Field label="Fahrzeugmarke und Modell" error={err("vehicle")} cls={label}>
-              <input name="vehicle" placeholder="z. B. BMW 3er Touring" className="field" />
-            </Field>
+          <div className="grid items-start gap-8 sm:grid-cols-2">
+            <VehicleKeys key={resetKey} label={label} error={err("hsn") || err("tsn") || err("vehicle")} onVehicle={setVehicle} />
             <Field label="Gewünschte Leistungen" error={err("service")} cls={label}>
               <select name="service" value={service} onChange={(e) => setService(e.target.value)} className="field">
                 <option value="">Bitte wählen</option>
@@ -257,6 +302,40 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
               </select>
             </Field>
           </div>
+          <div className="mt-8">
+            <span className={label}>Fahrzeugschein</span>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/65">Ein Foto der Zulassungsbescheinigung Teil I erleichtert uns die Zuordnung von Fahrzeug und Ersatzteilen.</p>
+            {doc ? (
+              <div className="ks-thumb relative mt-4 w-full max-w-xs overflow-hidden rounded-xl bg-ink-3">
+                {/* eslint-disable-next-line @next/next/no-img-element -- lokale Vorschau (Blob-URL) */}
+                <img src={doc.url} alt="Fahrzeugschein (Vorschau)" className="aspect-[3/2] w-full object-cover" />
+                <button
+                  type="button"
+                  onClick={() => setDoc((cur) => (cur && URL.revokeObjectURL(cur.url), null))}
+                  aria-label="Fahrzeugschein entfernen"
+                  className="absolute top-1.5 right-1.5 grid size-8 place-items-center rounded-full bg-black/70 text-[#fff]"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+            ) : (
+              <div className="mt-4 flex flex-wrap gap-3">
+                <button type="button" onClick={openCamera} className="ks-drop inline-flex min-h-12 items-center gap-2.5 rounded-xl px-5 text-sm font-semibold text-paper">
+                  <Camera className="size-5 text-signal" aria-hidden /> Mit Kamera aufnehmen
+                </button>
+                <button type="button" onClick={() => docRef.current?.click()} className="ks-drop inline-flex min-h-12 items-center gap-2.5 rounded-xl px-5 text-sm font-semibold text-paper">
+                  <FileUp className="size-5 text-signal" aria-hidden /> Foto hochladen
+                </button>
+              </div>
+            )}
+            <CameraCapture open={camOpen} onClose={closeCam} onCapture={(f) => void takeDocFile(f)} onFallback={() => docRef.current?.click()} />
+            <input ref={camRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => pickDoc(e.target.files)} />
+            <input ref={docRef} type="file" accept="image/*" hidden onChange={(e) => pickDoc(e.target.files)} />
+            <p role="status" aria-live="polite" className="mt-2 text-sm text-white/75 empty:hidden">
+              {docMsg}
+            </p>
+          </div>
+
           <fieldset className="mt-8">
             <legend className={label}>Standort</legend>
             <div className="mt-3 flex flex-wrap gap-2">
