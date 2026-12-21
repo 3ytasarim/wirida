@@ -2654,3 +2654,26 @@ select.field option {
 .cc-shutter { color: var(--color-ink); background: var(--color-paper); box-shadow: 0 0 0 4px #111316, 0 0 0 6px color-mix(in srgb, var(--color-signal) 70%, transparent); transition: transform .2s; }
 .cc-shutter:active { transform: scale(.94); }
 .cc-ok { color: var(--color-ink); background: var(--color-signal); }
+
+/* Überführungsrechner (Mobilität): Panel, Route-Schiene, Ergebnis, Karte mit Teal-Halo */
+.rc-panel { background: linear-gradient(160deg, #16181c, #101215); border: 1px solid rgb(255 255 255 / .08); }
+.rc-map-wrap { background: #121417; border: 1px solid color-mix(in srgb, var(--color-signal) 26%, transparent); animation: geo-halo 5.5s ease-in-out infinite; }
+.rc-label { display: flex; align-items: center; gap: .6rem; margin-bottom: .15rem; font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgb(255 255 255 / .55); }
+.rc-dot { width: .7rem; height: .7rem; border-radius: 999px; background: #fff; box-shadow: 0 0 0 3px #16181c, 0 0 0 4px rgb(255 255 255 / .25); position: relative; z-index: 1; }
+.rc-dot.is-end { background: var(--color-signal); box-shadow: 0 0 0 3px #16181c, 0 0 14px color-mix(in srgb, var(--color-signal) 80%, transparent); }
+.rc-rail { position: absolute; left: calc(.35rem - 1px); top: .45rem; bottom: 3.6rem; width: 2px; background: linear-gradient(#fff6, var(--color-signal)); opacity: .5; }
+.rc-input { padding-left: 1.35rem; }
+.rc-swap { color: var(--color-signal); background: #1b1e23; border: 1px solid color-mix(in srgb, var(--color-signal) 40%, transparent); transition: transform .4s cubic-bezier(.16,1,.3,1), background .3s; }
+.rc-swap:hover { transform: translateY(-50%) rotate(180deg); background: color-mix(in srgb, var(--color-signal) 14%, #1b1e23); }
+.rc-list { background: #16181c; border: 1px solid rgb(255 255 255 / .1); box-shadow: 0 24px 50px -20px rgb(0 0 0 / .8); }
+.rc-result { background: rgb(255 255 255 / .08); }
+.rc-cell { display: grid; gap: .2rem; padding: 1.1rem 1.2rem; background: #121417; }
+.rc-cell-price { background: linear-gradient(150deg, color-mix(in srgb, var(--color-signal) 10%, #121417), #121417 70%); }
+.rc-k { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgb(255 255 255 / .5); }
+.rc-v { font-variation-settings: "wdth" 125; font-stretch: 125%; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--color-paper); }
+.rc-cell-price .rc-v { color: var(--color-signal); }
+.rc-s { font-size: 12px; color: rgb(255 255 255 / .45); }
+.rc-result.is-empty .rc-v { color: rgb(255 255 255 / .25); }
+.rc-badge { color: #fff; background: rgb(12 13 15 / .8); border: 1px solid color-mix(in srgb, var(--color-signal) 35%, transparent); backdrop-filter: blur(8px); }
+.rc .gm-style .gm-style-cc, .rc .gm-style a[href*="maps.google"] img { opacity: .6; }
+@media (prefers-reduced-motion: reduce) { .rc-map-wrap { animation: none; } }

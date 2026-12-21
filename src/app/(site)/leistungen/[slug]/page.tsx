@@ -6,7 +6,7 @@ import { BeforeAfter } from "@/components/ui/before-after";
 import { CtaBand, FaqSection } from "@/components/site/blocks";
 import { ServiceHero } from "@/components/site/service-hero";
 import { StickyCta } from "@/components/site/sticky-cta";
-import { getBeforeAfter, getService, getServices } from "@/lib/data";
+import { getBeforeAfter, getLocations, getService, getServices } from "@/lib/data";
 import { getSettings, telLink, whatsappLink } from "@/lib/settings";
 import { SERVICE_PAGE, type ServiceCta } from "@/content/services";
 import { buildMetadata } from "@/lib/seo";
@@ -17,6 +17,7 @@ import { BeforeAfterShowcase } from "@/components/site/before-after-showcase";
 import { WorkshopTools } from "@/components/site/workshop-tools";
 import { ProcessRender } from "@/components/site/process-render";
 import { PackageTilt } from "@/components/site/package-tilt";
+import { RouteCalculator } from "@/components/site/route-calculator";
 
 export const revalidate = 3600;
 
@@ -53,7 +54,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [sv, all, s, pairs] = await Promise.all([getService(slug), getServices(), getSettings(), getBeforeAfter(slug)]);
+  const [sv, all, s, pairs, locations] = await Promise.all([getService(slug), getServices(), getSettings(), getBeforeAfter(slug), getLocations()]);
   if (!sv) notFound();
   const wa = whatsappLink(s);
   const idx = all.findIndex((x) => x.slug === sv.slug);
@@ -197,6 +198,25 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </p>
             </div>
             <WorkshopTools className="mt-10 sm:mt-14" />
+          </Container>
+        </section>
+      )}
+
+      {sv.slug === "mobilitaet-fahrzeugservice" && (
+        <section className="py-20 sm:py-28" aria-labelledby="ueberfuehrung">
+          <Container>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <Eyebrow>Überführung</Eyebrow>
+                <h2 id="ueberfuehrung" className="reveal mt-5 font-wide display-md font-semibold uppercase">
+                  Strecke rein. Preis raus.
+                </h2>
+              </div>
+              <p className="reveal max-w-md text-white/65">Geben Sie Abhol- und Zieladresse ein – wir zeigen Ihnen die Route, die Gesamtstrecke und einen ersten Richtpreis für die Überführung Ihres Fahrzeugs.</p>
+            </div>
+            <div className="mt-10 sm:mt-14">
+              <RouteCalculator destinations={locations.map((l) => ({ label: l.city, value: [l.street, [l.zip, l.city].filter(Boolean).join(" ")].filter(Boolean).join(", ") || `${l.city}, Deutschland` }))} />
+            </div>
           </Container>
         </section>
       )}
