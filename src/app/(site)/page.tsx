@@ -175,22 +175,50 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* ── WERKSTATT-BILD: feststehendes Bild, das beim Scrollen durch ein „Fenster“ freigelegt wird ─── */}
-      <section data-theme="dark" className="wk-shot relative mb-16 h-[clamp(18rem,48vw,44rem)] w-full bg-ink sm:mb-24" aria-label="Einblick in die Werkstatt">
-        <div className="wk-shot-fix">
-          <Image src={WORKSHOP_IMG} alt="Fahrzeug vor der beleuchteten Werkstatthalle von WIRIDA" fill sizes="100vw" className="object-cover object-[55%_60%]" />
-        </div>
-        <div aria-hidden className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-ink to-transparent" />
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink to-transparent" />
-      </section>
-
       {/* ── SCHADENSPROZESS: sieben Stationen als horizontale Scroll-Strecke ─── */}
       {/* Videofläche über dem Schadensprozess – Video folgt */}
       <VideoFrame />
       <DamageProcess steps={DAMAGE_STEPS} />
+      {/* ── WERKSTATT-BILD: schmales Band, oben und unten bis knapp an das Fahrzeug beschnitten ─── */}
+      <section data-theme="dark" className="wk-band mb-16 bg-ink sm:mb-24" aria-label="Einblick in die Werkstatt">
+        <div className="wk-band-img">
+          <Image src={WORKSHOP_IMG} alt="Fahrzeug vor der beleuchteten Werkstatthalle von WIRIDA" fill sizes="(min-width: 1024px) 100vw, (min-width: 640px) 150vw, 235vw" />
+        </div>
+      </section>
       <IntroBar />
 
       {/* CNC-Vorher/Nachher auf der Startseite ausgeblendet (Kundenwunsch 2026-12-21) – bleibt auf /leistungen/felgeninstandsetzung-cnc */}
+
+      {/* ── BUSINESS (helle, gebürstete Sektion) ─────────────── */}
+      <section className="brushed relative overflow-hidden py-24 sm:py-32" aria-labelledby="business-title">
+        <Container>
+          {/* Soft-Hyphen: bricht bei Bedarf als „Geschäfts-/kunden“ statt mitten im Wort */}
+          {/* Ab lg einzeilig und exakt so breit wie Text + Liste darunter (links/rechts bündig) */}
+          <div className="bz-fit">
+            <h2 id="business-title" className="reveal font-wide display-md font-semibold uppercase" style={{ hyphens: "manual", WebkitHyphens: "manual" }}>
+              Für Privatkunden und Geschäfts&shy;kunden
+            </h2>
+          </div>
+          <div className="mt-10 grid gap-12 sm:mt-14 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <p className="reveal max-w-md text-lg leading-relaxed text-ink/70">
+                Wir unterstützen Autohäuser, Flotten und weitere Geschäftskunden bei der Fahrzeugaufbereitung, Reparatur, Werterhaltung und Logistik. Gemeinsam stimmen wir den Leistungsumfang und Ablauf individuell auf Ihren Bedarf ab. Fragen Sie jetzt die passende Leistung für Ihre Fahrzeuge an.
+              </p>
+              <div className="reveal mt-8 flex flex-wrap gap-3">
+                <Btn href="/schaden-melden?anliegen=angebot" variant="dark" data-cta="home-kunden-angebot">
+                  Angebot anfragen
+                </Btn>
+                <Btn href="/business" variant="dark">
+                  Geschäftskunden
+                </Btn>
+              </div>
+            </div>
+            <div className="lg:col-span-7">
+              <BusinessList segments={BUSINESS_SEGMENTS.slice(0, 6)} />
+            </div>
+          </div>
+        </Container>
+      </section>
 
       {/* ── LEISTUNGEN (nummerierter Index) ──────────────────── */}
       <section className="border-t border-white/[0.08] py-24 sm:py-32" aria-labelledby="leistungen-title">
@@ -221,37 +249,6 @@ export default async function HomePage() {
               </li>
             ))}
           </ol>
-        </Container>
-      </section>
-
-      {/* ── BUSINESS (helle, gebürstete Sektion) ─────────────── */}
-      <section className="brushed relative overflow-hidden py-24 sm:py-32" aria-labelledby="business-title">
-        <Container>
-          {/* Soft-Hyphen: bricht bei Bedarf als „Geschäfts-/kunden“ statt mitten im Wort */}
-          {/* Ab lg einzeilig und exakt so breit wie Text + Liste darunter (links/rechts bündig) */}
-          <div className="bz-fit">
-            <h2 id="business-title" className="reveal font-wide display-md font-semibold uppercase" style={{ hyphens: "manual", WebkitHyphens: "manual" }}>
-              Für Privatkunden und Geschäfts&shy;kunden
-            </h2>
-          </div>
-          <div className="mt-10 grid gap-12 sm:mt-14 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <p className="reveal max-w-md text-lg leading-relaxed text-ink/70">
-                Wir unterstützen Autohäuser, Flotten und weitere Geschäftskunden bei der Fahrzeugaufbereitung, Reparatur, Werterhaltung und Logistik. Gemeinsam stimmen wir den Leistungsumfang und Ablauf individuell auf Ihren Bedarf ab. Fragen Sie jetzt die passende Leistung für Ihre Fahrzeuge an.
-              </p>
-              <div className="reveal mt-8 flex flex-wrap gap-3">
-                <Btn href="/schaden-melden?anliegen=angebot" variant="dark" data-cta="home-kunden-angebot">
-                  Angebot anfragen
-                </Btn>
-                <Btn href="/business" variant="dark">
-                  Geschäftskunden
-                </Btn>
-              </div>
-            </div>
-            <div className="lg:col-span-7">
-              <BusinessList segments={BUSINESS_SEGMENTS.slice(0, 6)} />
-            </div>
-          </div>
         </Container>
       </section>
 

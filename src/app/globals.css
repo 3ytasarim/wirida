@@ -2032,10 +2032,13 @@ select.field option {
   .hero-h1 { font-size: clamp(3rem, calc((100cqi - 647px) / 8.27), 5.6rem); }
 }
 
-/* Werkstatt-Einblick: Bild steht fest (Viewport), die Sektion ist nur das Fenster darauf.
-   clip-path schneidet auch fixierte Kinder ab – funktioniert anders als background-attachment:fixed auch auf iOS. */
-.wk-shot { clip-path: inset(0); }
-.wk-shot-fix { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+/* Werkstatt-Band: Ausschnitt des Fotos (1792 × 768) in Bildkoordinaten – Höhe 365 px ab y = 290,
+   das Fahrzeug (y 320–630, x 645–1330) bleibt auf jeder Breite vollständig sichtbar. */
+.wk-band { --x: 630; --w: 800; position: relative; overflow: hidden; width: 100%; aspect-ratio: var(--w) / 365; }
+.wk-band-img { position: absolute; top: calc(-290 / 365 * 100%); left: calc(var(--x) / var(--w) * -100%); width: calc(1792 / var(--w) * 100%); aspect-ratio: 1792 / 768; }
+.wk-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--color-ink), transparent 12%, transparent 88%, var(--color-ink)); }
+@media (min-width: 640px) { .wk-band { --x: 200; --w: 1200; } }
+@media (min-width: 1024px) { .wk-band { --x: 0; --w: 1792; } }
 
 /* Layered Text im Footer: so hoch wie die Linkspalten daneben */
 .lt.lt-sm { --lt-fs: 20px; --lt-h: 18px; --lt-x: 10px; }
