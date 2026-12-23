@@ -168,10 +168,10 @@ export default async function HomePage() {
       {/* ── ABLAUF ───────────────────────────────────────────── */}
       <section className="py-24 sm:py-32" aria-labelledby="ablauf-title">
         <Container>
-          <SectionTitle title={<span id="ablauf-title">Von der Schadenmeldung bis zur Fahrzeugübergabe</span>} text="Melden Sie uns Ihren Schaden. Wir nehmen ihn auf, besprechen die nächsten Schritte und informieren Sie über den weiteren Ablauf." />
+          <SectionTitle title={<span id="ablauf-title">Unsere Leistungen im Überblick</span>} />
         </Container>
         <Container>
-          <AblaufStage items={ablauf} label="Ablauf" className="mt-12 sm:mt-16" />
+          <AblaufStage items={ablauf} label="Leistungen im Überblick" className="mt-12 sm:mt-16" />
         </Container>
       </section>
 
