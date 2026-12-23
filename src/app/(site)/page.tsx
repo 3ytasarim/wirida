@@ -175,17 +175,22 @@ export default async function HomePage() {
         </Container>
       </section>
 
+      <IntroBar />
+
       {/* ── SCHADENSPROZESS: sieben Stationen als horizontale Scroll-Strecke ─── */}
       {/* Videofläche über dem Schadensprozess – Video folgt */}
-      <VideoFrame />
+      <div className="mb-16 sm:mb-24">
+        <VideoFrame />
+      </div>
       <DamageProcess steps={DAMAGE_STEPS} />
-      {/* ── WERKSTATT-BILD: schmales Band, oben und unten bis knapp an das Fahrzeug beschnitten ─── */}
+      {/* ── WERKSTATT-BILD: schmales Band, das Foto steht beim Scrollen fest ─── */}
       <section data-theme="dark" className="wk-band mb-16 bg-ink sm:mb-24" aria-label="Einblick in die Werkstatt">
-        <div className="wk-band-img">
-          <Image src={WORKSHOP_IMG} alt="Fahrzeug vor der beleuchteten Werkstatthalle von WIRIDA" fill sizes="(min-width: 1024px) 100vw, (min-width: 640px) 150vw, 235vw" />
+        <div className="wk-band-rail">
+          <div className="wk-band-img">
+            <Image src={WORKSHOP_IMG} alt="Fahrzeug vor der beleuchteten Werkstatthalle von WIRIDA" fill sizes="(min-width: 1024px) 100vw, (min-width: 640px) 150vw, 235vw" />
+          </div>
         </div>
       </section>
-      <IntroBar />
 
       {/* CNC-Vorher/Nachher auf der Startseite ausgeblendet (Kundenwunsch 2026-12-21) – bleibt auf /leistungen/felgeninstandsetzung-cnc */}
 
