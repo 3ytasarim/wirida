@@ -333,20 +333,25 @@ function PricingCard({ plan, index }: { plan: ServicePackage; index: number }) {
         <p className="mt-2 text-sm text-muted-foreground">
           {plan.text}
         </p>
-        <ul
-          role="list"
-          className="mt-8 space-y-3 text-sm leading-6 text-left text-muted-foreground"
-        >
-          {plan.items.map((feature) => (
-            <li key={feature} className="flex gap-x-3">
-              <Check
-                className="h-6 w-5 flex-none text-primary"
-                aria-hidden="true"
-              />
-              {feature}
-            </li>
-          ))}
-        </ul>
+        {plan.items.length > 0 ? (
+          <ul
+            role="list"
+            className="mt-8 space-y-3 text-sm leading-6 text-left text-muted-foreground"
+          >
+            {plan.items.map((feature) => (
+              <li key={feature} className="flex gap-x-3">
+                <Check
+                  className="h-6 w-5 flex-none text-primary"
+                  aria-hidden="true"
+                />
+                {feature}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          // Platz für vier Punkte, solange noch keine Inhalte vorliegen
+          <div aria-hidden className="mt-8 h-33" />
+        )}
 
         <div className="mt-auto pt-8">
           <Link

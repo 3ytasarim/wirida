@@ -1,7 +1,7 @@
 /**
  * Pakete ohne Preise (Startseite und Geschäftskunden).
- * VORLÄUFIG: Namen und Punkte stammen aus den vorhandenen Leistungs- und Geschäftskundentexten,
- * bis die endgültigen Inhalte vom Kunden kommen – dann nur diese Datei ändern.
+ * Die Punkte (items) bleiben leer, bis die Inhalte vom Kunden kommen – die Karte hält den Platz frei.
+ * Zum Befüllen nur diese Datei ändern: items: ["Punkt 1", "Punkt 2"]
  */
 export type ServicePackage = { id: string; name: string; text: string; items: string[]; cta: string; href: string; featured?: boolean };
 
@@ -10,7 +10,7 @@ export const PRIVATE_PACKAGES: ServicePackage[] = [
     id: "care",
     name: "Care",
     text: "Die gründliche Pflege für zwischendurch.",
-    items: ["Außenaufbereitung", "Innenraumaufbereitung", "Pflege der Oberflächen"],
+    items: [],
     cta: "Paket anfragen",
     href: "/schaden-melden?anliegen=angebot&paket=CARE",
   },
@@ -18,7 +18,7 @@ export const PRIVATE_PACKAGES: ServicePackage[] = [
     id: "premium",
     name: "Premium",
     text: "Mehr Glanz und Schutz für den Lack.",
-    items: ["Alles aus Care", "Lackkorrektur", "Keramikversiegelung", "Lederreinigung"],
+    items: [],
     cta: "Paket anfragen",
     href: "/schaden-melden?anliegen=angebot&paket=PREMIUM",
     featured: true,
@@ -27,7 +27,7 @@ export const PRIVATE_PACKAGES: ServicePackage[] = [
     id: "exclusive",
     name: "Exclusive",
     text: "Der volle Umfang für besondere Fahrzeuge.",
-    items: ["Alles aus Premium", "Lackschutzfolie (PPF)", "Fahrzeugfolierung", "Trockeneisreinigung"],
+    items: [],
     cta: "Paket anfragen",
     href: "/schaden-melden?anliegen=angebot&paket=EXCLUSIVE",
   },
@@ -38,7 +38,7 @@ export const BUSINESS_PACKAGES: ServicePackage[] = [
     id: "einzelauftrag",
     name: "Einzelauftrag",
     text: "Für den einzelnen Schadenfall oder ein Fahrzeug.",
-    items: ["Schadenaufnahme", "Reparatur nach Absprache", "Dokumentation je Vorgang"],
+    items: [],
     cta: "Auftrag anfragen",
     href: "/schaden-melden?anliegen=business&paket=Einzelauftrag",
   },
@@ -46,7 +46,7 @@ export const BUSINESS_PACKAGES: ServicePackage[] = [
     id: "partnerschaft",
     name: "Partnerschaft",
     text: "Für die regelmäßige Zusammenarbeit.",
-    items: ["Fester Ansprechpartner", "Abgestimmte Kapazitäten", "Hol- und Bringservice", "Dokumentation je Fahrzeug"],
+    items: [],
     cta: "Partner werden",
     href: "/schaden-melden?anliegen=business&paket=Partnerschaft",
     featured: true,
@@ -55,7 +55,7 @@ export const BUSINESS_PACKAGES: ServicePackage[] = [
     id: "outsourcing",
     name: "Outsourcing",
     text: "Für Prozesse, die Sie ganz abgeben möchten.",
-    items: ["Eigenes Personal", "Material und Maschinen", "Individuelles Servicekonzept", "Abschließende Prüfung"],
+    items: [],
     cta: "Konzept anfragen",
     href: "/schaden-melden?anliegen=business&paket=Outsourcing",
   },
