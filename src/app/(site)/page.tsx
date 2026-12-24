@@ -118,30 +118,30 @@ export default async function HomePage() {
         </Marquee>
       </div>
 
-      {/* ── ALLES AUS EINER HAND: Text links, Werkstatt-Szene rechts – der Scrollweg steuert das Team ── */}
-      <section className="wks" aria-labelledby="intro-title">
-        <div className="wks-pin">
-          <div className="wks-grid">
-            <div className="wks-text">
-              <h2 id="intro-title" className="reveal font-wide font-semibold uppercase">
+      {/* ── ALLES AUS EINER HAND: Text links, Werkstatt-Szene rechts als Endlosvideo ── */}
+      <section className="pt-24 pb-10 sm:pt-32 sm:pb-14" aria-labelledby="intro-title">
+        <Container>
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-6">
+              <h2 id="intro-title" className="reveal font-wide display-lg font-semibold uppercase">
                 Alles aus <span className="text-chrome">einer Hand.</span>
               </h2>
-              <p className="reveal mt-6 text-lg leading-relaxed text-white/70 lg:mt-8 xl:text-xl xl:leading-relaxed" style={{ ["--d" as string]: "80ms" }}>
+              <p className="reveal mt-8 max-w-xl text-xl leading-relaxed text-white/70" style={{ ["--d" as string]: "80ms" }}>
                 WIRIDA ist ein modernes Fahrzeug- und Schadenzentrum. Wir verbinden moderne Technologie, handwerkliche Präzision und Servicekonzepte, die Ihnen den Alltag leichter
                 machen.
               </p>
-              <p className="reveal mt-5 text-base leading-relaxed text-white/60 xl:text-lg" style={{ ["--d" as string]: "140ms" }}>
+              <p className="reveal mt-5 max-w-xl text-lg leading-relaxed text-white/60" style={{ ["--d" as string]: "140ms" }}>
                 Für Privat- und Geschäftskunden. Für jede Marke, jede Fahrzeugklasse und jeden Fahrzeugwert.
               </p>
-              <div className="reveal mt-8 lg:mt-10" style={{ ["--d" as string]: "200ms" }}>
+              <div className="reveal mt-10" style={{ ["--d" as string]: "200ms" }}>
                 <Btn href="/ueber-uns" variant="ghost">
                   Mehr über uns
                 </Btn>
               </div>
             </div>
-            <WorkshopScene />
+            <WorkshopScene className="reveal lg:col-span-6 lg:pr-6 min-[1560px]:pr-0" />
           </div>
-        </div>
+        </Container>
       </section>
 
       {/* ── KENNZAHLEN ───────────────────────────────────────── */}

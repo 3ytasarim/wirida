@@ -14,7 +14,7 @@ import { renderMarkdown } from "@/lib/markdown";
 import { breadcrumbLd, serviceLd } from "@/lib/json-ld";
 import { ScopeDeck } from "@/components/site/scope-deck";
 import { BeforeAfterShowcase } from "@/components/site/before-after-showcase";
-import { WorkshopTools } from "@/components/site/workshop-tools";
+import { WORKSHOP_SECTIONS, WorkshopTools } from "@/components/site/workshop-tools";
 import { ProcessRender } from "@/components/site/process-render";
 import { PackageTilt } from "@/components/site/package-tilt";
 import { RouteCalculator } from "@/components/site/route-calculator";
@@ -68,6 +68,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     .filter((c): c is { label: string; href: string } => !!c.href);
   const [primary, secondary] = ctas;
   const flow = splitAblauf(sv.body);
+  const workshop = WORKSHOP_SECTIONS[sv.slug];
 
   return (
     <>
@@ -183,21 +184,21 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </section>
       )}
 
-      {sv.slug === "mechanik-fahrzeugtechnik" && (
+      {workshop && (
         <section className="py-20 sm:py-28" aria-labelledby="werkstatttechnik">
           <Container>
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <Eyebrow>Werkstatttechnik</Eyebrow>
+                <Eyebrow>{workshop.eyebrow}</Eyebrow>
                 <h2 id="werkstatttechnik" className="reveal mt-5 font-wide display-md font-semibold uppercase">
-                  Echte Technik. Präzise eingestellt.
+                  {workshop.title}
                 </h2>
               </div>
               <p className="reveal max-w-sm leading-relaxed text-white/60">
-                Hebebühnen, Diagnose- und Klimaservicegeräte, Kalibrierausrüstung – und Techniker, die damit arbeiten.
+                {workshop.text}
               </p>
             </div>
-            <WorkshopTools className="mt-10 sm:mt-14" />
+            <WorkshopTools tools={workshop.tools} className="mt-10 sm:mt-14" />
           </Container>
         </section>
       )}
