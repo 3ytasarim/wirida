@@ -78,7 +78,7 @@ export const HOME_COMPARISON: Comparison = {
     { label: "Ein Ansprechpartner für alle Leistungen", left: "Kontakt zur Werkstatt", right: "Kontakt pro Fachbetrieb" },
     { label: "Reparatur, Lack & Aufbereitung aus einer Hand", left: "Werkstattleistungen, teils mit Partnern", right: "Aufträge an spezialisierte Betriebe" },
     { label: "Schadendokumentation mit Fotos, Kalkulation & Status", left: "Dokumentation zum Werkstattauftrag", right: "Rückmeldungen pro Betrieb" },
-    { label: "Regelmäßiger Hol- & Bringservice", left: "Abholung auf Anfrage", right: "Transporte einzeln koordinieren" },
+    { label: "Regelmäßiger Hol-\u2060\u00a0&\u00a0Bringservice", left: "Abholung auf Anfrage", right: "Transporte einzeln koordinieren" },
     { label: "Vorbereitung von Leasingrückgaben", left: "Reparaturen nach Auftrag", right: "Reparatur und Aufbereitung separat buchen" },
     { label: "Planbare Kapazitäten für laufende Aufträge", left: "Termine pro Auftrag", right: "Kapazitäten pro Betrieb abstimmen" },
   ],
@@ -92,7 +92,7 @@ export const BUSINESS_COMPARISON: Comparison = {
   rows: [
     { label: "Reparatur, Lack & Aufbereitung", left: "Werkstattservice, teils über Partner", right: "Spezialisierte Leistungen" },
     { label: "Schadendokumentation", left: "Zum Werkstattauftrag", right: "Zur eigenen Leistung" },
-    { label: "Regelmäßiger Hol- & Bringservice", left: "Abholung auf Anfrage", right: "Transport separat planbar" },
+    { label: "Regelmäßiger Hol-\u2060\u00a0&\u00a0Bringservice", left: "Abholung auf Anfrage", right: "Transport separat planbar" },
     { label: "Vorbereitung von Leasingrückgaben", left: "Reparatur nach Auftrag", right: "Etwa Aufbereitung oder Smart Repair" },
     { label: "Kapazität für laufende Aufträge", left: "Termin pro Auftrag", right: "Aufträge im eigenen Fachbereich" },
   ],

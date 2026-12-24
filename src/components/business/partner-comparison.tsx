@@ -63,11 +63,11 @@ export function PartnerComparison({ id, data: C }: { id: string; data: Compariso
         </div>
 
         {/* Desktop */}
-        <motion.div {...rise} className="mx-auto mt-24 hidden max-w-[1240px] px-4 lg:block">
+        <motion.div {...rise} className="mx-auto mt-24 hidden max-w-[1240px] px-4 lg:block xl:max-w-none xl:px-0">
           <table className="-mx-6 w-[calc(100%+3rem)] table-fixed border-separate border-spacing-x-6 border-spacing-y-0 text-[0.95rem] leading-6">
             <thead>
               <tr>
-                <td className="w-[23%]" />
+                <td className="w-[23%] xl:w-[188px]" />
                 <th scope="col" className={cn(side, "rounded-t-2xl border-t border-b py-6 text-lg font-semibold")}>{C.columns.left}</th>
                 <th scope="col" className="relative border-x-2 border-b border-x-primary border-b-border bg-background px-7 py-6 text-center text-xl font-semibold">
                   <span aria-hidden className="absolute inset-x-[-2px] -top-6 h-6 rounded-t-2xl border-x-2 border-t-2 border-primary bg-background" />
@@ -77,12 +77,14 @@ export function PartnerComparison({ id, data: C }: { id: string; data: Compariso
                   <Logo className="mx-auto h-auto w-40" />
                 </th>
                 <th scope="col" className={cn(side, "rounded-t-2xl border-t border-b py-6 text-lg font-semibold")}>{C.columns.right}</th>
+                {/* Leere Gegenspalte: hält die WIRIDA-Karte ab xl genau unter der Überschrift */}
+                <td className="hidden xl:table-cell xl:w-[188px]" />
               </tr>
             </thead>
             <tbody>
               {C.rows.map((r, i) => (
                 <tr key={r.label}>
-                  <th scope="row" className={cn("py-5 pr-2 text-left text-sm leading-6 font-semibold text-foreground", i < last && "border-b border-border")}>{r.label}</th>
+                  <th scope="row" className={cn("py-5 text-left text-[13px] leading-5 font-semibold text-balance text-foreground", i < last && "border-b border-border")}>{r.label}</th>
                   <td className={cn(side, "border-b py-5 text-muted-foreground", i === last && "rounded-b-2xl")}>{r.left}</td>
                   <td className={cn("border-x-2 border-x-primary bg-background px-7 py-5", i < last && "border-b border-b-border")}>
                     <Check className="mx-auto size-6 text-signal" strokeWidth={2.5} aria-hidden />
