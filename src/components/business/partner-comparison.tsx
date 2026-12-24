@@ -82,7 +82,7 @@ export function PartnerComparison({ id, data: C }: { id: string; data: Compariso
             <tbody>
               {C.rows.map((r, i) => (
                 <tr key={r.label}>
-                  <th scope="row" className={cn("py-5 pr-2 text-left font-semibold text-foreground", i < last && "border-b border-border")}>{r.label}</th>
+                  <th scope="row" className={cn("py-5 pr-2 text-left text-sm leading-6 font-semibold text-foreground", i < last && "border-b border-border")}>{r.label}</th>
                   <td className={cn(side, "border-b py-5 text-muted-foreground", i === last && "rounded-b-2xl")}>{r.left}</td>
                   <td className={cn("border-x-2 border-x-primary bg-background px-7 py-5", i < last && "border-b border-b-border")}>
                     <Check className="mx-auto size-6 text-signal" strokeWidth={2.5} aria-hidden />
