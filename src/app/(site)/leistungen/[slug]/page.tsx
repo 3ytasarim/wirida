@@ -69,6 +69,26 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const [primary, secondary] = ctas;
   const flow = splitAblauf(sv.body);
   const workshop = WORKSHOP_SECTIONS[sv.slug];
+  // Render-Kacheln stehen vor dem Vorher-Nachher-Bereich; nur bei der Mechanik weiter unten vor den FAQ
+  const workshopFirst = sv.slug !== "mechanik-fahrzeugtechnik";
+  const workshopSection = workshop && (
+    <section className="py-20 sm:py-28" aria-labelledby="werkstatttechnik">
+      <Container>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Eyebrow>{workshop.eyebrow}</Eyebrow>
+            <h2 id="werkstatttechnik" className="reveal mt-5 font-wide display-md font-semibold uppercase">
+              {workshop.title}
+            </h2>
+          </div>
+          <p className="reveal max-w-sm leading-relaxed text-white/60">
+            {workshop.text}
+          </p>
+        </div>
+        <WorkshopTools tools={workshop.tools} className="mt-10 sm:mt-14" />
+      </Container>
+    </section>
+  );
 
   return (
     <>
@@ -136,6 +156,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </Container>
       </section>
 
+      {workshopFirst && workshopSection}
+
       {pairs.length > 0 && (
         <section className="py-20 sm:py-28" aria-labelledby="vorher-nachher">
           <Container>
@@ -184,24 +206,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </section>
       )}
 
-      {workshop && (
-        <section className="py-20 sm:py-28" aria-labelledby="werkstatttechnik">
-          <Container>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <Eyebrow>{workshop.eyebrow}</Eyebrow>
-                <h2 id="werkstatttechnik" className="reveal mt-5 font-wide display-md font-semibold uppercase">
-                  {workshop.title}
-                </h2>
-              </div>
-              <p className="reveal max-w-sm leading-relaxed text-white/60">
-                {workshop.text}
-              </p>
-            </div>
-            <WorkshopTools tools={workshop.tools} className="mt-10 sm:mt-14" />
-          </Container>
-        </section>
-      )}
+      {!workshopFirst && workshopSection}
 
       {sv.slug === "mobilitaet-fahrzeugservice" && (
         <section className="py-20 sm:py-28" aria-labelledby="ueberfuehrung">
