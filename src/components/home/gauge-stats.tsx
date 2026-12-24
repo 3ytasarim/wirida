@@ -14,6 +14,9 @@ const R = 46;
 const TICKS = 11;
 const REV_MS = 1900;
 
+/** Deutsche Tausenderpunkte: 20000 → 20.000 */
+const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
@@ -40,7 +43,7 @@ function Gauge({ stat, delay }: { stat: Stat; delay: number }) {
     const paint = (p: number, n: number) => {
       if (needle.current) needle.current.style.transform = `rotate(${-SWEEP / 2 + SWEEP * p}deg)`;
       if (arc.current) arc.current.style.strokeDasharray = `${(SWEEP / 360) * p} 1`;
-      if (num.current) num.current.textContent = String(n);
+      if (num.current) num.current.textContent = fmt(n);
     };
     const run = () => {
       cancelAnimationFrame(frame);
@@ -82,7 +85,7 @@ function Gauge({ stat, delay }: { stat: Stat; delay: number }) {
   });
 
   return (
-    <li ref={card} className="gs-card flex flex-col items-center gap-4 px-4 pt-8 pb-7 text-center sm:pt-10 sm:pb-8">
+    <li ref={card} className="gs-card flex flex-col items-center gap-6 px-1 py-4 sm:px-2 text-center">
       <div className="relative size-32 sm:size-36">
         <svg aria-hidden viewBox="0 0 120 120" className="absolute inset-0 size-full">
           {/* Skala (270°, unten offen) */}
@@ -98,8 +101,8 @@ function Gauge({ stat, delay }: { stat: Stat; delay: number }) {
           </g>
           <circle cx="60" cy="60" r="4.5" className="gs-hub" />
         </svg>
-        <span className="absolute inset-x-0 bottom-1 font-wide text-2xl leading-none font-semibold tabular-nums sm:text-[1.7rem]">
-          <span ref={num}>{stat.value}</span>
+        <span className="absolute inset-x-0 -bottom-2 font-wide text-2xl leading-none font-semibold tabular-nums sm:text-[1.7rem]">
+          <span ref={num}>{fmt(stat.value)}</span>
           {stat.suffix}
         </span>
       </div>
@@ -110,7 +113,7 @@ function Gauge({ stat, delay }: { stat: Stat; delay: number }) {
 
 export function GaugeStats({ stats }: { stats: Stat[] }) {
   return (
-    <ul aria-label="WIRIDA in Zahlen" className={`grid grid-cols-2 gap-3 sm:gap-4 ${stats.length === 3 ? "sm:grid-cols-3" : "lg:grid-cols-4"}`}>
+    <ul aria-label="WIRIDA in Zahlen" className={`grid grid-cols-2 gap-3 max-sm:pr-7 sm:gap-4 ${stats.length === 3 ? "sm:grid-cols-3" : "lg:grid-cols-4"}`}>
       {stats.map((s, i) => (
         <Gauge key={s.label} stat={s} delay={i * 160} />
       ))}

@@ -20,12 +20,18 @@ export function StickyCta({ items }: { items: SideCta[] }) {
   useEffect(() => {
     let ready = false;
     let atEnd = false;
-    const sync = () => setShow(ready && !atEnd);
+    let onScene = false;
+    const narrow = matchMedia("(max-width: 1023px)");
+    const sync = () => setShow(ready && !atEnd && !(onScene && narrow.matches));
     const t = window.setTimeout(() => { ready = true; sync(); }, 900);
     const end = document.querySelector("footer");
     const io = new IntersectionObserver(([e]) => { atEnd = e.isIntersecting; sync(); });
     if (end) io.observe(end);
-    return () => { window.clearTimeout(t); io.disconnect(); };
+    // Auf schmalen Geräten Platz machen, solange eine randlose Szene im Bild ist (Element mit data-cta-free)
+    const scene = document.querySelector("[data-cta-free]");
+    const so = new IntersectionObserver(([e]) => { onScene = e.isIntersecting; sync(); }, { threshold: 0.45 });
+    if (scene) so.observe(scene);
+    return () => { window.clearTimeout(t); io.disconnect(); so.disconnect(); };
   }, []);
 
   if (!items.length) return null;

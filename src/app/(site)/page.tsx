@@ -11,9 +11,8 @@ import { ServiceAccordion } from "@/components/home/service-accordion";
 import { Marquee } from "@/components/ui/marquee";
 import { HeroTitle } from "@/components/home/hero-title";
 import { AblaufStage, type AblaufScene, type AblaufStep } from "@/components/home/ablauf-stage";
-import { ImageMarquee } from "@/components/home/image-marquee";
+import { WorkshopScene } from "@/components/home/workshop-scene";
 import { GaugeStats } from "@/components/home/gauge-stats";
-import { STOCK_SCENE, STOCK_SERVICE_IMAGES } from "@/content/stock";
 
 /** Ablauf als Works Wheel (21st.dev crafterui) – Ring → Trommel beim Scrollen/Ziehen. */
 // Ablauf: eine Limousine im Studio – die Leistungen in derselben Reihenfolge und mit denselben Namen wie auf der Leistungen-Seite,
@@ -119,46 +118,42 @@ export default async function HomePage() {
         </Marquee>
       </div>
 
-      {/* ── INTRO / ERFAHRUNG: Titel links, Bild-Laufband rechts (bündig mit dem Titel), Kennzahlen darunter ── */}
-      <section className="py-24 sm:py-36" aria-labelledby="intro-title">
-        <Container>
-          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-6">
-              <h2 id="intro-title" className="reveal font-wide display-lg font-semibold uppercase">
+      {/* ── ALLES AUS EINER HAND: Text links, Werkstatt-Szene rechts – der Scrollweg steuert das Team ── */}
+      <section className="wks" aria-labelledby="intro-title">
+        <div className="wks-pin">
+          <div className="wks-grid">
+            <div className="wks-text">
+              <h2 id="intro-title" className="reveal font-wide font-semibold uppercase">
                 Alles aus <span className="text-chrome">einer Hand.</span>
               </h2>
-              <p className="reveal mt-8 max-w-xl text-xl leading-relaxed text-white/70" style={{ ["--d" as string]: "80ms" }}>
+              <p className="reveal mt-6 text-lg leading-relaxed text-white/70 lg:mt-8 xl:text-xl xl:leading-relaxed" style={{ ["--d" as string]: "80ms" }}>
                 WIRIDA ist ein modernes Fahrzeug- und Schadenzentrum. Wir verbinden moderne Technologie, handwerkliche Präzision und Servicekonzepte, die Ihnen den Alltag leichter
                 machen.
               </p>
-              <p className="reveal mt-5 max-w-xl text-lg leading-relaxed text-white/55" style={{ ["--d" as string]: "140ms" }}>
+              <p className="reveal mt-5 text-base leading-relaxed text-white/60 xl:text-lg" style={{ ["--d" as string]: "140ms" }}>
                 Für Privat- und Geschäftskunden. Für jede Marke, jede Fahrzeugklasse und jeden Fahrzeugwert.
               </p>
-              <div className="reveal mt-10" style={{ ["--d" as string]: "200ms" }}>
+              <div className="reveal mt-8 lg:mt-10" style={{ ["--d" as string]: "200ms" }}>
                 <Btn href="/ueber-uns" variant="ghost">
                   Mehr über uns
                 </Btn>
               </div>
             </div>
-<ImageMarquee
-              className="reveal lg:col-span-6"
-              top={services.map((x) => ({ src: x.image || STOCK_SERVICE_IMAGES[x.slug as keyof typeof STOCK_SERVICE_IMAGES]?.src || STOCK_SCENE.car, alt: x.imageAlt || x.title, href: `/leistungen/${x.slug}` }))}
-              bottom={[
-                { src: STOCK_SCENE.car, alt: "Fahrzeug nach der Übergabe" },
-                { src: STOCK_SCENE.damage, alt: "Unfallschaden an einem Fahrzeug" },
-                { src: STOCK_SCENE.assess, alt: "Schadensbewertung am Fahrzeug" },
-                { src: "/images/cnc-felge-nachher-v4.webp", alt: "CNC-glanzgedrehte Felge" },
-                { src: STOCK_SCENE.keys, alt: "Schlüsselübergabe" },
-                { src: STOCK_SCENE.polish, alt: "Politur einer Motorhaube" },
-              ]}
-            />
+            <WorkshopScene />
           </div>
-          <div className="mt-16 sm:mt-20">
-<GaugeStats
+        </div>
+      </section>
+
+      {/* ── KENNZAHLEN ───────────────────────────────────────── */}
+      <section className="pt-14 pb-12 sm:pt-16 sm:pb-16" aria-label="WIRIDA in Zahlen">
+        <Container>
+          <div>
+            <GaugeStats
               stats={[
-                { value: services.length, label: "Geschäftsbereiche", share: 0.62 },
-                { value: locations.length || 2, label: locations.length ? `Standorte: ${locations.map((l) => l.city).join(" & ")}` : "Standorte", share: 0.46 },
-                { value: 1, label: "Ansprechpartner für alles", share: 0.7 },
+                { value: 20000, label: "Autos repariert", share: 0.78 },
+                { value: 12000, label: "Zufriedene Kunden", share: 0.62 },
+                { value: Number(s.years) || 30, label: "Jahre Erfahrung", share: 0.7 },
+                { value: 1, label: "Ansprechpartner des Vertrauens", share: 0.5 },
               ]}
             />
           </div>
@@ -166,7 +161,7 @@ export default async function HomePage() {
       </section>
 
       {/* ── ABLAUF ───────────────────────────────────────────── */}
-      <section className="py-24 sm:py-32" aria-labelledby="ablauf-title">
+      <section className="pt-10 pb-6 sm:pt-14 sm:pb-8" aria-labelledby="ablauf-title">
         <Container>
           <SectionTitle title={<span id="ablauf-title">Unsere Leistungen im Überblick</span>} />
         </Container>
@@ -184,7 +179,7 @@ export default async function HomePage() {
       </div>
       <DamageProcess steps={DAMAGE_STEPS} />
       {/* ── WERKSTATT-BILD: schmales Band, das Foto steht beim Scrollen fest ─── */}
-      <section data-theme="dark" className="wk-band mb-16 bg-ink sm:mb-24" aria-label="Einblick in die Werkstatt">
+      <section data-theme="dark" className="wk-band bg-ink" aria-label="Einblick in die Werkstatt">
         <div className="wk-band-rail">
           <div className="wk-band-img">
             <Image src={WORKSHOP_IMG} alt="Fahrzeug vor der beleuchteten Werkstatthalle von WIRIDA" fill sizes="(min-width: 1024px) 100vw, (min-width: 640px) 150vw, 235vw" />

@@ -1,8 +1,9 @@
+import type { ReactNode } from "react";
 import { Container } from "@/components/ui/primitives";
 import { renderMarkdown } from "@/lib/markdown";
 
 /** Impressum / Datenschutz: Inhalt kommt aus dem Admin-Panel (Einstellungen → Rechtliches). */
-export function LegalPage({ title, body }: { title: string; body: string }) {
+export function LegalPage({ title, body, children }: { title: string; body: string; children?: ReactNode }) {
   return (
     <section className="pt-[calc(var(--header-h)+64px)] pb-24">
       <Container className="max-w-3xl">
@@ -12,6 +13,7 @@ export function LegalPage({ title, body }: { title: string; body: string }) {
         ) : (
           <p className="mt-12 text-white/60">Der Inhalt dieser Seite wird in Kürze ergänzt.</p>
         )}
+        {children}
       </Container>
     </section>
   );

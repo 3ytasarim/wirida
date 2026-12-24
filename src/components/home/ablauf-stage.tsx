@@ -1306,7 +1306,7 @@ export function AblaufStage({ items, label = "Ablauf", className }: { items: Abl
 
   return (
     <div className={cn("relative grid w-full items-center gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12", className)}>
-      <div role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className="-mx-3.5 grid grid-cols-2 gap-1 lg:-mx-5 lg:flex lg:flex-col lg:gap-0.5">
+      <div role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className="-mx-3.5 grid gap-0.5 sm:grid-cols-2 sm:gap-1 lg:-mx-5 lg:flex lg:flex-col lg:gap-0.5">
         {items.map((it, i) => {
           const on = i === index;
           return (
