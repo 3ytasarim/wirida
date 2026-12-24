@@ -11,6 +11,8 @@ import { BUSINESS_SEGMENTS, BUSINESS_SERVICE_CARDS } from "@/content/site";
 import { STOCK_BUSINESS } from "@/content/stock";
 import { NotchedCard } from "@/components/ui/notched-card";
 import { ServiceAccordion } from "@/components/home/service-accordion";
+import { PricingSection } from "@/components/ui/pricing";
+import { BUSINESS_PACKAGES, PRIVATE_PACKAGES } from "@/content/packages";
 import { BenefitSteps } from "@/components/business/benefit-steps";
 import { TopologyMesh } from "@/components/ui/topology-mesh";
 
@@ -100,6 +102,17 @@ export default async function BusinessPage() {
           </div>
         </Container>
       </section>
+
+      <PricingSection
+        id="b2b-pakete"
+        title="Das passende Paket."
+        description="Vom einzelnen Auftrag bis zum kompletten Servicekonzept – individuell abgestimmt."
+        groups={[
+          { id: "privat", label: "Privatkunden", packages: PRIVATE_PACKAGES },
+          { id: "business", label: "Geschäftskunden", packages: BUSINESS_PACKAGES },
+        ]}
+        initialGroup={1}
+      />
 
       <FaqSection items={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
       <CtaBand whatsapp={whatsappLink(s)} />

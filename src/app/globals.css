@@ -67,6 +67,23 @@
   --header-h: 76px;
 }
 
+/* Farbnamen der übernommenen 21st.dev-Bausteine (shadcn) auf die Projekt-Tokens gelegt – kippen mit dem Theme */
+@theme inline {
+  --color-background: var(--color-ink);
+  --color-foreground: var(--color-paper);
+  --color-primary: var(--color-paper);
+  --color-primary-foreground: var(--color-ink);
+  --color-muted: var(--color-ink-4);
+  --color-muted-foreground: color-mix(in srgb, var(--color-paper) 66%, var(--color-ink));
+  --color-accent: var(--color-ink-4);
+  --color-accent-foreground: var(--color-paper);
+  --color-secondary: var(--color-ink-3);
+  --color-secondary-foreground: var(--color-paper);
+  --color-border: color-mix(in srgb, var(--color-paper) 14%, var(--color-ink));
+  --color-input: color-mix(in srgb, var(--color-paper) 20%, var(--color-ink));
+  --color-ring: var(--color-signal);
+}
+
 /* ── Themes ──────────────────────────────────────────────────────
    Hell = exakte Umkehrung: die Tinten-Skala wird zu Papier, „white“ wird
    zu Graphit. Alle Utilities (text-white/55, bg-ink, border-white/10 …)

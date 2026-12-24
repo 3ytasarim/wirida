@@ -11,6 +11,8 @@ import { ServiceAccordion } from "@/components/home/service-accordion";
 import { Marquee } from "@/components/ui/marquee";
 import { HeroTitle } from "@/components/home/hero-title";
 import { AblaufStage, type AblaufScene, type AblaufStep } from "@/components/home/ablauf-stage";
+import { PricingSection } from "@/components/ui/pricing";
+import { BUSINESS_PACKAGES, PRIVATE_PACKAGES } from "@/content/packages";
 import { WorkshopScene } from "@/components/home/workshop-scene";
 import { GaugeStats } from "@/components/home/gauge-stats";
 
@@ -259,6 +261,17 @@ export default async function HomePage() {
         </Container>
       </section>
       */}
+
+      {/* ── PAKETE (ohne Preise, Inhalte vorläufig) ──────────── */}
+      <PricingSection
+        id="pakete-title"
+        title="Das passende Paket."
+        description="Wählen Sie den Umfang, der zu Ihrem Fahrzeug oder Ihrem Betrieb passt."
+        groups={[
+          { id: "privat", label: "Privatkunden", packages: PRIVATE_PACKAGES },
+          { id: "business", label: "Geschäftskunden", packages: BUSINESS_PACKAGES },
+        ]}
+      />
 
       {/* ── STANDORTE ────────────────────────────────────────── */}
       <section className="py-24 sm:py-32" aria-labelledby="standorte-title">
