@@ -9,6 +9,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { Container } from "@/components/ui/primitives";
 import { InteractiveStarfield, type Mouse } from "@/components/ui/starfield";
+import { Logo } from "@/components/site/logo";
 import { W_MARK } from "@/components/site/logo-paths";
 import type { Comparison } from "@/content/packages";
 import { cn } from "@/lib/cn";
@@ -32,13 +33,13 @@ function Badge() {
 
 function Cta({ cta }: { cta: Comparison["cta"] }) {
   return (
-    <Link href={cta.href} data-cta={cta.track} className="flex min-h-12 w-full items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">
+    <Link href={cta.href} data-cta={cta.track} className="flex min-h-12 w-full items-center justify-center rounded-md bg-primary px-3 text-center text-sm whitespace-nowrap font-medium text-primary-foreground transition-colors hover:bg-primary/90">
       {cta.label}
     </Link>
   );
 }
 
-const side = "border-x border-border bg-background/70 px-7 text-left";
+const side = "border-x border-border bg-background/70 px-6 text-center";
 
 export function PartnerComparison({ id, data: C }: { id: string; data: Comparison }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -73,7 +74,7 @@ export function PartnerComparison({ id, data: C }: { id: string; data: Compariso
                   <span className="absolute inset-x-0 -top-6">
                     <Badge />
                   </span>
-                  {C.columns.wirida}
+                  <Logo className="mx-auto h-auto w-40" />
                 </th>
                 <th scope="col" className={cn(side, "rounded-t-2xl border-t border-b py-6 text-lg font-semibold")}>{C.columns.right}</th>
               </tr>
@@ -107,7 +108,7 @@ export function PartnerComparison({ id, data: C }: { id: string; data: Compariso
         <div className="mt-16 grid gap-8 md:grid-cols-2 lg:hidden">
           <motion.article {...rise} className="relative rounded-2xl border-2 border-primary bg-background p-7 pt-10 md:col-span-2">
             <Badge />
-            <h3 className="text-center text-xl font-semibold">{C.columns.wirida}</h3>
+            <h3><Logo className="mx-auto h-auto w-44" /></h3>
             <ul className="mt-7 mb-8 space-y-4">
               {C.rows.map((r) => (
                 <li key={r.label} className="flex gap-3 leading-6">
@@ -123,7 +124,7 @@ export function PartnerComparison({ id, data: C }: { id: string; data: Compariso
               <h3 className="text-center text-xl font-semibold">{C.columns[k]}</h3>
               <dl className="mt-6">
                 {C.rows.map((r) => (
-                  <div key={r.label} className="border-t border-border py-4 leading-6 last:pb-0">
+                  <div key={r.label} className="border-t border-border py-4 text-center leading-6 last:pb-0">
                     <dt className="font-semibold">{r.label}</dt>
                     <dd className="mt-1 text-muted-foreground">{r[k]}</dd>
                   </div>

@@ -65,7 +65,7 @@ export const BUSINESS_PACKAGES: ServicePackage[] = [
 export type Comparison = {
   title: string;
   text: string;
-  columns: { left: string; wirida: string; right: string };
+  columns: { left: string; right: string };
   rows: { label: string; left: string; right: string }[];
   cta: { label: string; href: string; track: string };
 };
@@ -73,7 +73,7 @@ export type Comparison = {
 export const HOME_COMPARISON: Comparison = {
   title: "Ein Partner für Ihren Fahrzeugservice.",
   text: "Von der Abholung bis zur Rückgabe. Mit einem festen Ansprechpartner für Einzelaufträge und laufende Zusammenarbeit.",
-  columns: { left: "Freie Werkstatt", wirida: "WIRIDA Business", right: "Mehrere Fachbetriebe" },
+  columns: { left: "Freie Werkstatt", right: "Mehrere Fachbetriebe" },
   rows: [
     { label: "Ein Ansprechpartner für alle Leistungen", left: "Kontakt zur Werkstatt", right: "Kontakt pro Fachbetrieb" },
     { label: "Reparatur, Lack & Aufbereitung aus einer Hand", left: "Werkstattleistungen, teils mit Partnern", right: "Aufträge an spezialisierte Betriebe" },
@@ -88,7 +88,7 @@ export const HOME_COMPARISON: Comparison = {
 export const BUSINESS_COMPARISON: Comparison = {
   title: "Ihr Partner für Fahrzeugservice.",
   text: "Ein Ansprechpartner für Autohäuser, Flotten und Werkstätten.",
-  columns: { left: "Freie Werkstatt", wirida: "WIRIDA Business", right: "Fachbetrieb" },
+  columns: { left: "Freie Werkstatt", right: "Fachbetrieb" },
   rows: [
     { label: "Reparatur, Lack & Aufbereitung", left: "Werkstattservice, teils über Partner", right: "Spezialisierte Leistungen" },
     { label: "Schadendokumentation", left: "Zum Werkstattauftrag", right: "Zur eigenen Leistung" },
