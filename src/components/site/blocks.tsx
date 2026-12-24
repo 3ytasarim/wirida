@@ -83,7 +83,7 @@ export function FaqSection({ items, topic }: { items: { q: string; a: string }[]
 /** Abschluss-CTA: Schaden melden + WhatsApp. */
 const CTA_STEPS = [
   { t: "Fotos hochladen", d: "Schaden, Übersicht, Fahrzeugschein" },
-  { t: "Fahrzeug & Standort", d: "Tamm oder Heilbronn – oder wir beraten" },
+  { t: "Fahrzeug & Standort", d: "Tamm, Heilbronn oder Beilstein – oder wir beraten" },
   { t: "Einschätzung erhalten", d: "Schnelle Rückmeldung mit nächsten Schritten" },
 ];
 

@@ -23,6 +23,10 @@ const LOCATION_SEO: Record<string, { title: string; description: string }> = {
     title: "WIRIDA Heilbronn – Fahrzeugservice in der Region",
     description: "Informationen zu Leistungen, Öffnungszeiten und Anfahrt von WIRIDA Heilbronn für Kunden aus der Region Heilbronn und Neckarsulm.",
   },
+  beilstein: {
+    title: "WIRIDA Beilstein – Fahrzeugservice in der Region",
+    description: "Informationen zu Leistungen und Anfahrt von WIRIDA in Beilstein, Talstr. 18. Ihr Ansprechpartner für Fahrzeugreparatur und Werterhaltung.",
+  },
 };
 
 export async function generateStaticParams() {

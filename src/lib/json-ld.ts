@@ -22,7 +22,7 @@ export function organizationLd(s: SiteSettings, locations: Loc[]) {
         email: s.email,
         ...(s.phone ? { telephone: s.phone } : {}),
         description: "Fahrzeug- und Schadenzentrum in Tamm und Heilbronn: Fahrzeugreparatur, Schadenmanagement und Werterhaltung.",
-        areaServed: ["Stuttgart", "Ludwigsburg", "Heilbronn", "Tamm"].map((name) => ({ "@type": "City", name })),
+        areaServed: ["Stuttgart", "Ludwigsburg", "Heilbronn", "Tamm", "Beilstein"].map((name) => ({ "@type": "City", name })),
         ...(sameAs.length ? { sameAs } : {}),
         subOrganization: locations.map((l) => ({ "@id": `${siteUrl()}/standorte/${l.slug}#business` })),
       },

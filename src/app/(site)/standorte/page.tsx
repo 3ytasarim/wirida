@@ -21,9 +21,9 @@ export default async function StandortePage() {
   const [locations, s] = await Promise.all([getLocations(), getSettings()]);
   return (
     <>
-      <PageHero eyebrow="Standorte" title="Zweimal in Ihrer Nähe." subtitle="Zwei Standorte. Eine gemeinsame Kompetenz." text="WIRIDA in Tamm und Heilbronn – Ihr Ansprechpartner für Fahrzeugreparatur und Werterhaltung." crumbs={[{ name: "Standorte", href: "/standorte" }]} />
+      <PageHero eyebrow="Standorte" title="Dreimal in Ihrer Nähe." subtitle="Drei Standorte. Eine gemeinsame Kompetenz." text="WIRIDA in Tamm, Heilbronn und Beilstein – Ihr Ansprechpartner für Fahrzeugreparatur und Werterhaltung." crumbs={[{ name: "Standorte", href: "/standorte" }]} />
       <section className="py-20 sm:py-28">
-        <Container className="grid gap-6 lg:grid-cols-2">
+        <Container className="grid gap-6 lg:grid-cols-3">
           {locations.map((l, i) => (
             <LocationCard key={l.slug} l={l} index={i} fallbackPhone={s.phone} fallbackEmail={s.email} />
           ))}
@@ -45,7 +45,7 @@ function LocationCard({ l, index, fallbackPhone, fallbackEmail }: { l: Loc; inde
     <article className="group relative overflow-hidden rounded-[22px] border border-white/10 bg-ink-2">
       <div className="geo-card @container relative isolate aspect-[4/3] overflow-hidden border-b border-white/10 sm:aspect-[16/10]" style={{ ["--d" as string]: `${index * 180}ms` }}>
         <MapVisual slug={mapSlug(l.slug)} lat={lat} lng={lng} />
-        <span className="absolute bottom-7 left-7 font-wide text-[clamp(2rem,11.5cqi,4.75rem)] leading-[0.9] font-semibold uppercase sm:bottom-9 sm:left-9">
+        <span className="absolute bottom-7 left-7 font-wide text-[clamp(1.6rem,10.5cqi,4.75rem)] leading-[0.9] font-semibold uppercase sm:bottom-9 sm:left-9">
           <GeoTitle city={l.city} />
         </span>
       </div>

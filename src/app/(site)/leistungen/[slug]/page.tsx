@@ -102,7 +102,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         whatsapp={wa}
         facts={[
           { label: "Leistungsumfang", value: `${sv.items.length} Positionen`, roll: true },
-          { label: "Standorte", value: "Tamm · Heilbronn" },
+          { label: "Standorte", value: locations.map((l) => l.city).join(" · ") },
           { label: "Anfrage", value: "Formular oder WhatsApp" },
         ]}
       />

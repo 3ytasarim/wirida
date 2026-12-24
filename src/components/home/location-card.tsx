@@ -4,10 +4,10 @@ import { ArrowUpRight } from "lucide-react";
 import { MapVisual } from "./map-visual";
 
 /** Standorte mit Kartenbild unter /public/maps (einmalig aus OSM erzeugt). */
-const MAP_SLUGS = new Set(["tamm", "heilbronn"]);
+const MAP_SLUGS = new Set(["tamm", "heilbronn", "beilstein"]);
 
 /** Ortsmittelpunkte (öffentliche Stadtkoordinaten) als Rückfall, solange im Admin keine Koordinaten gepflegt sind. */
-export const CITY_COORDS: Record<string, [number, number]> = { tamm: [48.919, 9.115], heilbronn: [49.142, 9.219] };
+export const CITY_COORDS: Record<string, [number, number]> = { tamm: [48.919, 9.115], heilbronn: [49.142, 9.219], beilstein: [49.0364, 9.3157] };
 
 export function coordsOf(l: { slug: string; lat: number | null; lng: number | null }): [number, number] {
   return l.lat != null && l.lng != null ? [l.lat, l.lng] : (CITY_COORDS[l.slug] ?? [0, 0]);
@@ -47,18 +47,18 @@ export function LocationCard({ l, index }: { l: { slug: string; city: string; st
   return (
     <Link
       href={`/standorte/${l.slug}`}
-      className="geo-card group @container relative isolate block min-h-[28rem] overflow-hidden rounded-[22px] border border-white/10 bg-ink-2 hover:border-white/25 sm:min-h-[30rem]"
+      className="geo-card group @container relative isolate block min-h-[26rem] overflow-hidden rounded-[22px] border border-white/10 bg-ink-2 hover:border-white/25"
       style={{ "--d": `${index * 160}ms` } as CSSProperties}
     >
-      <MapVisual slug={mapSlug(l.slug)} lat={lat} lng={lng} tilt />
+      <MapVisual slug={mapSlug(l.slug)} lat={lat} lng={lng} tilt sizes="900px" />
 
-      <div className="relative flex h-full min-h-[28rem] flex-col justify-between gap-12 p-7 sm:min-h-[30rem] sm:p-9">
+      <div className="relative flex h-full min-h-[26rem] flex-col justify-between gap-12 p-7 xl:p-8">
         <span aria-hidden />
         <div>
-          <h3 className="font-wide text-[clamp(2rem,11.5cqi,4.75rem)] leading-[0.9] font-semibold uppercase">
+          <h3 className="font-wide text-[clamp(1.6rem,10.5cqi,4.75rem)] leading-[0.9] font-semibold uppercase">
             <GeoTitle city={l.city} />
           </h3>
-          <p className="geo-sub mt-4 max-w-xs text-[15px] leading-relaxed text-white/65">
+          <p className="geo-sub mt-4 max-w-xs text-[15px] lg:min-h-[4lh] xl:min-h-[3lh] leading-relaxed text-white/65">
             {[l.street, [l.zip, l.city].filter(Boolean).join(" ")].filter((x) => x && x !== l.city).join(", ") || l.intro}
           </p>
           <span className="geo-cta mt-6 inline-flex items-center gap-3 text-[12px] font-semibold tracking-[0.18em] uppercase">

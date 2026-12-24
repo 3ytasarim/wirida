@@ -119,13 +119,24 @@ export const LOCATION_SEEDS = [
     sortOrder: 2,
     intro: "Ihr Ansprechpartner für Fahrzeugreparatur und Werterhaltung in der Region Heilbronn und Neckarsulm.",
   },
+  {
+    slug: "beilstein",
+    name: "WIRIDA Beilstein",
+    street: "Talstr. 18",
+    zip: "71717",
+    city: "Beilstein",
+    lat: 49.0364,
+    lng: 9.3157,
+    sortOrder: 3,
+    intro: "Ihr Ansprechpartner für Fahrzeugreparatur und Werterhaltung in Beilstein und Umgebung.",
+  },
 ];
 
 export const FAQ_SEEDS: { scope: string; question: string; answer: string }[] = [
   {
     scope: "home",
     question: "Wo finde ich WIRIDA?",
-    answer: "Sie finden uns in Tamm und Heilbronn. Kontaktdaten und Öffnungszeiten stehen auf der jeweiligen Standortseite.",
+    answer: "Sie finden uns in Tamm, Heilbronn und Beilstein. Kontaktdaten und Öffnungszeiten stehen auf der jeweiligen Standortseite.",
   },
   {
     scope: "home",
@@ -165,7 +176,7 @@ export const NAV: NavItem[] = [
     label: "Kontakt",
     children: [
       { href: "/schaden-melden", label: "Kontakt", text: "Anfrage, Schadenmeldung, Rückruf" },
-      { href: "/standorte", label: "Standorte", text: "Tamm & Heilbronn – Adressen, Öffnungszeiten" },
+      { href: "/standorte", label: "Standorte", text: "Tamm, Heilbronn & Beilstein – Adressen, Öffnungszeiten" },
     ],
   },
 ];

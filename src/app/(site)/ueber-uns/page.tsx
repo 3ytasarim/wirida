@@ -45,7 +45,7 @@ export default async function AboutPage() {
               WIRIDA steht für „Wir richten dein Auto“. Die WIRIDA GmbH wurde 2026 gegründet. Unser Team bringt seine persönliche Branchenerfahrung in die gemeinsame Arbeit ein.
             </p>
             <p className="reveal">
-              An unseren Standorten in Tamm und Heilbronn verbinden wir Werkstattservice mit digitalen Anfragen. So können Sie uns Ihr Anliegen und bei Bedarf Fotos direkt über die Website senden.
+              An unseren Standorten in Tamm, Heilbronn und Beilstein verbinden wir Werkstattservice mit digitalen Anfragen. So können Sie uns Ihr Anliegen und bei Bedarf Fotos direkt über die Website senden.
             </p>
             <p className="reveal">
               Wir sind für alle Fahrzeughalter da: unabhängig von Marke, Klasse und Fahrzeugwert. Privatkunden profitieren von einem Ansprechpartner für alles, Geschäftskunden von planbaren Abläufen und
@@ -61,7 +61,7 @@ export default async function AboutPage() {
             className="sb-center"
             stats={[
               { value: services.length, label: "Geschäftsbereiche", detail: "von Karosserie & Lack bis Mobilität – alles unter einem Dach." },
-              { value: locations.length || 2, label: "Standorte", detail: "in Tamm und Heilbronn, für den Raum Stuttgart, Ludwigsburg und Heilbronn." },
+              { value: locations.length || 3, label: "Standorte", detail: "in Tamm, Heilbronn und Beilstein, für den Raum Stuttgart, Ludwigsburg und Heilbronn." },
               { value: 1, label: "Ansprechpartner", detail: "für Ihren gesamten Schaden – inklusive Versicherung und Ersatzmobilität." },
             ]}
           />

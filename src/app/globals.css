@@ -1516,6 +1516,9 @@ select.field option {
 }
 [data-on] .mv-map { filter: none; }
 .geo-card:hover .mv-map { transform: translate(calc(var(--px) * -2.4%), calc(var(--py) * -2.4%)) scale(1.12); }
+/* Übersichtskarten: Ortsmitte und Marker nach oben, damit der Stadtname frei steht */
+.mv-tilt .mv-map { inset: -36% -4% 4%; }
+.mv-tilt .mv-pin { top: 34%; }
 .mv-img { opacity: 1; }
 .mv-light { display: none; }
 [data-theme="light"] .mv-dark { display: none; }

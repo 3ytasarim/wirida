@@ -69,7 +69,6 @@ export const getPageSeo = cache(async (path: string) => {
 const fallbackLocations = () =>
   LOCATION_SEEDS.map((l) => ({
     id: l.slug,
-    ...l,
     street: "",
     zip: "",
     phone: "",
@@ -78,6 +77,7 @@ const fallbackLocations = () =>
     mapUrl: "",
     lat: null as number | null,
     lng: null as number | null,
+    ...l,
     published: true,
     updatedAt: new Date(0),
   }));

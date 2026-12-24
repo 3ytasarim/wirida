@@ -269,7 +269,7 @@ export default async function HomePage() {
       <section className="py-24 sm:py-32" aria-labelledby="standorte-title">
         <Container>
           <SectionTitle title={<span id="standorte-title">Unsere Standorte</span>} />
-          <div className="mt-14 grid gap-5 md:grid-cols-2">
+          <div className="mt-14 grid gap-5 md:max-lg:grid-cols-2 md:max-lg:[&>*:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-3">
             {locations.map((l, i) => (
               <LocationCard key={l.slug} l={l} index={i} />
             ))}

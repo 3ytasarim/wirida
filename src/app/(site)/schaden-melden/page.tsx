@@ -113,7 +113,7 @@ export default async function SchadenMeldenPage() {
           <h2 id="ks-standorte" className="reveal font-wide display-md font-semibold uppercase">
             Vorbeikommen.
           </h2>
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {locations.map((l, i) => {
               const [lat, lng] = coordsOf(l);
               const addr = [l.street, [l.zip, l.city].filter(Boolean).join(" ")].filter(Boolean).join(", ");
@@ -121,11 +121,11 @@ export default async function SchadenMeldenPage() {
                 <article key={l.slug} className="group overflow-hidden rounded-[22px] border border-white/10 bg-ink-2">
                   <div className="geo-card @container relative isolate aspect-[16/9] overflow-hidden border-b border-white/10" style={{ "--d": `${i * 180}ms` } as CSSProperties}>
                     <MapVisual slug={mapSlug(l.slug)} lat={lat} lng={lng} />
-                    <span className="absolute bottom-6 left-6 font-wide text-[clamp(2rem,10cqi,4rem)] leading-[0.9] font-semibold uppercase sm:bottom-8 sm:left-8">
+                    <span className="absolute bottom-6 left-6 font-wide text-[clamp(1.6rem,10cqi,4rem)] leading-[0.9] font-semibold uppercase sm:bottom-8 sm:left-8">
                       <GeoTitle city={l.city} />
                     </span>
                   </div>
-                  <div className="grid gap-4 p-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:p-8">
+                  <div className="grid gap-4 p-6 sm:max-lg:grid-cols-[minmax(0,1fr)_auto] sm:max-lg:items-end sm:p-8">
                     <div className="min-w-0">
                       <h3 className="font-semiwide text-lg font-semibold">{l.name}</h3>
                       <p className="mt-2 flex gap-3 text-white/65">
