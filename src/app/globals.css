@@ -2078,21 +2078,15 @@ select.field option {
 @keyframes imq { to { transform: translateX(calc(-100% - var(--imq-gap))); } }
 @media (prefers-reduced-motion: reduce) { .imq-track { animation: none; } }
 
-/* ── Kennzahlen als Drehzahlmesser ── */
-.gs-card circle { fill: none; }
-.gs-base { stroke: rgb(var(--fg) / 0.09); stroke-width: 6; stroke-linecap: round; }
-.gs-redzone { stroke: rgb(214 69 58 / 0.55); stroke-width: 6; }
-.gs-arc { stroke: var(--fg-hi); stroke-width: 6; stroke-linecap: round; }
-.gs-tick { stroke: rgb(var(--fg) / 0.35); stroke-width: 1.4; stroke-linecap: round; }
-.gs-tick.gs-red { stroke: rgb(214 69 58 / 0.9); }
-.gs-needle { transform-origin: 60px 60px; transform: rotate(-135deg); }
-.gs-needle line { stroke: rgb(214 69 58); stroke-width: 2.4; stroke-linecap: round; }
-.gs-hub { fill: var(--fg-hi) !important; stroke: rgb(var(--fg) / 0.25); stroke-width: 1.5; }
-.gs-needle-wrap { transform-origin: 60px 60px; }
-/* Leerlauf: Nadel zittert minimal, wie ein laufender Motor */
-.gs-idle .gs-needle-wrap { animation: gs-idle 0.32s ease-in-out infinite alternate; }
-@keyframes gs-idle { from { transform: rotate(-0.8deg); } to { transform: rotate(0.8deg); } }
-@media (prefers-reduced-motion: reduce) { .gs-idle .gs-needle-wrap { animation: none; } }
+/* ── Kennzahlen als Ring-Karten ── */
+.rs-card circle { fill: none; }
+.rs-path { stroke: rgb(var(--fg) / 0.28); stroke-width: 1; stroke-dasharray: 2 5; }
+.rs-base { stroke: rgb(var(--fg) / 0.12); stroke-width: 6.5; }
+.rs-arc { stroke: var(--fg-hi); stroke-width: 6.5; stroke-linecap: round; }
+.rs-card .rs-dot { fill: var(--color-signal); filter: drop-shadow(0 0 4px var(--color-signal)); }
+.rs-orbit { transform-box: view-box; transform-origin: 60px 60px; animation: rs-orbit var(--rs-t, 10s) linear var(--rs-d, 0s) infinite; }
+@keyframes rs-orbit { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rs-orbit { animation: none; transform: rotate(50deg); } }
 
 /* Shine: ein breites Lichtband läuft deutlich sichtbar über die Schrift („ein Anspruch.“) */
 .text-shine {

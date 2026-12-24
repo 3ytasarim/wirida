@@ -14,7 +14,7 @@ import { AblaufStage, type AblaufScene, type AblaufStep } from "@/components/hom
 import { PartnerComparison } from "@/components/business/partner-comparison";
 import { HOME_COMPARISON } from "@/content/packages";
 import { WorkshopScene } from "@/components/home/workshop-scene";
-import { GaugeStats } from "@/components/home/gauge-stats";
+import { RingStats } from "@/components/home/ring-stats";
 
 /** Ablauf als Works Wheel (21st.dev crafterui) – Ring → Trommel beim Scrollen/Ziehen. */
 // Ablauf: eine Limousine im Studio – die Leistungen in derselben Reihenfolge und mit denselben Namen wie auf der Leistungen-Seite,
@@ -150,12 +150,12 @@ export default async function HomePage() {
       <section className="pt-14 pb-12 sm:pt-16 sm:pb-16" aria-label="WIRIDA in Zahlen">
         <Container>
           <div>
-            <GaugeStats
+            <RingStats
               stats={[
-                { value: 20000, label: "Autos repariert", share: 0.78 },
+                { value: 20000, label: "Autos repariert", share: 1 },
                 { value: 12000, label: "Zufriedene Kunden", share: 0.62 },
-                { value: Number(s.years) || 30, label: "Jahre Erfahrung", share: 0.7 },
-                { value: 1, label: "Ansprechpartner des Vertrauens", share: 0.5 },
+                { value: Number(s.years) || 30, label: "Jahre Erfahrung", share: 1 },
+                { value: 1, label: "Ansprechpartner des Vertrauens", share: 1 },
               ]}
             />
           </div>
