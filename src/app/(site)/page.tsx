@@ -25,6 +25,7 @@ const ABLAUF_SCENE: Record<string, AblaufScene> = {
   "smart-repair": "karosserie",
   "felgeninstandsetzung-cnc": "felgen",
   "fahrzeugaesthetik-werterhaltung": "aufbereitung",
+  fahrzeugfolierung: "folie",
   schadenmanagement: "melden",
   "mobilitaet-fahrzeugservice": "uebergeben",
 };
@@ -40,16 +41,60 @@ import { getFaqs, getLocations, getPageSeo, getServices } from "@/lib/data";
 import { getSettings, telLink, whatsappLink } from "@/lib/settings";
 import { buildMetadata } from "@/lib/seo";
 import { BUSINESS_SEGMENTS } from "@/content/site";
+import { STOCK_BUSINESS } from "@/content/stock";
+import { AppTeaser } from "@/components/home/app-teaser";
+import { PartnerLogos } from "@/components/home/partner-logos";
 
-/** Schadensprozess (Startseite) – Fotos: Unsplash-Lizenz, Symbole: Microsoft Fluent Emoji 3D (MIT). */
+/** Schadensprozess (Startseite) – Texte vom Kunden (2026-12-29). */
 const DAMAGE_STEPS: DamageStep[] = [
-  { title: "Schadenmeldung", short: "Meldung", text: "Online melden – ohne Kundenkonto, gern mit Fotos vom Schaden.", icon: "phone" },
-  { title: "Schadenaufnahme und Dokumentation", short: "Aufnahme", text: "Wir nehmen den Schaden auf und dokumentieren ihn mit Fotos.", icon: "camera" },
-  { title: "Bewertung", short: "Bewertung", text: "Kalkulation und transparente Einschätzung der Reparatur.", icon: "calc" },
-  { title: "Abstimmung", short: "Abstimmung", text: "Wir besprechen die nächsten Schritte und den Termin mit Ihnen.", icon: "handshake" },
-  { title: "Reparatur", short: "Reparatur", text: "Fachgerechte Instandsetzung in unserer Werkstatt.", icon: "wrench" },
-  { title: "Qualitätskontrolle", short: "Kontrolle", text: "Wir prüfen die ausgeführten Arbeiten vor der Übergabe.", icon: "check" },
-  { title: "Fahrzeugübergabe", short: "Übergabe", text: "Sie erhalten Ihr Fahrzeug zurück – bereit für die Straße.", icon: "key" },
+  {
+    title: "Schaden­meldung",
+    short: "Meldung",
+    text: "Melden Sie Ihren Fahrzeugschaden bequem über unsere WIRIDA-App, online, telefonisch oder persönlich. Gerne können Sie uns bereits vorab Fotos des Schadens digital übermitteln.",
+    icon: "phone",
+  },
+  {
+    title: "Erstkontakt & Mobilität",
+    short: "Erstkontakt",
+    text: "Wir besprechen Ihr Anliegen, klären die nächsten Schritte und organisieren bei Bedarf die Fahrzeugabholung sowie eine passende Ersatzmobilität.",
+    icon: "truck",
+  },
+  {
+    title: "Schaden­aufnahme & Kosten­voranschlag",
+    short: "Aufnahme",
+    text: "Wir begutachten und dokumentieren den Fahrzeugschaden, ermitteln das technisch und wirtschaftlich geeignete Reparaturverfahren und erstellen einen individuellen Kostenvoranschlag.",
+    icon: "calc",
+  },
+  {
+    title: "Abstimmung & Auftrags­freigabe",
+    short: "Freigabe",
+    text: "Wir besprechen den Kostenvoranschlag mit Ihnen und vereinbaren den Reparaturtermin. Auf Wunsch können Sie Ihren Reparaturauftrag auch digital über die WIRIDA-App freigeben. Bei Versicherungsschäden unterstützen wir Sie bei der Schadenabwicklung.",
+    icon: "handshake",
+  },
+  {
+    title: "Professionelle Instand­setzung",
+    short: "Reparatur",
+    text: "Unsere spezialisierten Fachkräfte setzen Ihr Fahrzeug fachgerecht instand. Durch die Bündelung verschiedener Fachbereiche und Dienstleistungen erhalten Sie sämtliche vereinbarten Reparaturleistungen aus einer Hand – zentral koordiniert, effizient und wirtschaftlich. Über die WIRIDA-App können Sie sich über den aktuellen Bearbeitungsstatus informieren.",
+    icon: "wrench",
+  },
+  {
+    title: "Qualitäts­kontrolle",
+    short: "Kontrolle",
+    text: "Vor der Fahrzeugübergabe überprüfen wir die ausgeführten Arbeiten im Rahmen einer abschließenden Qualitätskontrolle. Sobald Ihr Fahrzeug zur Übergabe bereitsteht, informieren wir Sie.",
+    icon: "check",
+  },
+  {
+    title: "Fahrzeug­übergabe & Rück­lieferung",
+    short: "Übergabe",
+    text: "Sie erhalten Ihr Fahrzeug fachgerecht instand gesetzt und gereinigt zurück. Es steht zur persönlichen Abholung bereit oder wird auf Wunsch zu Ihnen zurückgebracht. Wir erläutern die ausgeführten Arbeiten und schließen den Auftrag transparent ab.",
+    icon: "key",
+  },
+];
+
+/** „Für Privatkunden und Geschäftskunden“: Privatkunden + die fünf Branchen der Geschäftskundenseite. */
+const CUSTOMER_GROUPS = [
+  { title: "Privatkunden", text: "Umfassendes Leistungsangebot und unkomplizierter Service für Ihr Fahrzeug.", href: "/leistungen", image: "/images/wirida/vertrauen.webp" },
+  ...BUSINESS_SEGMENTS.map((x, i) => ({ ...x, href: "/business", image: STOCK_BUSINESS[i].src })),
 ];
 
 export const revalidate = 3600;
@@ -61,7 +106,7 @@ export async function generateMetadata() {
 
 export default async function HomePage() {
   const [s, services, faqs, locations] = await Promise.all([getSettings(), getServices(), getFaqs("home"), getLocations()]);
-  const ablauf: AblaufStep[] = services.map((x, i) => ({ id: x.slug, name: `${String(i + 1).padStart(2, "0")} ${x.title}`, subtitle: x.tagline, scene: ABLAUF_SCENE[x.slug] ?? "bewerten" }));
+  const ablauf: AblaufStep[] = services.map((x, i) => ({ id: x.slug, name: `${String(i + 1).padStart(2, "0")} ${x.title}`, subtitle: x.tagline, scene: ABLAUF_SCENE[x.slug] ?? "bewerten", href: `/leistungen/${x.slug}` }));
   // Admin-Video hat Vorrang; DEMO_HERO_VIDEO nur lokal (.env.local) für Vorschau mit Fremdmaterial.
   const heroVideo = s.heroVideo || process.env.DEMO_HERO_VIDEO || "";
   const wa = whatsappLink(s);
@@ -85,10 +130,12 @@ export default async function HomePage() {
           <div className="my-auto py-10">
           <HeroTitle className="font-wide hero-h1 leading-[0.92] tracking-[-0.03em] font-semibold uppercase" lines={[titleLines.slice(0, half).join(" "), titleLines.slice(half).join(" ")]} />
           <p className="fade-up mt-6 max-w-2xl font-semiwide text-xl leading-snug font-semibold text-paper sm:text-2xl" style={{ ["--d" as string]: "1000ms" }}>
-            Ihr Fahrzeug- und Schadenzentrum in Tamm und Heilbronn.
+            Ihr Fahrzeug- und Schadenzentrum an drei Standorten.
           </p>
-          <p className="fade-up mt-3 max-w-xl text-lg leading-relaxed text-white/75" style={{ ["--d" as string]: "1150ms" }}>
-            Professionelle Fahrzeugreparatur, innovative Technologie und Werterhaltung in Tamm und Heilbronn.
+          <p className="fade-up mt-4 max-w-2xl pr-10 text-base leading-relaxed text-white/75 sm:pr-0 sm:text-lg" style={{ ["--d" as string]: "1150ms" }}>
+            WIRIDA steht für professionelle Fahrzeugreparatur, innovative Technologien und wirtschaftliche Lösungen zum Werterhalt Ihres Fahrzeugs. Von der Unfallinstandsetzung über Karosserie- und
+            Lackierarbeiten bis hin zu spezialisierten Reparaturverfahren und professioneller Fahrzeugaufbereitung vereinen wir zahlreiche Leistungen aus einer Hand – markenübergreifend, effizient und
+            kundenorientiert.
           </p>
           <div className="fade-up mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={{ ["--d" as string]: "1300ms" }}>
             <Btn href="/schaden-melden" data-cta="hero-schaden-melden">
@@ -128,12 +175,12 @@ export default async function HomePage() {
               <h2 id="intro-title" className="reveal font-wide display-lg font-semibold uppercase">
                 Alles aus <span className="text-chrome">einer Hand.</span>
               </h2>
-              <p className="reveal mt-8 max-w-xl text-xl leading-relaxed text-white/70" style={{ ["--d" as string]: "80ms" }}>
-                WIRIDA ist ein modernes Fahrzeug- und Schadenzentrum. Wir verbinden moderne Technologie, handwerkliche Präzision und Servicekonzepte, die Ihnen den Alltag leichter
-                machen.
+              <p className="reveal mt-8 max-w-xl text-lg leading-relaxed text-white/75" style={{ ["--d" as string]: "80ms" }}>
+                WIRIDA vereint handwerkliche Präzision, innovative Technologien und ein umfassendes Leistungsspektrum unter einem Dach. Wir bündeln spezialisierte Reparatur- und
+                Serviceleistungen, reduzieren unnötige Wege und bieten Ihnen wirtschaftliche Lösungen rund um Ihr Fahrzeug.
               </p>
-              <p className="reveal mt-5 max-w-xl text-lg leading-relaxed text-white/60" style={{ ["--d" as string]: "140ms" }}>
-                Für Privat- und Geschäftskunden. Für jede Marke, jede Fahrzeugklasse und jeden Fahrzeugwert.
+              <p className="reveal mt-5 max-w-xl text-lg leading-relaxed text-white/65" style={{ ["--d" as string]: "140ms" }}>
+                Ein zentraler Ansprechpartner – von der Fahrzeugabholung bis zur Rückgabe. Für Privat- und Geschäftskunden, markenübergreifend und unabhängig von der Fahrzeugklasse.
               </p>
               <div className="reveal mt-10" style={{ ["--d" as string]: "200ms" }}>
                 <Btn href="/ueber-uns" variant="ghost">
@@ -180,6 +227,7 @@ export default async function HomePage() {
         <VideoFrame />
       </div>
       <DamageProcess steps={DAMAGE_STEPS} />
+      <AppTeaser />
       {/* ── WERKSTATT-BILD: schmales Band, das Foto steht beim Scrollen fest ─── */}
       <section data-theme="dark" className="wk-band bg-ink" aria-label="Einblick in die Werkstatt">
         <div className="wk-band-rail">
@@ -204,7 +252,9 @@ export default async function HomePage() {
           <div className="mt-10 grid gap-12 sm:mt-14 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <p className="reveal max-w-md text-lg leading-relaxed text-ink/70">
-                Wir unterstützen Autohäuser, Flotten und weitere Geschäftskunden bei der Fahrzeugaufbereitung, Reparatur, Werterhaltung und Logistik. Gemeinsam stimmen wir den Leistungsumfang und Ablauf individuell auf Ihren Bedarf ab. Fragen Sie jetzt die passende Leistung für Ihre Fahrzeuge an.
+                Ob Privatfahrzeug, Firmenwagen oder Fahrzeugflotte – WIRIDA bietet bedarfsgerechte Reparatur- und Servicelösungen für unterschiedlichste Anforderungen. Privatkunden profitieren von
+                unserem umfassenden Leistungsangebot und unkomplizierten Service. Geschäftskunden unterstützen wir mit gebündelten Dienstleistungen, effizienten Arbeitsabläufen und wirtschaftlichen
+                Lösungen zur Werterhaltung ihrer Fahrzeuge.
               </p>
               <div className="reveal mt-8 flex flex-wrap gap-3">
                 <Btn href="/schaden-melden?anliegen=angebot" variant="dark" data-cta="home-kunden-angebot">
@@ -216,7 +266,7 @@ export default async function HomePage() {
               </div>
             </div>
             <div className="lg:col-span-7">
-              <BusinessList segments={BUSINESS_SEGMENTS.slice(0, 6)} />
+              <BusinessList segments={CUSTOMER_GROUPS} />
             </div>
           </div>
         </Container>
@@ -276,6 +326,8 @@ export default async function HomePage() {
           </div>
         </Container>
       </section>
+
+      <PartnerLogos />
 
       <FaqSection items={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
 

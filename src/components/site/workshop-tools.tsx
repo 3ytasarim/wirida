@@ -2,20 +2,20 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 
 /**
- * Werkstatttechnik als „Render“-Kacheln: das Bild steht zuerst als kühle Graustufen-
+ * Einzelleistungen als „Render“-Kacheln: das Bild steht zuerst als kühle Graustufen-
  * Vorschau (wie ein Render-Durchlauf), dann zieht eine Teal-Scan-Kante die fertige,
  * farbige Aufnahme darüber. Danach blenden HUD-Messwerte ein; ein Lichtschimmer läuft
  * in Abständen über das Bild. Reines CSS über .reveal → .is-in; ohne Bewegung bei
  * prefers-reduced-motion.
  */
 
-type Tool = { id: string; title: string; text: string; alt: string; file?: string; featured?: boolean; hud?: [string, string][] };
+type Tool = { id: string; title: string; text: string; alt: string; file?: string; featured?: boolean; hud?: [string, string][]; hudLow?: boolean };
 
 const MECHANIK: Tool[] = [
   {
     id: "achsvermessung",
     title: "Achs­vermessung",
-    text: "Spur und Sturz werden mit einem kamerabasierten Messsystem erfasst und nach Herstellervorgabe eingestellt.",
+    text: "Fahrwerksgeometrie prüfen, etwa nach einem Unfall oder bei ungleichmäßigem Reifenverschleiß.",
     alt: "Fahrzeug auf einem 3D-Achsvermessungsstand mit Messkameras und Radzielen",
     featured: true,
     hud: [
@@ -26,19 +26,20 @@ const MECHANIK: Tool[] = [
   },
   {
     id: "adas",
+    file: "wirida/adas",
     title: "ADAS-Kalibrierung",
     text: "Kamera- und Radarsysteme werden nach Reparatur oder Scheibentausch mit Kalibriertafeln neu ausgerichtet.",
-    alt: "Fahrzeug vor einem ADAS-Kalibrierrahmen mit Zieltafel",
+    alt: "WIRIDA-Techniker kalibriert Fahrerassistenzsysteme vor einer Kalibriertafel",
     featured: true,
     hud: [
       ["Kamera", "kalibriert"],
       ["Radar", "kalibriert"],
     ],
   },
-  { id: "hebebuehne", title: "Hebebühnen", text: "Freier Zugang zu Fahrwerk, Bremsen und Unterboden.", alt: "Fahrzeug auf einer Zwei-Säulen-Hebebühne" },
-  { id: "diagnose", title: "Diagnose­geräte", text: "Fehlerspeicher auslesen, Messwerte prüfen, Systeme codieren.", alt: "Diagnosetablet mit OBD-Stecker" },
-  { id: "klima", title: "Klima­service", text: "Kältemittel absaugen, prüfen und neu befüllen.", alt: "Klimaservicegerät an einem Fahrzeug" },
-  { id: "techniker", file: "techniker-wirida-v2", title: "Techniker", text: "Geschulte Fachleute, die jeden Schritt dokumentieren.", alt: "WIRIDA-Techniker mit Schürze prüft ein Fahrzeug am Tablet" },
+  { id: "hebebuehne", title: "Wartung und Reparatur", text: "Anstehende Arbeiten, abgestimmt auf Ihr Fahrzeug.", alt: "Fahrzeug auf einer Zwei-Säulen-Hebebühne" },
+  { id: "diagnose", title: "Fahrzeug­diagnose & Prüf­dienst­leistungen", text: "Relevante Fehler auslesen und mögliche Ursachen prüfen.", alt: "Diagnosetablet mit OBD-Stecker" },
+  { id: "klima", title: "Klima­service", text: "Funktion der Klimaanlage prüfen und den Servicebedarf klären.", alt: "Klimaservicegerät an einem Fahrzeug" },
+  { id: "mechanik", file: "wirida/mechanik", title: "Kfz-Mechanik", text: "Mechanische Bauteile prüfen und den Reparaturbedarf mit Ihnen besprechen.", alt: "WIRIDA-Techniker arbeitet am offenen Motorraum" },
 ];
 
 /** HUD-Angaben sind reine Bildgestaltung, keine Messwerte eines echten Auftrags. */
@@ -56,9 +57,10 @@ const KAROSSERIE: Tool[] = [
   },
   {
     id: "lackierung",
+    file: "wirida/lackierkabine-2", hudLow: true,
     title: "Fahrzeug­lackierung",
     text: "Fläche vorbereiten, Farbton auf Ihr Fahrzeug abstimmen und den neuen Lackaufbau auftragen.",
-    alt: "Abgeklebtes Fahrzeug in der Lackierkabine mit Lackierpistole",
+    alt: "Lackierer in der Lackierkabine an einem abgeklebten Fahrzeug",
     featured: true,
     hud: [
       ["Farbton", "abgestimmt"],
@@ -67,30 +69,34 @@ const KAROSSERIE: Tool[] = [
   },
   {
     id: "karosserie",
+    file: "wirida/karosserieinstandsetzung",
     title: "Karosserie­instand­setzung",
     text: "Beschädigte Karosserieteile prüfen, ausrichten und für den Lack vorbereiten.",
-    alt: "Gespachteltes Seitenteil mit Zughammer und Karosseriewerkzeug",
+    alt: "WIRIDA-Techniker richtet einen beschädigten Kotflügel",
   },
   {
     id: "hagel",
+    file: "wirida/hagelschaden",
     title: "Hagel­schaden",
     text: "Dellen unter Streifenlicht sichtbar machen und das passende Verfahren wählen.",
-    alt: "Motorhaube mit Hageldellen unter einer Streifenlicht-Lampe",
+    alt: "WIRIDA-Techniker prüft eine Motorhaube unter Lichtstreifen auf Hageldellen",
   },
   {
     id: "autoglas",
+    file: "wirida/autoglas",
     title: "Autoglas & Assistenz­systeme",
     text: "Glasschaden prüfen und klären, ob danach eine Kalibrierung nötig ist.",
-    alt: "Windschutzscheibe mit Saughebern über einem Fahrzeug, Kamera im Scheibenkopf",
+    alt: "WIRIDA-Techniker setzt eine Windschutzscheibe ein",
   },
 ];
 
 const SMART_REPAIR: Tool[] = [
   {
     id: "spot-repair",
+    file: "wirida/spot", hudLow: true,
     title: "Spot Repair",
     text: "Kleine, örtlich begrenzte Lackschäden je nach Zustand gezielt bearbeiten statt das ganze Teil zu lackieren.",
-    alt: "Abgeklebte Stoßfängerecke mit kleiner Lackierpistole und Trocknungslampe",
+    alt: "Lackierer bearbeitet eine kleine Stelle an einem abgedeckten Fahrzeug",
     featured: true,
     hud: [
       ["Fläche", "begrenzt"],
@@ -116,9 +122,10 @@ const SMART_REPAIR: Tool[] = [
   },
   {
     id: "leder-reparatur",
+    file: "wirida/smart-repair-leder",
     title: "Leder­reparatur",
     text: "Kratzer, Abrieb und kleine Schäden an Lederoberflächen bearbeiten.",
-    alt: "Ledersitz mit Abriebstelle, Spachtel und Lederfarben",
+    alt: "WIRIDA-Techniker repariert einen Ledersitz",
   },
   {
     id: "innenraum-reparatur",
@@ -128,9 +135,10 @@ const SMART_REPAIR: Tool[] = [
   },
   {
     id: "felgen-cnc",
+    file: "wirida/cnc-felgeninstandsetzung",
     title: "Felgen & CNC",
     text: "Glanzgedrehte Felgen auf der CNC-Drehmaschine optisch aufbereiten.",
-    alt: "Aluminiumfelge in einer CNC-Drehmaschine",
+    alt: "WIRIDA-Techniker bedient eine CNC-Maschine mit eingespannter Felge",
   },
 ];
 
@@ -165,33 +173,135 @@ const AESTHETIK: Tool[] = [
   },
   {
     id: "aussen",
+    file: "wirida/aufbereitung",
     title: "Außen­aufbereitung",
     text: "Aufbereitung und Pflege von Lack und Außenflächen.",
-    alt: "Fahrzeug unter Schaum in der Waschhalle",
-  },
-  {
-    id: "ppf",
-    title: "Lackschutz­folie (PPF)",
-    text: "Transparente Folie zum Schutz ausgewählter Lackflächen.",
-    alt: "Transparente Schutzfolie wird auf einen Kotflügel aufgezogen",
-  },
-  {
-    id: "folierung",
-    title: "Fahrzeug­folierung",
-    text: "Neue Farbe oder Oberfläche durch Folie statt Lack.",
-    alt: "Fahrzeug, zur Hälfte mit türkisfarbener Folie beklebt",
+    alt: "Fahrzeug mit Reinigungsschaum bei der Aufbereitung",
   },
   {
     id: "trockeneis",
+    file: "wirida/trockeneis",
     title: "Trockeneis­reinigung",
     text: "Geeignete Oberflächen nach vorheriger Prüfung schonend reinigen.",
-    alt: "Trockeneisstrahl reinigt Radhaus und Fahrwerk",
+    alt: "WIRIDA-Techniker reinigt ein Fahrzeug auf der Hebebühne mit Trockeneis",
   },
   {
     id: "leder-pflege",
     title: "Leder­reinigung & Reparatur",
     text: "Leder pflegen und geeignete Schadstellen gezielt bearbeiten.",
     alt: "Cognacfarbener Ledersitz, zur Hälfte gereinigt, mit Bürste",
+  },
+];
+
+const FOLIERUNG: Tool[] = [
+  {
+    id: "ppf",
+    file: "wirida/ppf-folierung",
+    title: "Lackschutz­folie (PPF)",
+    text: "Transparente Folie zum Schutz ausgewählter Lackflächen.",
+    alt: "WIRIDA-Techniker bringt Lackschutzfolie auf einer Fronthaube an",
+    featured: true,
+    hud: [
+      ["Folie", "transparent"],
+      ["Originallack", "geschützt"],
+    ],
+  },
+  {
+    id: "folierung",
+    file: "wirida/fahrzeugfolierung",
+    title: "Fahrzeug­folierung",
+    text: "Neue Farbe oder Oberfläche durch Folie statt Lack.",
+    alt: "WIRIDA-Techniker foliert eine Motorhaube",
+    featured: true,
+    hud: [
+      ["Oberfläche", "matt"],
+      ["Verklebung", "läuft"],
+    ],
+  },
+];
+
+const SCHADEN: Tool[] = [
+  {
+    id: "aufnahme",
+    file: "wirida/schadenmanagement",
+    title: "Schaden­aufnahme & Bewertung",
+    text: "Fotodokumentation, Kalkulation und transparente Einschätzung.",
+    alt: "WIRIDA-Techniker nimmt einen Schaden am Tablet auf",
+    featured: true,
+    hud: [
+      ["Fotos", "erfasst"],
+      ["Kalkulation", "läuft"],
+    ],
+  },
+  {
+    id: "abwicklung",
+    title: "Schaden­abwicklung",
+    text: "Wir übernehmen die Kommunikation mit allen Beteiligten.",
+    alt: "Tablet, Telefon und Headset auf einem Tisch vor einem beschädigten Fahrzeug",
+    featured: true,
+    hud: [
+      ["Ansprechpartner", "1"],
+      ["Status", "abgestimmt"],
+    ],
+  },
+  {
+    id: "koordination",
+    file: "werkstatt/karosserie",
+    title: "Koordination der Reparatur",
+    text: "Ein Ablauf, ein Terminplan, ein Ansprechpartner.",
+    alt: "Gespachteltes Seitenteil mit Zughammer und Karosseriewerkzeug",
+  },
+  {
+    id: "partner",
+    title: "Vermittlung an Partner­betriebe",
+    text: "Geprüfte Partner für Leistungen außerhalb unseres Hauses.",
+    alt: "Drei beleuchtete Werkstattplätze, durch Lichtlinien verbunden",
+  },
+  {
+    id: "versicherung",
+    file: "werkstatt/unfall",
+    title: "Versicherungs­abwicklung",
+    text: "Hilfe bei Haftpflicht-, Kasko- und Leasingschäden.",
+    alt: "Beschädigtes Fahrzeug bei der Vermessung in der Werkstatt",
+  },
+];
+
+const MOBILITAET: Tool[] = [
+  {
+    id: "transport",
+    file: "wirida/abschleppwagen",
+    title: "Fahrzeug­transport",
+    text: "Transport auch unabhängig von einer Reparatur bei WIRIDA.",
+    alt: "Fahrzeug wird auf einem WIRIDA-Transporter gesichert",
+    featured: true,
+    hud: [
+      ["Ladung", "gesichert"],
+      ["Route", "geplant"],
+    ],
+  },
+  {
+    id: "holbring",
+    file: "wirida/hol-und-bringservice",
+    title: "Hol- und Bring­service",
+    text: "Abholung und Rückgabe zum vereinbarten Termin, nach Absprache.",
+    alt: "WIRIDA-Transporter mit geladenem Kundenfahrzeug",
+    featured: true,
+    hud: [
+      ["Abholung", "bestätigt"],
+      ["Rückgabe", "geplant"],
+    ],
+  },
+  {
+    id: "vermietung",
+    title: "Fahrzeug­vermietung",
+    text: "Ein Fahrzeug für Ihren Zeitraum anfragen. Wir prüfen die Verfügbarkeit.",
+    alt: "Vier Fahrzeuge verschiedener Klassen nebeneinander",
+  },
+  {
+    id: "ersatz",
+    title: "Ersatz­mobilität",
+    text: "Mobil bleiben, während Ihr Fahrzeug bei uns ist.",
+    alt: "Fahrzeugschlüssel auf einem Tisch, dahinter ein bereitstehendes Fahrzeug",
   },
 ];
 
@@ -206,9 +316,9 @@ export const WORKSHOP_SECTIONS: Record<string, Section> = {
     tools: KAROSSERIE,
   },
   "mechanik-fahrzeugtechnik": {
-    eyebrow: "Werkstatttechnik",
-    title: "Echte Technik. Präzise eingestellt.",
-    text: "Hebebühnen, Diagnose- und Klimaservicegeräte, Kalibrierausrüstung – und Techniker, die damit arbeiten.",
+    eyebrow: "Mechanik & Fahrzeugtechnik",
+    title: "Geprüft. Eingestellt. Repariert.",
+    text: "Von der Diagnose bis zur Kalibrierung – die Leistungen unserer Werkstatt im Einzelnen.",
     tools: MECHANIK,
   },
   "smart-repair": {
@@ -220,16 +330,36 @@ export const WORKSHOP_SECTIONS: Record<string, Section> = {
   "fahrzeugaesthetik-werterhaltung": {
     eyebrow: "Aufbereitung & Schutz",
     title: "Glanz, der bleibt. Schutz, der passt.",
-    text: "Von der Politur bis zur Folie: abgestimmt auf Zustand und Nutzung Ihres Fahrzeugs.",
+    text: "Von der Politur bis zur Versiegelung: abgestimmt auf Zustand und Nutzung Ihres Fahrzeugs.",
     tools: AESTHETIK,
+  },
+  fahrzeugfolierung: {
+    eyebrow: "Folie & Schutz",
+    title: "Schutz drauf. Look neu.",
+    text: "Transparent zum Schutz des Originallacks oder farbig für eine neue Optik.",
+    tools: FOLIERUNG,
+  },
+  schadenmanagement: {
+    eyebrow: "Schadenmanagement",
+    title: "Ein Schaden. Ein Ansprechpartner.",
+    text: "Aufnehmen, abstimmen, koordinieren – wir begleiten Ihren Schadenfall bis zur Übergabe.",
+    tools: SCHADEN,
+  },
+  "mobilitaet-fahrzeugservice": {
+    eyebrow: "Mobilität",
+    title: "Ihr Auto bewegt. Sie mobil.",
+    text: "Transport, Abholung, Miet- und Ersatzfahrzeug – abgestimmt auf Ihren Termin.",
+    tools: MOBILITAET,
   },
 };
 
 function Card({ t, i, cols }: { t: Tool; i: number; cols: number }) {
-  const src = `/images/werkstatt/${t.file ?? t.id}.webp`;
-  const sizes = t.featured ? "(min-width: 768px) 50vw, 100vw" : `(min-width: 1024px) ${cols === 3 ? 33 : 25}vw, (min-width: 640px) 50vw, 100vw`;
+  // file mit Ordner („wirida/…“) = Bild aus diesem Ordner, sonst /images/werkstatt
+  const f = t.file ?? t.id;
+  const src = f.includes("/") ? `/images/${f}.webp` : `/images/werkstatt/${f}.webp`;
+  const sizes = t.featured ? "(min-width: 768px) 50vw, 100vw" : `(min-width: 1024px) ${Math.round(100 / cols)}vw, (min-width: 640px) 50vw, 100vw`;
   return (
-    <li className={`wt reveal ${t.featured ? "is-feat" : ""}`} style={{ "--d": `${i * 140}ms`, "--k": i } as CSSProperties}>
+    <li className={`wt reveal ${t.featured ? "is-feat" : cols === 2 ? "is-wide" : ""}`} style={{ "--d": `${i * 140}ms`, "--k": i } as CSSProperties}>
       <div className="wt-stage">
         <Image src={src} alt="" aria-hidden fill sizes={sizes} className="wt-pre" />
         <div className="wt-s">
@@ -239,7 +369,7 @@ function Card({ t, i, cols }: { t: Tool; i: number; cols: number }) {
         <span aria-hidden className="wt-scan" />
         <span aria-hidden className="wt-corners" />
         {t.hud && (
-          <dl className="wt-hud">
+          <dl className={`wt-hud ${t.file?.startsWith("wirida/") ? "is-photo" : ""} ${t.hudLow ? "is-low" : ""}`}>
             {t.hud.map(([k, v], j) => (
               <div key={k} style={{ "--j": j } as CSSProperties}>
                 <dt>{k}</dt>
@@ -266,8 +396,8 @@ function Card({ t, i, cols }: { t: Tool; i: number; cols: number }) {
 export function WorkshopTools({ tools, className }: { tools: Tool[]; className?: string }) {
   const feat = tools.filter((t) => t.featured);
   const rest = tools.filter((t) => !t.featured);
-  // 3 oder 6 kleine Kacheln: drei Spalten, sonst vier – so bleibt keine Reihe halb leer
-  const cols = rest.length % 3 === 0 ? 3 : 4;
+  // 2 kleine Kacheln: zwei Spalten, 3 oder 6: drei, sonst vier – so bleibt keine Reihe halb leer
+  const cols = rest.length === 2 ? 2 : rest.length % 3 === 0 ? 3 : 4;
   return (
     <div className={`wt-grid reveal ${className ?? ""}`}>
       <ul className="grid gap-4 md:grid-cols-2">
@@ -275,11 +405,13 @@ export function WorkshopTools({ tools, className }: { tools: Tool[]; className?:
           <Card key={t.id} t={t} i={i} cols={2} />
         ))}
       </ul>
-      <ul className={`mt-4 grid gap-4 sm:grid-cols-2 ${cols === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
-        {rest.map((t, i) => (
-          <Card key={t.id} t={t} i={i + feat.length} cols={cols} />
-        ))}
-      </ul>
+      {rest.length > 0 && (
+        <ul className={`mt-4 grid gap-4 sm:grid-cols-2 ${cols === 2 ? "" : cols === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+          {rest.map((t, i) => (
+            <Card key={t.id} t={t} i={i + feat.length} cols={cols} />
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

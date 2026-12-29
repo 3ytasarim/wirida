@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { STOCK_BUSINESS } from "@/content/stock";
 import { cn } from "@/lib/cn";
 
 /**
@@ -13,7 +12,7 @@ import { cn } from "@/lib/cn";
  * weich dem Zeiger und blendet zwischen den Motiven über. Touch/ohne Hover:
  * reine Liste mit Kurztext. Keine Endlos-Animation, nur Reaktion auf den Nutzer.
  */
-export function BusinessList({ segments }: { segments: { title: string; text: string }[] }) {
+export function BusinessList({ segments }: { segments: { title: string; text: string; href: string; image: string }[] }) {
   const wrap = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(-1);
@@ -49,7 +48,7 @@ export function BusinessList({ segments }: { segments: { title: string; text: st
         {segments.map((s, i) => (
           <li key={s.title} className="reveal border-b border-ink/15" style={{ ["--d" as string]: `${i * 70}ms` }}>
             <Link
-              href="/business"
+              href={s.href}
               onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
               onFocus={() => setActive(i)}
               onBlur={() => setActive(-1)}
@@ -85,10 +84,10 @@ export function BusinessList({ segments }: { segments: { title: string; text: st
           active >= 0 ? "scale-100 opacity-100" : "scale-90 opacity-0",
         )}
       >
-        {STOCK_BUSINESS.slice(0, segments.length).map((img, i) => (
+        {segments.map((img, i) => (
           <Image
-            key={img.src}
-            src={img.src}
+            key={img.title}
+            src={img.image}
             alt=""
             fill
             sizes="320px"

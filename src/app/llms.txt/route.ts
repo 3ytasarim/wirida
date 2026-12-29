@@ -25,6 +25,7 @@ export async function GET() {
     ...services.flatMap((sv) => [`- [${sv.title}](${abs(`/leistungen/${sv.slug}`)}): ${sv.intro}`, ...sv.items.map((i) => `  - ${i.title}`)]),
     "",
     "## Seiten",
+    `- [Leasingrückgabe – Check, Vorbereitung, Checkliste](${abs("/leasingrueckgabe")})`,
     `- [Geschäftskunden – WIRIDA BUSINESS](${abs("/business")})`,
     `- [Über WIRIDA](${abs("/ueber-uns")})`,
     "",

@@ -32,9 +32,10 @@ export default async function BusinessPage() {
       <section className="py-20 sm:py-28">
         <Container>
           <SectionTitle title="Lösungen für Ihre Branche." text="Ob einzelner Schadenfall oder ganze Flotte – wir passen Abläufe, Kommunikation und Konditionen an Ihr Unternehmen an." />
-          <ul aria-label="Branchen" className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <ul aria-label="Branchen" className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-6">
             {BUSINESS_SEGMENTS.map((sg, i) => (
-              <li key={sg.title} className="reveal" style={{ ["--d" as string]: `${(i % 4) * 110}ms` }}>
+              // Fünf Branchen: drei oben, zwei darunter mittig
+              <li key={sg.title} className={`reveal lg:col-span-2 ${i === 3 ? "lg:col-start-2" : ""}`} style={{ ["--d" as string]: `${(i % 3) * 110}ms` }}>
                 <NotchedCard href="/schaden-melden?anliegen=business" title={sg.title} text={sg.text} image={STOCK_BUSINESS[i]?.src ?? STOCK_BUSINESS[0].src} alt={STOCK_BUSINESS[i]?.alt ?? sg.title} index={i} />
               </li>
             ))}
@@ -71,15 +72,19 @@ export default async function BusinessPage() {
       <section className="brushed relative overflow-hidden py-24 sm:py-32" aria-labelledby="b2b-vorteile">
         <Container>
           <CtaMark className="reveal mx-auto mb-8 block h-auto w-[min(70%,16rem)] overflow-visible select-none sm:mb-10" />
-          <h2 id="b2b-vorteile" className="reveal mx-auto max-w-4xl text-center font-wide display-lg font-semibold uppercase">
-            Weniger Standzeit. Mehr Planbarkeit.
+          <h2 id="b2b-vorteile" className="reveal mx-auto max-w-6xl text-center font-wide display-md font-semibold uppercase">
+            <span className="block">Weniger Standzeiten.</span> <span className="block">Mehr Planbarkeit.</span> <span className="block">Mehr Wirtschaftlichkeit.</span>
           </h2>
           <BenefitSteps
             items={[
-              { title: "Ein Ansprechpartner", text: "Feste Kontaktperson für alle Vorgänge – keine Warteschleifen.", icon: "phone" },
-              { title: "Transparente Dokumentation", text: "Fotos, Kalkulation und Status für jeden Schadenfall nachvollziehbar.", icon: "clipboard" },
-              { title: "Alles aus einer Hand", text: "Karosserie, Mechanik, Smart Repair, Felgen, Aufbereitung und Mobilität.", icon: "wrench" },
-              { title: "Hol- und Bringservice", text: "Wir holen Fahrzeuge ab und liefern sie repariert zurück.", icon: "car" },
+              { title: "Ein zentraler Ansprechpartner", text: "Eine feste Kontaktperson für sämtliche Aufträge und gewerkeübergreifenden Abstimmungen.", icon: "headset" },
+              { title: "Transparente Dokumentation", text: "Schadenfotos, Kalkulationen und Bearbeitungsstatus zentral und nachvollziehbar.", icon: "clipboard" },
+              { title: "Alles aus einer Hand", text: "Zahlreiche spezialisierte Reparatur- und Serviceleistungen zentral gebündelt.", icon: "wrench" },
+              { title: "Hol- und Bringservice", text: "Koordinierte Fahrzeugabholung und Rücklieferung für weniger eigenen Logistikaufwand.", icon: "truck" },
+              { title: "Wirtschaftliche Gesamtlösungen", text: "Synergieeffekte durch gebündelte Leistungen und optimierte Reparaturprozesse.", icon: "wallet" },
+              { title: "Planbare Kapazitäten", text: "Individuell abgestimmte Kapazitäten und Terminplanung für regelmäßige Fahrzeugaufträge.", icon: "calendar" },
+              { title: "Optimierte Standzeiten", text: "Abgestimmte Arbeitsabläufe und weniger zusätzliche Fahrzeugtransporte.", icon: "clock" },
+              { title: "Individuelle B2B-Konzepte", text: "Bedarfsgerechte Rahmenvereinbarungen, Servicepakete und individuelle Konditionsmodelle.", icon: "handshake" },
             ]}
           />
         </Container>

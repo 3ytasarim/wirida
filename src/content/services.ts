@@ -1,5 +1,5 @@
 /**
- * Ausgangsinhalte der sieben Geschäftsbereiche (aus dem Website-Konzept der WIRIDA GmbH).
+ * Ausgangsinhalte der acht Leistungsbereiche (aus dem Website-Konzept der WIRIDA GmbH).
  * Werden per Seed in die Datenbank geschrieben und danach im Admin-Panel gepflegt.
  */
 export type ServiceItem = { title: string; text: string };
@@ -44,12 +44,12 @@ export const SERVICE_SEEDS: ServiceSeed[] = [
         q: "Wie lange dauert die Reparatur und wann erhalte ich einen Kostenvoranschlag?",
         a: "Das hängt vom Schaden und vom Reparaturumfang ab. Nach der Begutachtung besprechen wir mit Ihnen die nächsten Schritte.",
       },
-      { q: "Sind Lackierung, Hagelschadenreparatur oder Fahrzeugtransport an beiden Standorten verfügbar?", a: "Fragen Sie den Standort und die gewünschte Leistung direkt bei uns an." },
+      { q: "Sind Lackierung, Hagelschadenreparatur oder Fahrzeugtransport an allen Standorten verfügbar?", a: "Fragen Sie den Standort und die gewünschte Leistung direkt bei uns an." },
     ],
-    seoTitle: "Karosserie & Lackierung in Tamm und Heilbronn | WIRIDA",
+    seoTitle: "Karosserie & Lackierung – Tamm, Heilbronn, Beilstein | WIRIDA",
     seoDescription:
       "Kratzer, Hagel- oder Unfallschaden? Erfahren Sie mehr über Karosseriearbeiten, Lackierung und Unfallinstandsetzung bei WIRIDA.",
-    seoKeywords: "Unfallreparatur, Karosserie, Autolackierung, Hagelschaden, Autoglas, Tamm, Heilbronn",
+    seoKeywords: "Unfallreparatur, Karosserie, Autolackierung, Hagelschaden, Autoglas, Tamm, Heilbronn, Beilstein",
   },
   {
     slug: "mechanik-fahrzeugtechnik",
@@ -104,7 +104,7 @@ export const SERVICE_SEEDS: ServiceSeed[] = [
       },
       { q: "Kann ich mehrere Schäden gleichzeitig melden?", a: "Ja. Fotografieren Sie die betroffenen Stellen möglichst einzeln und senden Sie uns eine Übersicht des Fahrzeugs." },
     ],
-    seoTitle: "Smart Repair in Tamm und Heilbronn | WIRIDA",
+    seoTitle: "Smart Repair – Tamm, Heilbronn, Beilstein | WIRIDA",
     seoDescription: "Kratzer, kleine Dellen oder Schäden im Innenraum? Senden Sie WIRIDA Fotos für eine erste Einschätzung.",
     seoKeywords: "Smart Repair, Dellen entfernen, Spot Repair, Kratzer, Lederreparatur, Kunststoffreparatur",
   },
@@ -151,15 +151,13 @@ export const SERVICE_SEEDS: ServiceSeed[] = [
     body: [
       "Professionelle Fahrzeugaufbereitung. Glanz, Schutz und Werterhaltung.",
       "Eine professionelle Aufbereitung geht über die Fahrzeugwäsche hinaus. Wir prüfen Lack, Innenraum und Materialien und stimmen die Behandlung auf den Zustand und die Nutzung Ihres Fahrzeugs ab.",
-      "Ob Neuwagen, Leasingrückgabe, Wiederverkauf oder Sammlerfahrzeug: Wir stimmen Aufbereitung, Schutz oder Individualisierung auf Ihr Fahrzeug ab. Für Autohäuser und Flotten erstellen wir ein Angebot passend zum Bedarf.",
+      "Ob Neuwagen, Leasingrückgabe, Wiederverkauf oder Sammlerfahrzeug: Wir stimmen Aufbereitung und Schutz auf Ihr Fahrzeug ab. Für Autohäuser und Flotten erstellen wir ein Angebot passend zum Bedarf.",
     ].join("\n\n"),
     items: [
       { title: "Innenraumaufbereitung", text: "Gezielte Reinigung und Pflege von Innenraumoberflächen." },
       { title: "Außenaufbereitung", text: "Aufbereitung und Pflege von Lack und Außenflächen." },
       { title: "Lackkorrektur", text: "Je nach Lackzustand können feine Kratzer und Hologramme reduziert werden." },
       { title: "Keramikversiegelung", text: "Eine Beschichtung, die die Pflege der Oberfläche erleichtern kann." },
-      { title: "Lackschutzfolie (PPF)", text: "Eine Folie zum Schutz ausgewählter Lackflächen." },
-      { title: "Fahrzeugfolierung", text: "Individuelle Gestaltung durch Folien in verschiedenen Farben und Oberflächen." },
       { title: "Trockeneisreinigung", text: "Reinigung geeigneter Oberflächen nach vorheriger Prüfung." },
       { title: "Lederreinigung und Lederreparatur", text: "Pflege und gezielte Bearbeitung geeigneter Schadstellen." },
     ],
@@ -170,8 +168,37 @@ export const SERVICE_SEEDS: ServiceSeed[] = [
       },
     ],
     seoTitle: "Fahrzeugaufbereitung & Werterhaltung | WIRIDA",
-    seoDescription: "Von der Innenraumaufbereitung bis zu Keramikversiegelung und Lackschutzfolie. Fragen Sie ein individuelles Angebot an.",
-    seoKeywords: "Fahrzeugaufbereitung, Lackkorrektur, Keramikversiegelung, Lackschutzfolie, PPF, Fahrzeugfolierung, Trockeneisreinigung",
+    seoDescription: "Von der Innenraumaufbereitung über die Lackkorrektur bis zur Keramikversiegelung. Fragen Sie ein individuelles Angebot an.",
+    seoKeywords: "Fahrzeugaufbereitung, Lackkorrektur, Keramikversiegelung, Innenraumaufbereitung, Trockeneisreinigung",
+  },
+  {
+    slug: "fahrzeugfolierung",
+    title: "Fahrzeugfolierung",
+    shortTitle: "Fahrzeugfolierung",
+    tagline: "Schutz und neuer Look – mit Folie statt Lack.",
+    intro: "Lackschutzfolie und Fahrzeugfolierung: Schutz für den Originallack und individuelle Gestaltung.",
+    body: [
+      "Lackschutzfolie und Fahrzeugfolierung: Schutz für den Originallack und individuelle Gestaltung.",
+      "Eine transparente Lackschutzfolie (PPF) schützt ausgewählte Lackflächen. Mit einer Fahrzeugfolierung erhält Ihr Fahrzeug eine neue Farbe oder Oberfläche, ohne dass umlackiert wird.",
+      "Vor der Folierung prüfen wir den Lackzustand und besprechen mit Ihnen, welche Flächen und welche Folie infrage kommen. Auf dieser Grundlage erstellen wir Ihr Angebot – für einzelne Fahrzeuge ebenso wie für Autohäuser und Flotten.",
+    ].join("\n\n"),
+    items: [
+      { title: "Lackschutzfolie (PPF)", text: "Eine Folie zum Schutz ausgewählter Lackflächen." },
+      { title: "Fahrzeugfolierung", text: "Individuelle Gestaltung durch Folien in verschiedenen Farben und Oberflächen." },
+    ],
+    faq: [
+      {
+        q: "Was ist der Unterschied zwischen Lackschutzfolie und Fahrzeugfolierung?",
+        a: "Lackschutzfolie ist transparent und schützt ausgewählte Lackflächen. Eine Fahrzeugfolierung verändert Farbe oder Oberfläche des Fahrzeugs.",
+      },
+      {
+        q: "Was kostet eine Folierung?",
+        a: "Das hängt von Fahrzeug, Fläche, Folie und Lackzustand ab. Nach der Prüfung erstellen wir ein individuelles Angebot.",
+      },
+    ],
+    seoTitle: "Fahrzeugfolierung & Lackschutzfolie (PPF) | WIRIDA",
+    seoDescription: "Lackschutzfolie (PPF) zum Schutz des Originallacks oder Folierung für einen neuen Look. Fragen Sie ein individuelles Angebot bei WIRIDA an.",
+    seoKeywords: "Fahrzeugfolierung, Lackschutzfolie, PPF, Autofolierung, Folierung Tamm, Folierung Heilbronn, Folierung Beilstein",
   },
   {
     slug: "schadenmanagement",
@@ -253,6 +280,7 @@ export const SERVICE_PAGE: Record<string, { heroTitle?: string; ctas: ServiceCta
   "smart-repair": { ctas: [{ label: "Jetzt Schadenbilder senden", to: "schaden" }] },
   "felgeninstandsetzung-cnc": { heroTitle: "Professionelle Felgenreparatur", ctas: [{ label: "Jetzt Felgenfoto hochladen", to: "schaden" }] },
   "fahrzeugaesthetik-werterhaltung": { ctas: [{ label: "Individuelles Angebot anfragen", to: "angebot" }] },
+  fahrzeugfolierung: { ctas: [{ label: "Individuelles Angebot anfragen", to: "angebot" }] },
   schadenmanagement: { ctas: [{ label: "Schaden melden", to: "schaden" }, { label: "Anrufen", to: "tel" }] },
   "mobilitaet-fahrzeugservice": { ctas: [{ label: "Transport anfragen", to: "transport" }, { label: "Ersatzfahrzeug anfragen", to: "ersatz" }] },
 };

@@ -91,6 +91,7 @@ export function StatsBand({
   locale = "de-DE",
   label = "Kennzahlen",
   className,
+  showLabel = false,
 }: {
   stats: BandStat[];
   duration?: number;
@@ -99,6 +100,8 @@ export function StatsBand({
   locale?: string;
   label?: string;
   className?: string;
+  /** Bezeichnung sichtbar über der Detailzeile */
+  showLabel?: boolean;
 }) {
   const id = useId();
   const list = useRef<HTMLDListElement>(null);
@@ -111,8 +114,8 @@ export function StatsBand({
       ref={list}
       aria-label={label}
       data-in-view={on ? "" : undefined}
-      className={cn("sb grid", className)}
-      style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))`, "--sb-start": `${startDelay * 1000}ms`, "--sb-dur": `${duration * 1000}ms` } as CSSProperties}
+      className={cn("sb grid", stats.length === 4 && "sb-4", className)}
+      style={{ "--sb-n": stats.length, "--sb-start": `${startDelay * 1000}ms`, "--sb-dur": `${duration * 1000}ms` } as CSSProperties}
     >
       {stats.map((st, i) => {
         const delay = startDelay + i * STAGGER;
@@ -137,6 +140,7 @@ export function StatsBand({
                 </span>
               </span>
             </dd>
+            {showLabel && <dd aria-hidden className="mt-4 font-semiwide text-[15px] leading-snug font-semibold text-balance hyphens-auto text-paper sm:text-xl">{st.label}</dd>}
             <dd className={cn("sb-caption relative mt-2 grid w-fit text-[10px] tracking-[0.12em] uppercase hyphens-auto sm:text-xs sm:tracking-[0.22em]", st.context && "sb-cap-cycle")}>
               <span className={cn("sb-cap-a col-start-1 row-start-1 text-white/55", st.context && "sb-cycle")}>{st.detail ?? st.label}</span>
               {st.context && <span className="sb-cap-b sb-cycle col-start-1 row-start-1 text-white/85">{st.context}</span>}

@@ -1,14 +1,14 @@
 "use client";
 
-import { Calculator, Camera, Handshake, KeyRound, ShieldCheck, Smartphone, Wrench, type LucideIcon } from "lucide-react";
+import { Calculator, Camera, Handshake, KeyRound, ShieldCheck, Smartphone, Truck, Wrench, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { CarSide3D } from "@/components/home/car-side-3d";
 
-export type DamageIcon = "phone" | "camera" | "calc" | "handshake" | "wrench" | "check" | "key";
+export type DamageIcon = "phone" | "truck" | "camera" | "calc" | "handshake" | "wrench" | "check" | "key";
 export type DamageStep = { title: string; short: string; text: string; icon: DamageIcon };
 
-const ICONS: Record<DamageIcon, LucideIcon> = { phone: Smartphone, camera: Camera, calc: Calculator, handshake: Handshake, wrench: Wrench, check: ShieldCheck, key: KeyRound };
+const ICONS: Record<DamageIcon, LucideIcon> = { phone: Smartphone, truck: Truck, camera: Camera, calc: Calculator, handshake: Handshake, wrench: Wrench, check: ShieldCheck, key: KeyRound };
 
 const CAR_W = 168; // px, Ersatz-Fahrzeug (SVG), bis das 3D-Modell steht
 
@@ -148,6 +148,10 @@ export function DamageProcess({ steps }: { steps: DamageStep[] }) {
           <div>
             <p className="et-lite"><span aria-hidden className="dp-slash" />Schadensprozess</p>
             <h2 id="dp-title" className="mt-5 font-wide display-md font-semibold uppercase">Schritt für Schritt zurück auf die Straße.</h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/65">
+              Ob selbst finanzierte Reparatur oder Versicherungsschaden – wir begleiten Sie von der ersten Schadenmeldung bis zur Rückgabe Ihres Fahrzeugs. Unkompliziert, transparent, digital
+              vernetzt und alles aus einer Hand.
+            </p>
           </div>
           <p className="dp-count" aria-hidden>
             <b>{String(active + 1).padStart(2, "0")}</b> / {String(n).padStart(2, "0")}
@@ -253,6 +257,9 @@ export function DamageProcess({ steps }: { steps: DamageStep[] }) {
             ))}
           </nav>
         </div>
+        <p className="dp-close font-semiwide">
+          Ihr Schaden. Unsere Verantwortung. <span className="text-signal">Alles aus einer Hand.</span>
+        </p>
       </div>
     </section>
   );

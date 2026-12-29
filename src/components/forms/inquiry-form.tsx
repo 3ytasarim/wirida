@@ -6,6 +6,7 @@ import { Camera, Check, CheckCircle2, FileUp, ImagePlus, Loader2, TriangleAlert,
 import type { ReactNode } from "react";
 import { WhatsAppIcon } from "@/components/site/whatsapp";
 import { submitInquiry, type InquiryState } from "@/app/(site)/schaden-melden/actions";
+import { TRANSPORT_KEY } from "@/lib/transport";
 import { cn } from "@/lib/cn";
 import { VehicleKeys } from "./vehicle-keys";
 import { CameraCapture } from "./camera-capture";
@@ -78,6 +79,19 @@ export function InquiryForm({ services, locations, whatsapp }: Props) {
     const pk = sp.get("paket");
     const msg = formRef.current?.elements.namedItem("message");
     if (pk && msg instanceof HTMLTextAreaElement && !msg.value) msg.value = `Anfrage zum Paket ${pk.slice(0, 40)}: `;
+    // Überführungsrechner: Von, Nach, Strecke und Richtpreis übernehmen
+    if (sp.get("rechner") && msg instanceof HTMLTextAreaElement && !msg.value) {
+      try {
+        const route = sessionStorage.getItem(TRANSPORT_KEY);
+        if (route) {
+          msg.value = `Überführung anfragen\n${route.slice(0, 1200)}\nWunschtermin: `;
+          msg.rows = 8;
+          setVals((v) => ({ ...v, message: msg.value }));
+        }
+      } catch {
+        /* Speicher gesperrt */
+      }
+    }
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [services, locations]);
   const [files, setFiles] = useState<{ file: File; url: string }[]>([]);

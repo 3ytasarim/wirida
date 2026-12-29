@@ -26,22 +26,24 @@ export async function generateMetadata() {
 
 export default async function LeistungenPage() {
   const [services, s] = await Promise.all([getServices(), getSettings()]);
+  // Erste Karte über volle Breite, bei gerader Anzahl auch die letzte – so bleibt keine Lücke im Raster
+  const wide = (i: number) => i === 0 || (services.length % 2 === 0 && i === services.length - 1);
   return (
     <>
-      <PageHero eyebrow="Leistungen" title="Alles aus einer Hand." text="Sieben Geschäftsbereiche rund um Ihr Fahrzeug – von der Unfallreparatur über CNC-Felgenaufbereitung bis zur Ersatzmobilität." crumbs={[{ name: "Leistungen", href: "/leistungen" }]} />
+      <PageHero eyebrow="Leistungen" title="Alles aus einer Hand." text="Acht Leistungsbereiche rund um Ihr Fahrzeug – von der Unfallreparatur über CNC-Felgenaufbereitung und Fahrzeugfolierung bis zur Ersatzmobilität." crumbs={[{ name: "Leistungen", href: "/leistungen" }]} />
 
       <section className="py-20 sm:py-28">
         <Container>
           <div className="grid gap-5 md:grid-cols-2">
             {services.map((x, i) => (
-              <article key={x.slug} data-theme="dark" className={`@container group reveal relative overflow-hidden bg-ink-3 ${i === 0 ? "md:col-span-2" : ""}`} style={{ ["--d" as string]: `${(i % 2) * 80}ms` }}>
-                <div className={`relative ${i === 0 ? "aspect-[16/9] md:aspect-[21/9]" : "aspect-[4/3]"}`}>
-                  <Media src={x.image} alt={x.imageAlt || x.title} sizes={i === 0 ? "100vw" : "(min-width:768px) 50vw, 100vw"} label={x.image ? undefined : x.shortTitle} className="transition-transform duration-1000 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]" />
+              <article key={x.slug} data-theme="dark" className={`@container group reveal relative overflow-hidden bg-ink-3 ${wide(i) ? "md:col-span-2" : ""}`} style={{ ["--d" as string]: `${(i % 2) * 80}ms` }}>
+                <div className={`relative ${wide(i) ? "aspect-[16/9] md:aspect-[21/9]" : "aspect-[4/3]"}`}>
+                  <Media src={x.image} alt={x.imageAlt || x.title} sizes={wide(i) ? "100vw" : "(min-width:768px) 50vw, 100vw"} label={x.image ? undefined : x.shortTitle} className="transition-transform duration-1000 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-7 sm:p-10">
                   <span className="text-xs font-semibold tracking-[0.3em] text-silver">{String(i + 1).padStart(2, "0")}</span>
-                  <h2 className={`mt-3 font-wide font-semibold uppercase ${i === 0 ? "text-[clamp(0.75rem,4.6cqi,2.25rem)]" : "text-[clamp(0.75rem,4.6cqi,2rem)]"}`}>
+                  <h2 className={`mt-3 font-wide font-semibold uppercase ${wide(i) ? "text-[clamp(0.75rem,4.6cqi,2.25rem)]" : "text-[clamp(0.75rem,4.6cqi,2rem)]"}`}>
                     <Link href={`/leistungen/${x.slug}`} className="after:absolute after:inset-0">
                       {x.title}
                     </Link>

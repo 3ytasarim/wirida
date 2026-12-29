@@ -2,13 +2,16 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- Google Maps wird zur Laufzeit geladen (keine Typpakete im Projekt) */
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { ArrowDownUp, Loader2, MapPin, Navigation, Route as RouteIcon, TriangleAlert } from "lucide-react";
+import Link from "next/link";
+import { ArrowDownUp, ArrowUpRight, Loader2, MapPin, Navigation, Route as RouteIcon, TriangleAlert } from "lucide-react";
+import { TRANSPORT_KEY } from "@/lib/transport";
 import { cn } from "@/lib/cn";
 
 const KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY ?? "";
 
 type Place = { label: string; value: string };
-type Result = { km: number; minutes: number; price: number };
+type Result = { km: number; minutes: number; price: number; from: string; to: string };
+
 
 /** Lädt die Maps JavaScript API genau einmal (asynchron, deutschsprachig). */
 let loader: Promise<any> | null = null;
@@ -140,7 +143,7 @@ export function RouteCalculator({ pricePerKm = 2, destinations = [] }: { pricePe
         if (route.viewport) map.current.fitBounds(route.viewport, 48);
 
         const km = meters / 1000;
-        setResult({ km, minutes: secs / 60, price: Math.round((km * pricePerKm) / 10) * 10 });
+        setResult({ km, minutes: secs / 60, price: Math.round((km * pricePerKm) / 10) * 10, from: from.trim(), to: to.trim() });
       } catch (err) {
         clear();
         setResult(null);
@@ -151,6 +154,23 @@ export function RouteCalculator({ pricePerKm = 2, destinations = [] }: { pricePe
     },
     [from, to, pricePerKm],
   );
+
+  const handOver = () => {
+    // Ergebnis nur mitgeben, wenn es noch zu den aktuellen Adressen gehört
+    const r = result && result.from === from.trim() && result.to === to.trim() ? result : null;
+    const lines = [
+      from.trim() && `Von: ${from.trim()}`,
+      to.trim() && `Nach: ${to.trim()}`,
+      r && `Gesamtstrecke: ${fmtInt(r.km)} km (ca. ${fmtDur(r.minutes)} Fahrzeit)`,
+      r && `Unverbindlicher Richtpreis: ca. ${fmtInt(r.price)} €`,
+    ].filter(Boolean);
+    try {
+      if (lines.length) sessionStorage.setItem(TRANSPORT_KEY, lines.join("\n"));
+      else sessionStorage.removeItem(TRANSPORT_KEY);
+    } catch {
+      /* Speicher gesperrt (z. B. privater Modus): Formular öffnet sich ohne Vorbelegung */
+    }
+  };
 
   return (
     <div className="rc grid gap-6 lg:grid-cols-12 lg:gap-8">
@@ -204,6 +224,12 @@ export function RouteCalculator({ pricePerKm = 2, destinations = [] }: { pricePe
             <span className="rc-s">unverbindlich</span>
           </div>
         </div>
+        {/* Übernimmt alle Eingaben und das Ergebnis in das Anfrageformular */}
+        <Link href="/schaden-melden?anliegen=transport&leistung=mobilitaet-fahrzeugservice&rechner=1" onClick={handOver} data-cta="ueberfuehrung-anfragen" className="rc-book mt-6 inline-flex min-h-14 items-center justify-center gap-3 rounded-xl px-8 text-[13px] font-semibold tracking-[0.16em] uppercase">
+          Jetzt anfragen
+          <ArrowUpRight className="size-4" aria-hidden />
+        </Link>
+        <p className="mt-3 text-xs leading-relaxed text-white/60">Ihre Angaben aus dem Rechner werden automatisch in das Formular übernommen.</p>
         <p className="mt-4 text-xs leading-relaxed text-white/45">Unverbindlicher Richtwert auf Basis der Fahrstrecke. Den verbindlichen Preis nennen wir Ihnen nach Abstimmung von Termin und Fahrzeug.</p>
       </form>
 

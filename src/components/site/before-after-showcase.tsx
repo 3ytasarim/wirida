@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Camera, ClipboardCheck, Cpu, Droplets, Gauge, Hammer, Layers, PaintBucket, ScanLine, ShieldCheck, Sparkles, Wrench, type LucideIcon } from "lucide-react";
+import { Camera, ClipboardCheck, Cpu, Droplets, Gauge, Hammer,  PaintBucket, ScanLine, ShieldCheck, Snowflake, Sparkles, Wrench, type LucideIcon } from "lucide-react";
 import { Container } from "@/components/ui/primitives";
 import { BeforeAfter } from "@/components/ui/before-after";
 import { RenderFeatures } from "@/components/home/render-features";
@@ -51,7 +51,7 @@ export const SHOWCASE: Record<string, Showcase> = {
     features: [
       { icon: Sparkles, label: "Lackkorrektur" },
       { icon: ShieldCheck, label: "Keramikversiegelung" },
-      { icon: Layers, label: "Lackschutzfolie (PPF)" },
+      { icon: Snowflake, label: "Trockeneisreinigung" },
       { icon: Droplets, label: "Innen- und Außenaufbereitung" },
     ],
   },

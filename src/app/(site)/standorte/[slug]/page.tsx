@@ -17,11 +17,11 @@ export const revalidate = 3600;
 const LOCATION_SEO: Record<string, { title: string; description: string }> = {
   tamm: {
     title: "WIRIDA Tamm – Fahrzeugservice bei Ludwigsburg",
-    description: "Informationen zu Leistungen, Öffnungszeiten und Anfahrt von WIRIDA in Tamm. Ihr Ansprechpartner in der Region Ludwigsburg und Stuttgart.",
+    description: "Informationen zu Leistungen, Öffnungszeiten und Anfahrt von WIRIDA in Tamm, Bahnhofstraße 30. Ihr Ansprechpartner in der Region Ludwigsburg und Stuttgart.",
   },
   heilbronn: {
     title: "WIRIDA Heilbronn – Fahrzeugservice in der Region",
-    description: "Informationen zu Leistungen, Öffnungszeiten und Anfahrt von WIRIDA Heilbronn für Kunden aus der Region Heilbronn und Neckarsulm.",
+    description: "Informationen zu Leistungen, Öffnungszeiten und Anfahrt von WIRIDA Heilbronn, Lämlinstraße 12, für Kunden aus der Region Heilbronn und Neckarsulm.",
   },
   beilstein: {
     title: "WIRIDA Beilstein – Fahrzeugservice in der Region",

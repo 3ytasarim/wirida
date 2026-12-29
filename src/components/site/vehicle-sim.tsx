@@ -81,9 +81,18 @@ const PRESETS: Record<string, Preset> = {
     az: 0.7, el: 0.3, dist: 8.7,
     hots: [
       { label: "Keramikversiegelung", ...A.roof },
-      { label: "Lackschutzfolie", ...A.front },
+      { label: "Lackkorrektur", ...A.hood },
       { label: "Innenraum", ...A.window },
       { label: "Felgen", ...A.wheelR },
+    ],
+  },
+  fahrzeugfolierung: {
+    az: 0.62, el: 0.24, dist: 8.7,
+    hots: [
+      { label: "Lackschutzfolie", ...A.front },
+      { label: "Motorhaube", ...A.hood },
+      { label: "Folierung", ...A.door },
+      { label: "Dach", ...A.roof },
     ],
   },
   schadenmanagement: {

@@ -6,12 +6,14 @@
    Läuft nur, solange die Bühne sichtbar ist; reduzierte Bewegung = harte Schnitte. */
 
 import * as React from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import type * as T from "three";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/cn";
 
-export type AblaufScene = "melden" | "bewerten" | "karosserie" | "mechanik" | "lack" | "felgen" | "aufbereitung" | "uebergeben";
-export type AblaufStep = { id: string; name: string; subtitle?: string; scene: AblaufScene };
+export type AblaufScene = "melden" | "bewerten" | "karosserie" | "mechanik" | "lack" | "felgen" | "aufbereitung" | "folie" | "uebergeben";
+export type AblaufStep = { id: string; name: string; subtitle?: string; scene: AblaufScene; /** Zielseite der Leistung */ href: string };
 
 const MODEL = "/models/limousine.glb";
 const AUTOPLAY_MS = 6800;
@@ -20,7 +22,7 @@ type V3 = [number, number, number];
 /** Feste Kamera vorn links (Fahrzeug: y hoch, Front +z, linke Seite +x). */
 const CAM = { pos: [5.4, 1.75, 6.2] as V3, look: [0.15, 0.6, 0.05] as V3, fov: 30 };
 /** Anzeigedauer je Schritt in der automatischen Vorführung */
-const DUR: Partial<Record<AblaufScene, number>> = { lack: 7200, aufbereitung: 8200, uebergeben: 7600 };
+const DUR: Partial<Record<AblaufScene, number>> = { lack: 7200, folie: 6800, aufbereitung: 8200, uebergeben: 7600 };
 const durOf = (s: AblaufScene) => DUR[s] ?? AUTOPLAY_MS;
 
 const popIn = (x: number) => (x <= 0 ? 0.001 : 1 + 2.70158 * Math.pow(x - 1, 3) + 1.70158 * Math.pow(x - 1, 2));
@@ -293,7 +295,7 @@ if (dm > 0.001) {
   /* ── Effekte (alle immer da, Deckkraft über amt[Szene]) ─── */
   const fx = new THREE.Group();
   car.add(fx);
-  const amt: Record<AblaufScene, number> = { melden: 0, bewerten: 0, karosserie: 0, mechanik: 0, lack: 0, felgen: 0, aufbereitung: 0, uebergeben: 0 };
+  const amt: Record<AblaufScene, number> = { melden: 0, bewerten: 0, karosserie: 0, mechanik: 0, lack: 0, felgen: 0, aufbereitung: 0, folie: 0, uebergeben: 0 };
 
   const ray = new THREE.Raycaster();
   const hitOf = (origin: T.Vector3, dir: T.Vector3) => {
@@ -1076,8 +1078,11 @@ if (dm > 0.001) {
     ao.scale.set(halfW * 2.5 * (1 + car.position.y * 0.25), (front - rear + 0.9) * (1 + car.position.y * 0.15), 1);
 
     // 05 Lack: neue Farbe hinter der Sprühkante, Pistole schwingt auf und ab
-    wipe.amt.value = amt.lack;
-    wipe.z.value = active === "lack" ? THREE.MathUtils.lerp(rear - 0.3, front + 0.3, reduced ? 1 : span(t, 0.5, 4.6)) : front + 0.3;
+    // Folierung nutzt dieselbe Kante ohne Sprühnebel: Folie in Türkis zieht sich über die Karosserie
+    if (active === "lack") wipe.col.value.set(0xb3121e);
+    else if (active === "folie") wipe.col.value.set(0x12a69d);
+    wipe.amt.value = Math.max(amt.lack, amt.folie);
+    wipe.z.value = active === "lack" || active === "folie" ? THREE.MathUtils.lerp(rear - 0.3, front + 0.3, reduced ? 1 : span(t, 0.5, 4.6)) : front + 0.3;
     let toolOn = 0;
     if (active === "lack" && landed && !reduced && t > 0.3 && t < 4.8) {
       nozzle.set(halfW + 0.55, 0.62 + Math.sin(t * 8) * 0.22, wipe.z.value);
@@ -1229,7 +1234,7 @@ export function AblaufStage({ items, label = "Ablauf", className }: { items: Abl
   const host = React.useRef<HTMLDivElement>(null);
   const canvas = React.useRef<HTMLCanvasElement>(null);
   const api = React.useRef<Api | null>(null);
-  const btns = React.useRef<(HTMLButtonElement | null)[]>([]);
+  const links = React.useRef<(HTMLAnchorElement | null)[]>([]);
   const [inView, setInView] = React.useState(false);
 
   // Modell erst laden, wenn die Bühne in die Nähe kommt
@@ -1287,6 +1292,7 @@ export function AblaufStage({ items, label = "Ablauf", className }: { items: Abl
     return () => window.clearTimeout(id);
   }, [auto, reduce, state, inView, index, items.length, scene]);
 
+  /** Zeigen oder Fokussieren führt die Leistung vor, Klick öffnet ihre Seite. */
   const pick = (i: number) => {
     setAuto(false);
     setIndex(i);
@@ -1301,26 +1307,23 @@ export function AblaufStage({ items, label = "Ablauf", className }: { items: Abl
     if (n < 0) return;
     e.preventDefault();
     pick(n);
-    btns.current[n]?.focus();
+    links.current[n]?.focus();
   };
 
   return (
     <div className={cn("relative grid w-full items-center gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12", className)}>
-      <div role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className="-mx-3.5 grid gap-0.5 sm:grid-cols-2 sm:gap-1 lg:-mx-5 lg:flex lg:flex-col lg:gap-0.5">
+      <nav aria-label={label} onKeyDown={onKeyDown} onPointerLeave={(e) => e.pointerType === "mouse" && setAuto(true)} className="-mx-3.5 grid gap-0.5 sm:grid-cols-2 sm:gap-1 lg:-mx-5 lg:flex lg:flex-col lg:gap-0.5">
         {items.map((it, i) => {
           const on = i === index;
           return (
-            <button
+            <Link
               key={it.id}
               ref={(el) => {
-                btns.current[i] = el;
+                links.current[i] = el;
               }}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              tabIndex={on ? 0 : -1}
-              onClick={() => pick(i)}
-              onPointerEnter={(e) => e.pointerType === "mouse" && !auto && setIndex(i)}
+              href={it.href}
+              onFocus={() => pick(i)}
+              onPointerEnter={(e) => e.pointerType === "mouse" && pick(i)}
               className="group relative flex items-start overflow-hidden rounded-2xl px-3.5 py-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--fg)/0.4)] lg:px-5 lg:py-3"
             >
               {on && (
@@ -1334,7 +1337,7 @@ export function AblaufStage({ items, label = "Ablauf", className }: { items: Abl
               {on && auto && state === "ready" && !reduce && (
                 <span key={`p-${index}`} aria-hidden className="abl-progress absolute inset-x-4 bottom-1.5 h-px origin-left bg-signal" style={{ animationDuration: `${durOf(it.scene)}ms` }} />
               )}
-              <span className="relative flex min-w-0 flex-col">
+              <span className="relative flex min-w-0 flex-1 flex-col">
                 <span
                   className={cn(
                     "font-wide text-[12.5px] leading-tight font-semibold uppercase transition-colors duration-300 sm:text-[14px] lg:text-[17px] lg:leading-[1.2] xl:text-[19px]",
@@ -1349,10 +1352,14 @@ export function AblaufStage({ items, label = "Ablauf", className }: { items: Abl
                   </span>
                 )}
               </span>
-            </button>
+              <ArrowUpRight
+                aria-hidden
+                className={cn("relative ml-3 size-4 shrink-0 self-center transition-[color,transform] duration-300 lg:size-5", on ? "text-signal" : "text-[rgb(var(--fg)/0.3)] group-hover:text-[rgb(var(--fg)/0.7)]")}
+              />
+            </Link>
           );
         })}
-      </div>
+      </nav>
 
       <div ref={host} className="relative aspect-[4/3] w-full touch-pan-y overflow-hidden rounded-[26px] lg:aspect-[5/4]">
         <canvas ref={canvas} aria-hidden className={cn("absolute inset-0 h-full w-full transition-opacity duration-700", state === "ready" ? "opacity-100" : "opacity-0")} />

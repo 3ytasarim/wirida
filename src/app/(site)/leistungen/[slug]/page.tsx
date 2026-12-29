@@ -69,8 +69,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const [primary, secondary] = ctas;
   const flow = splitAblauf(sv.body);
   const workshop = WORKSHOP_SECTIONS[sv.slug];
-  // Render-Kacheln stehen vor dem Vorher-Nachher-Bereich; nur bei der Mechanik weiter unten vor den FAQ
-  const workshopFirst = sv.slug !== "mechanik-fahrzeugtechnik";
+  // Kacheln der Einzelleistungen stehen auf allen Leistungsseiten an derselben Stelle: vor dem Vorher-Nachher-Bereich
   const workshopSection = workshop && (
     <section className="py-20 sm:py-28" aria-labelledby="werkstatttechnik">
       <Container>
@@ -156,7 +155,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </Container>
       </section>
 
-      {workshopFirst && workshopSection}
+      {workshopSection}
 
       {pairs.length > 0 && (
         <section className="py-20 sm:py-28" aria-labelledby="vorher-nachher">
@@ -205,8 +204,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </Container>
         </section>
       )}
-
-      {!workshopFirst && workshopSection}
 
       {sv.slug === "mobilitaet-fahrzeugservice" && (
         <section className="py-20 sm:py-28" aria-labelledby="ueberfuehrung">

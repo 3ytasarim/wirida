@@ -1,20 +1,22 @@
 /**
- * Vorläufige Bildwelt: lizenzfreie Fotos von Unsplash (Unsplash-Lizenz – kommerzielle
- * Nutzung erlaubt, Nennung nicht Pflicht). Greifen NUR, solange im Admin-Panel kein
- * eigenes Bild hinterlegt ist. Vor dem Livegang durch echte WIRIDA-Fotos ersetzen.
+ * WIRIDA-Bildwelt (vom Kunden geliefert, /public/images/wirida). Greift, solange im
+ * Admin-Panel kein eigenes Bild hinterlegt ist.
  */
-const U = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=80`;
+const W = (name: string) => `/images/wirida/${name}.webp`;
 
 export const STOCK_SERVICE_IMAGES: Record<string, { src: string; alt: string }> = {
-  "karosserie-lack": { src: U("1632605185825-fd583793fa73"), alt: "Karosseriearbeiten an einem Fahrzeug in der Werkstatt" },
-  "mechanik-fahrzeugtechnik": { src: U("1625047509248-ec889cbff17f"), alt: "Mechaniker prüft den Motorraum eines Fahrzeugs" },
-  "smart-repair": { src: U("1780558852670-3f49298ecc1f"), alt: "Motorhaube wird mit einer Poliermaschine bearbeitet" },
-  "felgeninstandsetzung-cnc": { src: U("1763630817192-9650723d1157"), alt: "Nahaufnahme einer glänzenden Leichtmetallfelge" },
-  "fahrzeugaesthetik-werterhaltung": { src: U("1761312834150-4beefff097a7"), alt: "Schwarzes Fahrzeug mit Schaum bei der Aufbereitung" },
-  schadenmanagement: { src: U("1597328290883-50c5787b7c7e"), alt: "Unfallfahrzeug mit beschädigter Front" },
-  "mobilitaet-fahrzeugservice": { src: U("1761014586544-53fe5e1f1e25"), alt: "Übergabe eines Fahrzeugschlüssels" },
+  "karosserie-lack": { src: W("lackierkabine-2"), alt: "Sportwagen wird in der WIRIDA-Lackierkabine lackiert" },
+  "mechanik-fahrzeugtechnik": { src: W("mechanik"), alt: "WIRIDA-Mechaniker arbeitet im Motorraum eines Fahrzeugs" },
+  "smart-repair": { src: W("smart-repair"), alt: "Ledersitz wird im Smart-Repair-Verfahren bearbeitet" },
+  "felgeninstandsetzung-cnc": { src: W("cnc-felgeninstandsetzung"), alt: "Felge in der CNC-Maschine bei WIRIDA" },
+  "fahrzeugaesthetik-werterhaltung": { src: W("aufbereitung"), alt: "Sportwagen mit Schaum bei der Handwäsche" },
+  fahrzeugfolierung: { src: W("fahrzeugfolierung"), alt: "Fahrzeug wird mit matter Folie beklebt" },
+  schadenmanagement: { src: W("schadenmanagement"), alt: "WIRIDA-Mitarbeiter nimmt einen Schaden am Tablet auf" },
+  "mobilitaet-fahrzeugservice": { src: W("abschleppwagen"), alt: "WIRIDA-Transporter mit aufgeladenem Fahrzeug" },
 };
 
+const U = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=80`;
+/** Unsplash-Szenen des Prozess-Panels (zurzeit auf keiner Seite eingebunden). */
 export const STOCK_SCENE = {
   car: U("1698533188457-58dc4a904efd"),
   damage: U("1762049297259-f9fdd460ec99"),
@@ -26,10 +28,11 @@ export const STOCK_SCENE = {
 
 /** Business-Zielgruppen, gleiche Reihenfolge wie BUSINESS_SEGMENTS. */
 export const STOCK_BUSINESS = [
-  { src: U("1777175013302-eaf4b3ef785a"), alt: "Neuwagen in einem Autohaus" },
-  { src: U("1450101499163-c8848c66ca85"), alt: "Unterlagen werden unterschrieben" },
-  { src: U("1506521781263-d8422e82f27a"), alt: "Luftaufnahme eines Parkplatzes mit vielen Fahrzeugen" },
-  { src: U("1771340012319-0b4fca008b54"), alt: "Mechaniker in der Werkstatt" },
+  { src: W("gebrauchtwagenhandel"), alt: "Ausstellungshalle eines Autohauses mit vielen Fahrzeugen" },
+  { src: W("schadenmanagement"), alt: "WIRIDA-Mitarbeiter dokumentiert einen Schaden am Tablet" },
+  { src: W("leasing-und-mietwagen"), alt: "Luftaufnahme eines Parkplatzes mit vielen Fahrzeugen" },
+  { src: W("fuhrpark"), alt: "Zwei Personen besprechen sich vor einem Fuhrpark" },
+  { src: W("kfz-werkstaetten"), alt: "Handschlag vor einer Partnerwerkstatt" },
 ];
 
 export function withStockImage<T extends { slug: string; image: string; imageAlt?: string }>(s: T): T {

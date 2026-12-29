@@ -61,40 +61,67 @@ export const BUSINESS_PACKAGES: ServicePackage[] = [
   },
 ];
 
-/* Vergleiche (Texte vom Kunden, 2026-12-24). WIRIDA deckt jede Zeile ab. */
+/** Auf true setzen, sobald die WIRIDA-App veröffentlicht ist: blendet die App-Zeilen im Vergleich ein. */
+export const APP_LIVE = false as boolean;
+
+/* Werkstattvergleich (Texte vom Kunden, 2026-12-29). WIRIDA deckt jede Zeile ab. */
 export type Comparison = {
   title: string;
+  subtitle: string;
   text: string;
-  columns: { left: string; right: string };
-  rows: { label: string; left: string; right: string }[];
+  highlights: { icon: "layers" | "clock" | "wallet"; label: string }[];
+  heading: string;
+  columns: { label: string; left: string; right: string };
+  groups: { title: string; rows: string[] }[];
+  legend: { yes: string; maybe: string; note: string };
+  closing: { title: string; text: string };
   cta: { label: string; href: string; track: string };
 };
 
-export const HOME_COMPARISON: Comparison = {
-  title: "Ein Partner für Ihren Fahrzeugservice.",
-  text: "Von der Abholung bis zur Rückgabe. Mit einem festen Ansprechpartner für Einzelaufträge und laufende Zusammenarbeit.",
-  columns: { left: "Freie Werkstatt", right: "Mehrere Fachbetriebe" },
-  rows: [
-    { label: "Ein Ansprechpartner für alle Leistungen", left: "Kontakt zur Werkstatt", right: "Kontakt pro Fachbetrieb" },
-    { label: "Reparatur, Lack & Aufbereitung aus einer Hand", left: "Werkstattleistungen, teils mit Partnern", right: "Aufträge an spezialisierte Betriebe" },
-    { label: "Schadendokumentation mit Fotos, Kalkulation & Status", left: "Dokumentation zum Werkstattauftrag", right: "Rückmeldungen pro Betrieb" },
-    { label: "Regelmäßiger Hol-\u2060\u00a0&\u00a0Bringservice", left: "Abholung auf Anfrage", right: "Transporte einzeln koordinieren" },
-    { label: "Vorbereitung von Leasingrückgaben", left: "Reparaturen nach Auftrag", right: "Reparatur und Aufbereitung separat buchen" },
-    { label: "Planbare Kapazitäten für laufende Aufträge", left: "Termine pro Auftrag", right: "Kapazitäten pro Betrieb abstimmen" },
+const WORKSHOP_COMPARISON: Omit<Comparison, "cta"> = {
+  title: "Mehr als eine Werkstatt.",
+  subtitle: "Ein Fahrzeug. Ein Ansprechpartner. Alles aus einer Hand.",
+  text: "Durch die Bündelung zahlreicher Gewerke und Dienstleistungen bieten wir Ihnen wirtschaftliche Gesamtlösungen, optimierte Arbeitsabläufe und weniger organisatorischen Aufwand.",
+  highlights: [
+    { icon: "layers", label: "Mehr Leistungen" },
+    { icon: "clock", label: "Weniger Aufwand" },
+    { icon: "wallet", label: "Kosten sparen" },
   ],
-  cta: { label: "Angebot anfragen", href: "/schaden-melden?anliegen=angebot", track: "home-vergleich" },
+  heading: "Der WIRIDA-Unterschied auf einen Blick.",
+  columns: { label: "Ihre Vorteile", left: "Freie Werkstatt", right: "Vertrags­werkstatt" },
+  groups: [
+    {
+      title: "Service & Komfort",
+      rows: [
+        "Ein Ansprechpartner für sämtliche Arbeiten",
+        "Alle beauftragten Leistungen zentral koordiniert",
+        "Hol- und Bringservice",
+        "Komplette Vorbereitung der Leasingrückgabe",
+        "Fahrzeugvorbereitung für den Wiederverkauf",
+        "Zentrale Schadendokumentation & Auftragsstatus",
+        "Individuelle Betreuung von Autohäusern und Fuhrparks",
+        ...(APP_LIVE ? ["Eigene Service-App", "Digitale Schadenmeldung mit Fotoupload", "Digitale Auftragsfreigabe", "Digitaler Abruf des Reparaturstatus"] : []),
+      ],
+    },
+    {
+      title: "Wirtschaftliche Vorteile",
+      rows: [
+        "Kostenvorteile durch Leistungsbündelung",
+        "Reduzierung zusätzlicher Transportkosten",
+        "Optimierung von Fahrzeugstandzeiten",
+        "Weniger organisatorischer Aufwand",
+        "Wirtschaftliche Reparatur- statt Austauschlösungen",
+        "Gewerkeübergreifende Gesamtkalkulation",
+      ],
+    },
+  ],
+  legend: {
+    yes: "Bestandteil des Leistungsangebots",
+    maybe: "Betriebs- oder auftragsabhängig",
+    note: "Der Leistungsumfang anderer Betriebe kann variieren. Kostenvorteile sind auftragsabhängig.",
+  },
+  closing: { title: "Ein Fahrzeug. Ein Ansprechpartner. Alles aus einer Hand.", text: "WIRIDA – Kompetent. Effizient. Wirtschaftlich." },
 };
 
-export const BUSINESS_COMPARISON: Comparison = {
-  title: "Ihr Partner für Fahrzeugservice.",
-  text: "Ein Ansprechpartner für Autohäuser, Flotten und Werkstätten.",
-  columns: { left: "Freie Werkstatt", right: "Fachbetrieb" },
-  rows: [
-    { label: "Reparatur, Lack & Aufbereitung", left: "Werkstattservice, teils über Partner", right: "Spezialisierte Leistungen" },
-    { label: "Schadendokumentation", left: "Zum Werkstattauftrag", right: "Zur eigenen Leistung" },
-    { label: "Regelmäßiger Hol-\u2060\u00a0&\u00a0Bringservice", left: "Abholung auf Anfrage", right: "Transport separat planbar" },
-    { label: "Vorbereitung von Leasingrückgaben", left: "Reparatur nach Auftrag", right: "Etwa Aufbereitung oder Smart Repair" },
-    { label: "Kapazität für laufende Aufträge", left: "Termin pro Auftrag", right: "Aufträge im eigenen Fachbereich" },
-  ],
-  cta: { label: "Partner werden", href: "/schaden-melden?anliegen=business", track: "business-vergleich" },
-};
+export const HOME_COMPARISON: Comparison = { ...WORKSHOP_COMPARISON, cta: { label: "Angebot anfragen", href: "/schaden-melden?anliegen=angebot", track: "home-vergleich" } };
+export const BUSINESS_COMPARISON: Comparison = { ...WORKSHOP_COMPARISON, cta: { label: "Partner werden", href: "/schaden-melden?anliegen=business", track: "business-vergleich" } };

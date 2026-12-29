@@ -21,7 +21,7 @@ export function organizationLd(s: SiteSettings, locations: Loc[]) {
         logo: abs("/brand/wirida-logo-black.svg"),
         email: s.email,
         ...(s.phone ? { telephone: s.phone } : {}),
-        description: "Fahrzeug- und Schadenzentrum in Tamm und Heilbronn: Fahrzeugreparatur, Schadenmanagement und Werterhaltung.",
+        description: "Fahrzeug- und Schadenzentrum in Tamm, Heilbronn und Beilstein: Fahrzeugreparatur, Schadenmanagement und Werterhaltung.",
         areaServed: ["Stuttgart", "Ludwigsburg", "Heilbronn", "Tamm", "Beilstein"].map((name) => ({ "@type": "City", name })),
         ...(sameAs.length ? { sameAs } : {}),
         subOrganization: locations.map((l) => ({ "@id": `${siteUrl()}/standorte/${l.slug}#business` })),
@@ -89,16 +89,16 @@ export function faqLd(faq: { q: string; a: string }[]) {
   };
 }
 
-export function serviceLd(sv: { slug: string; title: string; intro: string; items: { title: string }[] }) {
+export function serviceLd(sv: { slug: string; title: string; intro: string; items: { title: string }[] }, path = `/leistungen/${sv.slug}`) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `${abs(`/leistungen/${sv.slug}`)}#service`,
+    "@id": `${abs(path)}#service`,
     name: sv.title,
     description: sv.intro,
-    url: abs(`/leistungen/${sv.slug}`),
+    url: abs(path),
     provider: { "@id": ORG_ID() },
-    areaServed: ["Stuttgart", "Ludwigsburg", "Heilbronn"].map((name) => ({ "@type": "City", name })),
+    areaServed: ["Stuttgart", "Ludwigsburg", "Heilbronn", "Beilstein"].map((name) => ({ "@type": "City", name })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: sv.title,
